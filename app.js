@@ -181,7 +181,7 @@ function card(r, i) {
     <div class="meta">
       <a class="ttl" href="?r=${esc(r.id)}" data-open="${esc(r.id)}">${esc(t)}</a>
       ${r.note || r.description ? `<p class="desc">${esc(r.note || r.description)}</p>` : ''}
-      <div class="sub"><img src="${esc(fav(h))}" alt="" loading="lazy"><span class="h">${esc(h)}${r.stack ? ' · ' + esc(r.stack) : ''}</span><span class="t">${timeLabel(r.createdAt)}</span></div>
+      <div class="sub"><img src="${esc(fav(h))}" alt="" loading="lazy"><span class="h">${esc(h)}${r.stack ? ' · ' + esc(r.stack) : ''}</span></div>
       ${r.tags.length ? `<div class="tags">${r.tags.slice(0, 4).map(x => `<button data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
     </div>
   </article>`;
@@ -197,10 +197,11 @@ function render() {
     return;
   }
   const groups = []; let cur = null;
-  v.forEach(r => { const k = dkey(r.createdAt); if (!cur || cur.k !== k) { cur = { k, t: r.createdAt, items: [] }; groups.push(cur); } cur.items.push(r); });
+  const today = dkey(Date.now());
+  v.forEach(r => { const k = dkey(r.createdAt) === today ? 'Today' : 'Earlier'; if (!cur || cur.k !== k) { cur = { k, items: [] }; groups.push(cur); } cur.items.push(r); });
   let n = 0;
   if (openId && !refs.some(x => x.id === openId)) closePanel();
-  feed.innerHTML = groups.map(g => `<section><div class="day"><span>${esc(dayLabel(g.t))}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
+  feed.innerHTML = groups.map(g => `<section><div class="day"><span>${g.k}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
 }
 // images: fade in on load, fall back to raw.githubusercontent, then to the cover
 const toneCanvas = document.createElement('canvas'); toneCanvas.width = toneCanvas.height = 8;
