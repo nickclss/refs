@@ -144,7 +144,7 @@ function renderBar() {
   const keep = ['all', 'icons', 'mockups', 'sites', 'galleries', 'code', 'decks'];
   $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
     .map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>`).join('');
-  placeInd();
+  placeInd(lastTab !== tab); lastTab = tab;
   const months = [...new Set(refs.map(r => mkey(r.createdAt)))].sort().reverse();
   monthOpts = [['', 'All time'], ...months.map(m => { const [y, mo] = m.split('-'); return [m, new Date(+y, +mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })]; })];
   $('#monthBtn span').textContent = (monthOpts.find(o => o[0] === month) || monthOpts[0])[1];
@@ -154,10 +154,20 @@ function renderBar() {
   $('#sort span').textContent = sort === 'desc' ? 'Newest' : 'Oldest';
   $('#missN').textContent = refs.filter(r => !r.thumb).length || '';
 }
-function placeInd() {
-  const a = document.querySelector('.tab[aria-selected=true]'), ind = $('#ind');
+// Segmented-control thumb (after Bluma Segmented): the leading edge stretches to the new tab, then the trailing edge catches up
+let indPos = null, lastTab = null;
+function placeInd(animate) {
+  const a = document.querySelector('.tab[aria-selected=true]'), ind = $('#ind'), tabs = $('#tabs');
   if (!a || !ind) return;
-  ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px';
+  tabs.classList.toggle('ovf', tabs.scrollWidth > tabs.clientWidth + 2);
+  const L = a.offsetLeft, W = a.offsetWidth, prev = indPos;
+  ind.style.left = L + 'px'; ind.style.width = W + 'px';
+  indPos = { L, W };
+  if (!animate || !prev || (prev.L === L && prev.W === W) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const R = L + W, pR = prev.L + prev.W;
+  const mid = L > prev.L ? { left: prev.L + 'px', width: (R - prev.L) + 'px' } : { left: L + 'px', width: (pR - L) + 'px' };
+  ind.animate([{ left: prev.L + 'px', width: prev.W + 'px' }, { ...mid, offset: .42 }, { left: L + 'px', width: W + 'px' }],
+    { duration: 460, easing: 'cubic-bezier(.33,.8,.25,1)' });
 }
 function card(r, i) {
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
@@ -592,7 +602,7 @@ $('#feed').addEventListener('contextmenu', e => {
 });
 const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] ? h : 'all'; stack = ''; render(); };
 window.addEventListener('hashchange', fromHash);
-window.addEventListener('resize', placeInd);
+window.addEventListener('resize', () => placeInd(false));
 new ResizeObserver(() => document.documentElement.style.setProperty('--hh', $('#hdr').offsetHeight + 'px')).observe($('#hdr'));
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
 document.addEventListener('keydown', e => {
