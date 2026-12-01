@@ -75,7 +75,7 @@ main{min-height:60vh;padding-bottom:64px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:20px}
 .card{position:relative;border-radius:var(--r-card);background:var(--bg);box-shadow:var(--sh1);padding:6px;transition:box-shadow .25s var(--ease),transform .25s var(--ease);animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0) * 30ms)}
 .card:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
-.thumb{display:block;position:relative;aspect-ratio:16/10;border-radius:11px;overflow:hidden;background:var(--bg2)}
+.thumb{display:block;position:relative;aspect-ratio:1200/630;border-radius:11px;overflow:hidden;background:var(--bg2)}
 .thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s var(--ease),opacity .3s;opacity:0}
 .thumb>img.ok{opacity:1}
 .card:hover .thumb>img{transform:scale(1.03)}
@@ -103,7 +103,7 @@ main{min-height:60vh;padding-bottom:64px}
 .tags button:hover{background:var(--fill2);color:var(--ink)}
 .skel{border-radius:var(--r-card);box-shadow:var(--sh1);padding:6px}
 .skel i{display:block;border-radius:11px;background:linear-gradient(90deg,var(--fill) 0,var(--fill2) 40%,var(--fill) 80%);background-size:300% 100%;animation:sh 1.3s linear infinite}
-.skel i:first-child{aspect-ratio:16/10}
+.skel i:first-child{aspect-ratio:1200/630}
 .skel i+i{height:12px;margin:12px 8px 6px;width:60%}
 .empty{text-align:center;padding:96px 16px;color:var(--ink3);font-size:14px}
 .empty b{display:block;color:var(--ink);font-size:20px;line-height:28px;font-weight:500;letter-spacing:-.015em;margin-bottom:4px}
@@ -127,7 +127,7 @@ main{min-height:60vh;padding-bottom:64px}
 .urlf input:focus{outline:none;background:var(--bg);box-shadow:0 0 0 1px var(--line2),0 0 0 4px rgba(47,91,255,.12)}
 .pv{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:6px;border-radius:14px;box-shadow:var(--sh1);animation:rise .3s var(--ease)}
 .pv[hidden]{display:none}
-.pv-img{aspect-ratio:16/10;border-radius:9px;overflow:hidden;background:var(--bg2);position:relative;cursor:pointer}
+.pv-img{aspect-ratio:1200/630;border-radius:9px;overflow:hidden;background:var(--bg2);position:relative;cursor:pointer}
 .pv-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .pv-img.loading{background:linear-gradient(90deg,var(--fill) 0,var(--fill2) 40%,var(--fill) 80%);background-size:300% 100%;animation:sh 1.3s linear infinite}
 .pv-img .cov b{font-size:15px;line-height:19px}

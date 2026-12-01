@@ -90,9 +90,9 @@ async function unfurl(url) {
   try { image = image ? new URL(image, url).href : ''; } catch (e) { image = ''; }
   return { title: m('meta[property="og:title"]') || d.title || '', description: m('meta[property="og:description"]') || m('meta[name="description"]'), publisher: m('meta[property="og:site_name"]'), image };
 }
-async function screenshotOf(url) { return 'https://image.thum.io/get/width/1440/crop/900/noanimate/' + url; }
+async function screenshotOf(url) { return 'https://image.thum.io/get/width/1440/crop/756/noanimate/' + url; }
 async function grabImage(src) {
-  const r = await fetch('https://images.weserv.nl/?url=' + encodeURIComponent(src) + '&w=1200&h=750&fit=cover&a=top&output=webp&q=80');
+  const r = await fetch('https://images.weserv.nl/?url=' + encodeURIComponent(src) + '&w=1200&h=630&fit=cover&a=top&output=webp&q=80');
   if (!r.ok) throw new Error('image');
   const b = await r.blob(); if (!/^image\//.test(b.type) || b.size < 500) throw new Error('image');
   return b;
@@ -116,7 +116,7 @@ function visible() {
   if (s) v = v.filter(r => [r.title, r.url, r.description, r.note, r.stack, r.tags.join(' '), TL[r.type]].join(' ').toLowerCase().includes(s));
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
-const prox = (u, w = 800) => 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&h=' + Math.round(w * .625) + '&fit=cover&a=top&output=webp&q=82';
+const prox = (u, w = 800) => 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&h=' + Math.round(w * .525) + '&fit=cover&a=top&output=webp&q=82';
 function thumbSrc(r) { return r.thumb ? (localThumbs.get(r.thumb) || r.thumb) : r.image ? prox(r.image) : ''; }
 function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span></span>`; }
 
