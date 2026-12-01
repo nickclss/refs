@@ -33,8 +33,27 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, '')), c => c.charCodeAt(0)));
 const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
-let tt = 0;
-function toast(msg, ms = 2400) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); if (ms) tt = setTimeout(() => t.classList.remove('on'), ms); }
+let tt = 0, pendingDone = null;
+const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function toast(msg, o = {}) {
+  if (typeof o === 'number') o = { ms: o };
+  const { ms = 2400, icon = '', action = null } = o;
+  if (pendingDone) { const f = pendingDone; pendingDone = null; f(); }   // a newer toast commits a pending undo-able action
+  const t = $('#toast'), was = t.classList.contains('on') ? t.getBoundingClientRect().width : 0;
+  t.innerHTML = (icon === 'busy' ? '<i class="spin"></i>' : icon === 'ok' ? '<i class="ok">' + CHECK + '</i>' : '') + '<span class="tm"></span>' +
+    (action ? `<button class="ta" type="button"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/></svg>${esc(action.label)}</button>` : '');
+  t.querySelector('.tm').textContent = msg;
+  t.classList.remove('burst'); void t.offsetWidth; if (icon === 'ok') t.classList.add('burst');
+  t.classList.add('on');
+  if (was) { const now = t.getBoundingClientRect().width; if (Math.abs(now - was) > 2) t.animate([{ width: was + 'px' }, { width: now + 'px' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  clearTimeout(tt);
+  if (action) {
+    t.style.setProperty('--dur', ms + 'ms');
+    pendingDone = action.done || null;
+    t.querySelector('.ta').onclick = () => { clearTimeout(tt); pendingDone = null; action.fn(); };
+  }
+  if (ms) tt = setTimeout(() => { t.classList.remove('on'); if (pendingDone) { const f = pendingDone; pendingDone = null; f(); } }, ms);
+}
 
 function clean(r) {
   r = r && typeof r === 'object' ? r : {};
@@ -127,7 +146,8 @@ function renderBar() {
     .map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>`).join('');
   placeInd();
   const months = [...new Set(refs.map(r => mkey(r.createdAt)))].sort().reverse();
-  $('#month').innerHTML = '<option value="">All time</option>' + months.map(m => { const [y, mo] = m.split('-'); return `<option value="${esc(m)}"${m === month ? ' selected' : ''}>${new Date(+y, +mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</option>`; }).join('');
+  monthOpts = [['', 'All time'], ...months.map(m => { const [y, mo] = m.split('-'); return [m, new Date(+y, +mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })]; })];
+  $('#monthBtn span').textContent = (monthOpts.find(o => o[0] === month) || monthOpts[0])[1];
   const stacks = [...new Set(refs.filter(r => r.type === 'code' && r.stack).map(r => r.stack))].sort();
   const st = $('#stacks'); st.hidden = tab !== 'code' || !stacks.length;
   st.innerHTML = ['', ...stacks].map(s => `<button class="sc" data-stack="${esc(s)}" aria-pressed="${s === stack}">${esc(s || 'All stacks')}</button>`).join('');
@@ -141,7 +161,7 @@ function placeInd() {
 }
 function card(r, i) {
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
-  const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : r.image)}">` : '';
+  const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" crossorigin="anonymous" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : r.image)}">` : '';
   return `<article class="card${r.id === openId ? ' sel' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(i, 14)}">
     <a class="thumb t-${r.type}" href="?r=${esc(r.id)}" data-open="${esc(r.id)}" aria-label="${esc(t)} — details">${cover(r, h)}${img}${tab === 'all' ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
     <div class="acts">
@@ -173,7 +193,22 @@ function render() {
   feed.innerHTML = groups.map(g => `<section><div class="day"><span>${esc(dayLabel(g.t))}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
 }
 // images: fade in on load, fall back to raw.githubusercontent, then to the cover
-document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.parentElement && e.target.parentElement.classList.contains('thumb')) e.target.classList.add('ok'); }, true);
+const toneCanvas = document.createElement('canvas'); toneCanvas.width = toneCanvas.height = 8;
+function cornerTone(img) {
+  try {
+    const x = toneCanvas.getContext('2d', { willReadFrequently: true }), w = img.naturalWidth, h = img.naturalHeight;
+    x.clearRect(0, 0, 8, 8); x.drawImage(img, w * .72, 0, w * .28, h * .32, 0, 0, 8, 8);
+    const d = x.getImageData(0, 0, 8, 8).data; let s = 0;
+    for (let i = 0; i < d.length; i += 4) s += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+    return s / 64 / 255;
+  } catch (e) { return 1; }
+}
+document.addEventListener('load', e => {
+  const im = e.target;
+  if (im.tagName !== 'IMG' || !im.parentElement || !im.parentElement.classList.contains('thumb')) return;
+  im.classList.add('ok');
+  const c = im.closest('.card'); if (c) c.classList.toggle('dark', cornerTone(im) < .5);
+}, true);
 document.addEventListener('error', e => {
   const im = e.target; if (im.tagName !== 'IMG') return;
   if (im.dataset.fb) { const f = im.dataset.fb; im.dataset.fb = ''; im.src = f; return; }
@@ -183,6 +218,7 @@ document.addEventListener('error', e => {
 
 /* ---------- details panel (DesignBookmark-style) ---------- */
 const ICON = {
+  check: CHECK,
   ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',
   copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/></svg>'
@@ -207,7 +243,7 @@ function openPanel(id) {
     ${r.description ? `<p class="p-desc">${esc(r.description)}</p>` : ''}
     <div class="p-cta">
       <a class="btn primary wide" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website ${ICON.ext}</a>
-      <button class="sq" data-pcopy aria-label="Copy link" title="Copy link">${ICON.copy}</button>
+      <button class="sq cp" data-pcopy aria-label="Copy link" title="Copy link"><span class="ia">${ICON.copy}</span><span class="ib">${ICON.check}</span></button>
       ${owner ? `<button class="sq" data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
     </div>
     ${r.note ? `<div class="p-note">${esc(r.note)}</div>` : ''}
@@ -239,9 +275,69 @@ $('#panel').addEventListener('click', async e => {
   const o = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-pcopy]'), tg = e.target.closest('[data-tag]');
   if (o && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(o.dataset.open); }
   if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
-  if (cp) { const r = refs.find(x => x.id === openId); try { await navigator.clipboard.writeText(r.url); toast('Link copied'); } catch (err) { toast(r.url, 4000); } }
+  if (cp) { const r = refs.find(x => x.id === openId); copyLink(r.url, cp); }
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); }
 });
+
+async function copyLink(url, btn) {
+  try { await navigator.clipboard.writeText(url); if (btn) { btn.classList.add('done'); setTimeout(() => btn.classList.remove('done'), 1400); } else toast('Link copied', { icon: 'ok' }); }
+  catch (e) { toast(url, 4000); }
+}
+
+/* ---------- popover menu (Bluma Popover Menu, "tap again to delete") ---------- */
+const POPI = {
+  open: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>',
+  ext: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/></svg>',
+  edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',
+  del: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+  img: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+  out: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>'
+};
+let popItems = [];
+function openPop(x, y, items, title) {
+  const p = $('#pop'); popItems = items;
+  p.innerHTML = (title ? `<p class="pop-t">${esc(title)}</p>` : '') + '<span class="pop-hl"></span>' + items.map((it, i) => it === '-' ? '<hr>' :
+    `<button type="button" role="menuitem" data-i="${i}" class="${it.danger ? 'danger' : ''}">${POPI[it.icon] || ''}<span>${esc(it.label)}</span>${it.hint ? `<em>${esc(it.hint)}</em>` : ''}</button>`).join('');
+  p.hidden = false;
+  const w = p.offsetWidth, h = p.offsetHeight;
+  const left = Math.max(8, Math.min(x, innerWidth - w - 8)), top = Math.max(8, Math.min(y, innerHeight - h - 8));
+  p.style.left = left + 'px'; p.style.top = top + 'px';
+  p.style.transformOrigin = `${x - left}px ${y - top}px`;
+  p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
+  const first = p.querySelector('button'); if (first) first.focus({ preventScroll: true });
+}
+function closePop() { const p = $('#pop'); if (!p.hidden) { p.hidden = true; p.classList.remove('on'); } }
+{
+  const p = $('#pop');
+  const moveHl = b => { const hl = p.querySelector('.pop-hl'); if (!hl) return; if (!b) { hl.style.opacity = 0; return; } hl.style.opacity = 1; hl.style.top = b.offsetTop + 'px'; hl.style.height = b.offsetHeight + 'px'; hl.classList.toggle('red', b.classList.contains('danger')); };
+  p.addEventListener('pointermove', e => moveHl(e.target.closest('button')));
+  p.addEventListener('pointerleave', () => moveHl(null));
+  p.addEventListener('focusin', e => moveHl(e.target.closest('button')));
+  p.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    const it = popItems[+b.dataset.i];
+    if (it.confirm && !b.classList.contains('armed')) { b.classList.add('armed'); b.querySelector('span').textContent = it.confirm; moveHl(b); return; }
+    closePop(); it.fn();
+  });
+  p.addEventListener('keydown', e => {
+    const bs = [...p.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length]; n.focus(); }
+    if (e.key === 'Escape') { e.stopPropagation(); closePop(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#pop') && !e.target.closest('#menuBtn')) closePop(); });
+  window.addEventListener('scroll', closePop, { passive: true });
+  window.addEventListener('resize', closePop);
+}
+function cardMenu(r, x, y) {
+  const items = [
+    { icon: 'open', label: 'Open details', fn: () => openPanel(r.id) },
+    { icon: 'ext', label: 'Open site', hint: host(r.url), fn: () => window.open(r.url, '_blank', 'noopener') },
+    { icon: 'copy', label: 'Copy link', fn: () => copyLink(r.url) }
+  ];
+  if (owner) items.push('-', { icon: 'edit', label: 'Edit', fn: () => openModal(r) }, { icon: 'del', label: 'Delete', danger: true, confirm: 'Tap again to delete', fn: () => deleteRef(r.id) });
+  openPop(x, y, items);
+}
 
 /* ---------- load ---------- */
 async function load() {
@@ -292,7 +388,7 @@ function openModal(r, presetUrl) {
   $('#mt').textContent = edit ? 'Edit reference' : 'Add reference';
   $('#fUrl').value = edit ? r.url : (presetUrl || '');
   $('#fStack').value = draft.stack; $('#fNote').value = draft.note; $('#fDate').value = dkey(draft.createdAt);
-  $('#err').textContent = ''; $('#del').hidden = !edit; $('#del').textContent = 'Delete'; $('#refresh').hidden = !edit;
+  $('#err').textContent = ''; $('#del').hidden = !edit; $('#refresh').hidden = !edit;
   $('#save').innerHTML = 'Save <kbd class="k">⌘↵</kbd>';
   setType(draft.type, false); renderTags();
   $('#pv').hidden = !edit; $('#fields').hidden = !edit; $('#save').disabled = !edit;
@@ -345,13 +441,13 @@ pvImg.addEventListener('dragleave', () => pvImg.classList.remove('drag'));
 pvImg.addEventListener('drop', e => { e.preventDefault(); pvImg.classList.remove('drag'); takeImage(e.dataTransfer.files[0]); });
 $('#file').addEventListener('change', e => { takeImage(e.target.files[0]); e.target.value = ''; });
 
-$('#del').addEventListener('click', async () => {
-  const b = $('#del'); if (b.textContent === 'Delete') { b.textContent = 'Click again to delete'; return; }
-  const id = draft.id; b.disabled = true;
-  try { await commitList(l => l.filter(x => x.id !== id), 'Remove ' + (draft.title || id)); closeModal(); toast('Deleted'); }
-  catch (e) { $('#err').textContent = 'Couldn’t delete (' + (e.status || e.message) + ').'; }
-  b.disabled = false;
-});
+{
+  const b = $('#del'); let ht = 0;
+  const start = e => { if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return; if (e.repeat) return; e.preventDefault(); b.classList.add('holding'); clearTimeout(ht); ht = setTimeout(() => { b.classList.remove('holding'); const id = draft.id; closeModal(); deleteRef(id); }, 900); };
+  const stop = () => { clearTimeout(ht); b.classList.remove('holding'); };
+  b.addEventListener('pointerdown', start); b.addEventListener('keydown', start);
+  ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(ev => b.addEventListener(ev, stop));
+}
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   if (!draft) return;
@@ -371,15 +467,27 @@ $('#form').addEventListener('submit', async e => {
       if (blob) { d.thumb = await uploadThumb(d.id, blob); d.image = ''; }
       else if (d.image) d.thumb = '';
     }
-    btn.textContent = 'Saving…';
+    btn.textContent = 'Saving…'; toast('Saving', { icon: 'busy', ms: 0 });
     const rec = clean(d);
     await commitList(l => { const i = l.findIndex(x => x.id === rec.id); if (i >= 0) l[i] = rec; else l.push(rec); return l; }, (refs.some(x => x.id === rec.id) ? 'Update ' : 'Add ') + rec.title);
-    closeModal(); toast('Saved — public page updates in about a minute');
+    closeModal(); toast('Saved · live in about a minute', { icon: 'ok', ms: 3200 });
   } catch (err) {
     btn.disabled = false; btn.innerHTML = 'Save <kbd class="k">⌘↵</kbd>';
     $('#err').textContent = err.status === 401 || err.status === 403 ? 'Token can’t write to the repository. Sign in again.' : 'Couldn’t save (' + (err.status || err.message) + '). Try again.';
   }
 });
+
+function deleteRef(id) {
+  const idx = refs.findIndex(x => x.id === id); if (idx < 0) return;
+  const r = refs[idx];
+  refs.splice(idx, 1); if (openId === id) closePanel(); render();
+  const name = (r.title || host(r.url)).slice(0, 26);
+  toast('Deleted ' + name, { ms: 5000, action: {
+    label: 'Undo',
+    fn: () => { refs.splice(Math.min(idx, refs.length), 0, r); render(); toast('Restored', { icon: 'ok' }); },
+    done: async () => { try { await commitList(l => l.filter(x => x.id !== id), 'Remove ' + r.title); } catch (e) { refs.splice(Math.min(idx, refs.length), 0, r); render(); toast('Couldn’t delete — restored'); } }
+  } });
+}
 
 /* ---------- fetch missing previews (owner) ---------- */
 async function fillMissing() {
@@ -388,7 +496,7 @@ async function fillMissing() {
   const done = {};
   for (let i = 0; i < todo.length; i++) {
     const r = todo[i];
-    toast(`Fetching previews ${i + 1}/${todo.length}`, 0);
+    toast(`Fetching previews ${i + 1}/${todo.length}`, { icon: 'busy', ms: 0 });
     try {
       let img = r.image, m = { description: '' };
       if (!img) { m = await unfurl(r.url); img = m.image && /^https:\/\//.test(m.image) ? m.image : await screenshotOf(r.url); }
@@ -399,7 +507,7 @@ async function fillMissing() {
   }
   const n = Object.keys(done).length;
   if (n) await commitList(l => l.map(x => done[x.id] ? clean({ ...x, ...done[x.id], image: '' }) : x), `Add ${n} previews`);
-  toast(n ? `Added ${n} preview${n > 1 ? 's' : ''}` : 'No previews found', 3000);
+  toast(n ? `Added ${n} preview${n > 1 ? 's' : ''}` : 'No previews found', n ? { icon: 'ok', ms: 3000 } : 3000);
 }
 
 /* ---------- sign in ---------- */
@@ -419,11 +527,43 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 ['ov', 'ovAuth'].forEach(id => $('#' + id).addEventListener('mousedown', e => { if (e.target.id === id) { if (id === 'ov') closeModal(); else e.target.hidden = true; } }));
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { location.hash = b.dataset.tab; b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } });
 $('#stacks').addEventListener('click', e => { const b = e.target.closest('[data-stack]'); if (b) { stack = b.dataset.stack; render(); } });
-$('#month').addEventListener('change', e => { month = e.target.value; render(); });
+let monthOpts = [['', 'All time']];
+{
+  const btn = $('#monthBtn'), list = $('#monthList');
+  let act = 0;
+  const hl = () => { const bs = list.querySelectorAll('[role=option]'), b = bs[act], h = list.querySelector('.sel-hl'); if (b && h) { h.style.top = b.offsetTop + 'px'; h.style.height = b.offsetHeight + 'px'; } bs.forEach((x, i) => x.classList.toggle('act', i === act)); };
+  const open = () => {
+    list.innerHTML = '<span class="sel-hl"></span>' + monthOpts.map(([v, l], i) => `<button type="button" role="option" data-v="${esc(v)}" aria-selected="${v === month}"><span>${esc(l)}</span>${v === month ? CHECK : ''}</button>`).join('');
+    act = Math.max(0, monthOpts.findIndex(o => o[0] === month));
+    list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    list.classList.remove('on'); void list.offsetWidth; list.classList.add('on'); hl();
+  };
+  const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  const pick = v => { month = v; close(); render(); btn.focus(); };
+  btn.addEventListener('click', () => list.hidden ? open() : close());
+  list.addEventListener('pointermove', e => { const b = e.target.closest('[role=option]'); if (b) { act = [...list.querySelectorAll('[role=option]')].indexOf(b); hl(); } });
+  list.addEventListener('click', e => { const b = e.target.closest('[role=option]'); if (b) pick(b.dataset.v); });
+  $('#monthSel').addEventListener('keydown', e => {
+    if (list.hidden) { if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { if (e.target === btn) { e.preventDefault(); open(); } } return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + monthOpts.length) % monthOpts.length; hl(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(monthOpts[act][0]); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); btn.focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#monthSel')) close(); });
+}
 $('#sort').addEventListener('click', () => { sort = sort === 'desc' ? 'asc' : 'desc'; render(); });
 let qt = 0; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value; render(); }, 120); });
 $('#addBtn').addEventListener('click', () => openModal());
-$('#menuBtn').addEventListener('click', e => { e.stopPropagation(); $('#menu').hidden = !$('#menu').hidden; });
+$('#menuBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  if (!$('#pop').hidden) { closePop(); return; }
+  const b = e.currentTarget.getBoundingClientRect(), miss = refs.filter(r => !r.thumb).length;
+  openPop(b.right - 236, b.bottom + 8, [
+    { icon: 'img', label: 'Fetch missing previews', hint: miss ? String(miss) : '', fn: () => fillMissing().catch(() => toast('Couldn’t fetch previews')) },
+    '-',
+    { icon: 'out', label: 'Sign out', fn: () => { LS.set('refs.token', null); token = ''; owner = false; applyOwnerUI(); toast('Signed out'); load(); } }
+  ]);
+});
 document.addEventListener('click', e => { if (!e.target.closest('#menu')) $('#menu').hidden = true; });
 $('#menu').addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return; $('#menu').hidden = true;
@@ -433,9 +573,16 @@ $('#menu').addEventListener('click', e => {
 $('#feed').addEventListener('click', async e => {
   const op = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-copy]'), tg = e.target.closest('[data-tag]');
   if (op && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(op.dataset.open); return; }
+  const cardEl = e.target.closest('.card');
+  if (cardEl && !e.target.closest('.acts, [data-tag], [data-edit], [data-copy], a[target]')) { openPanel(cardEl.dataset.id); return; }
   if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
   if (cp) { const r = refs.find(x => x.id === cp.dataset.copy); try { await navigator.clipboard.writeText(r.url); toast('Link copied'); } catch (err) { toast(r.url, 4000); } }
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+});
+$('#feed').addEventListener('contextmenu', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const r = refs.find(x => x.id === c.dataset.id); if (!r) return;
+  e.preventDefault(); cardMenu(r, e.clientX, e.clientY);
 });
 const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] ? h : 'all'; stack = ''; render(); };
 window.addEventListener('hashchange', fromHash);
@@ -445,6 +592,7 @@ const typing = () => { const a = document.activeElement; return a && /^(INPUT|TE
 document.addEventListener('keydown', e => {
   const open = !$('#ov').hidden;
   if (e.key === 'Escape' && !open && $('#ovAuth').hidden && !$('#panel').hidden && document.activeElement !== $('#q')) { closePanel(); return; }
+  if (e.key === 'Escape' && !$('#pop').hidden) { closePop(); return; }
   if (e.key === 'Escape') { if (open) closeModal(); $('#ovAuth').hidden = true; $('#menu').hidden = true; if (document.activeElement === $('#q')) $('#q').blur(); return; }
   if (open && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!$('#save').disabled) $('#form').requestSubmit(); return; }
   if (typing() || open || !$('#ovAuth').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -460,6 +608,34 @@ document.addEventListener('paste', e => {
   const t = (dt.getData('text') || '').trim();
   if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t)) { e.preventDefault(); openModal(null, t); }
 });
+
+{
+  const box = $('#searchBox'), inp = $('#q'), out = $('#phText');
+  const base = ['dark landing pages', 'iPhone mockups', 'react scroll animation', 'outline icons', 'onboarding flows', 'pitch deck templates', 'GSAP text effects', 'variable fonts'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, ch = 0, dir = 1, timer = 0;
+  const phrases = () => { const tags = [...new Set(refs.flatMap(r => r.tags))].filter(t => t.length > 3).slice(0, 6); return [...base.slice(0, 4), ...tags.map(t => t + ' references'), ...base.slice(4)]; };
+  const idle = () => !inp.value && document.activeElement !== inp;
+  const sync = () => { box.classList.toggle('typing', idle()); };
+  function tick() {
+    clearTimeout(timer);
+    if (!idle()) { sync(); return; }
+    sync();
+    const list = phrases(), p = list[i % list.length];
+    if (reduce) { out.textContent = p; return; }
+    ch += dir; out.textContent = p.slice(0, ch);
+    let wait = dir > 0 ? 55 + Math.random() * 45 : 24;
+    if (dir > 0 && ch >= p.length) { dir = -1; wait = 1700; }
+    else if (dir < 0 && ch <= 0) { dir = 1; i++; wait = 380; }
+    timer = setTimeout(tick, wait);
+  }
+  inp.addEventListener('focus', () => { clearTimeout(timer); sync(); });
+  inp.addEventListener('blur', () => { ch = 0; dir = 1; tick(); });
+  inp.addEventListener('input', sync);
+  // Tab while focused & empty → take the current hint
+  inp.addEventListener('keydown', e => { if (e.key === 'Tab' && !inp.value && out.textContent) { e.preventDefault(); inp.value = phrases()[i % phrases().length]; q = inp.value; render(); sync(); } });
+  setTimeout(tick, 900);
+}
 
 /* ---------- start ---------- */
 fromHash();

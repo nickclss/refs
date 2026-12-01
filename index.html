@@ -9,15 +9,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111'/%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="hdr" id="hdr">
   <div class="wrap top">
     <a class="logo" href="#all" aria-label="refs. home"><span class="mark"></span>refs.</a>
-    <label class="search">
+    <label class="search" id="searchBox">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search references" autocomplete="off" aria-label="Search references">
+      <span class="ph" aria-hidden="true"><span class="ph-pre">Try</span><span id="phText"></span><i class="caret"></i></span>
       <kbd>/</kbd>
     </label>
     <div class="right">
@@ -32,7 +33,10 @@
   <div class="wrap bar">
     <nav class="tabs" id="tabs" role="tablist" aria-label="Types"><span class="ind" id="ind"></span></nav>
     <div class="tools">
-      <select id="month" aria-label="Month"><option value="">All time</option></select>
+      <div class="sel" id="monthSel">
+        <button type="button" class="seg" id="monthBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Month"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>All time</span><svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sel-list" id="monthList" role="listbox" aria-label="Month" hidden></div>
+      </div>
       <button class="seg" id="sort" aria-label="Sort order"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 4v16m0 0-4-4m4 4 4-4M16 20V4m0 0 4 4m-4-4-4 4"/></svg><span>Newest</span></button>
     </div>
   </div>
@@ -85,7 +89,7 @@
     <input type="file" id="file" accept="image/*" hidden>
     <p class="err" id="err" role="alert"></p>
     <div class="mf">
-      <button type="button" class="link danger" id="del" hidden>Delete</button>
+      <button type="button" class="del-hold" id="del" hidden><span>Hold to delete</span></button>
       <button type="button" class="link" id="refresh" hidden>Refresh preview</button>
       <span class="sp"></span>
       <button class="btn primary" id="save" type="submit" disabled>Save <kbd class="k">⌘↵</kbd></button>
@@ -105,9 +109,10 @@
   </form>
 </div>
 
+<div class="pop" id="pop" role="menu" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <datalist id="stackList"><option>React</option><option>CSS</option><option>GSAP</option><option>Framer Motion</option><option>Three.js</option><option>WebGL</option><option>Vue</option><option>Svelte</option><option>SwiftUI</option><option>Tailwind</option><option>Rive</option><option>Lottie</option><option>JS</option></datalist>
-<script src="classify.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="classify.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
