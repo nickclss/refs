@@ -1,0 +1,395 @@
+{
+const { TYPES, classify, titleFrom, host } = window.Classify;
+const TL = Object.fromEntries(TYPES);
+
+/* ---------- config ---------- */
+const DEFAULT_REPO = 'nickclss/refs';
+const BRANCH = 'main';
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+function repoFromLocation() {
+  const h = location.hostname, p = location.pathname.split('/').filter(Boolean);
+  if (h.endsWith('.github.io')) return h.split('.')[0] + '/' + (p[0] && !p[0].includes('.') ? p[0] : h);
+  return '';
+}
+let REPO = LS.get('refs.repo') || repoFromLocation() || DEFAULT_REPO;
+let token = LS.get('refs.token') || '';
+
+/* ---------- state ---------- */
+let refs = [], fileSha = null, loaded = false, owner = false;
+let tab = 'all', stack = '', q = '', sort = 'desc', month = '';
+const localThumbs = new Map();
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = u => { u = String(u || '').trim(); if (!u) return ''; if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = 'https://' + u; u = u.replace(/^http:\/\//i, 'https://'); try { const x = new URL(u); return x.protocol === 'https:' && x.hostname.includes('.') ? x.href : ''; } catch (e) { return ''; } };
+const pad = n => String(n).padStart(2, '0');
+const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const mkey = t => dkey(t).slice(0, 7);
+const dayLabel = t => { const now = new Date(), k = dkey(t); if (k === dkey(now)) return 'Today'; if (k === dkey(now - 864e5)) return 'Yesterday'; const d = new Date(t); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(d.getFullYear() !== now.getFullYear() ? { year: 'numeric' } : {}) }); };
+const timeLabel = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const fav = h => 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(h) + '&sz=64';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, '')), c => c.charCodeAt(0)));
+const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
+let tt = 0;
+function toast(msg, ms = 2400) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); if (ms) tt = setTimeout(() => t.classList.remove('on'), ms); }
+
+function clean(r) {
+  r = r && typeof r === 'object' ? r : {};
+  const thumb = typeof r.thumb === 'string' && /^thumbs\/[\w.-]+\.(webp|png|jpe?g|gif)$/i.test(r.thumb) ? r.thumb : '';
+  const image = typeof r.image === 'string' && /^https:\/\//.test(r.image) ? r.image : '';
+  return {
+    id: String(r.id || uid()).replace(/[^\w.-]/g, '').slice(0, 40) || uid(),
+    url: norm(r.url), title: String(r.title || '').slice(0, 200), description: String(r.description || '').slice(0, 400),
+    type: TL[r.type] ? r.type : 'other', stack: String(r.stack || '').slice(0, 40),
+    tags: Array.isArray(r.tags) ? r.tags.map(x => String(x).slice(0, 32)).filter(Boolean).slice(0, 12) : [],
+    note: String(r.note || '').slice(0, 1000), thumb, image, createdAt: Number(r.createdAt) || Date.now()
+  };
+}
+const store = r => { const o = { ...r }; for (const k of ['description', 'stack', 'note', 'thumb', 'image']) if (!o[k]) delete o[k]; if (!o.tags.length) delete o.tags; return o; };
+
+/* ---------- GitHub ---------- */
+async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com/repos/' + REPO + path, { cache: 'no-store', ...opt, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {}) } });
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+async function fetchRemote() {
+  try { const j = await gh('/contents/refs.json?ref=' + BRANCH); return { list: JSON.parse(b64dec(j.content)), sha: j.sha }; }
+  catch (e) { if (e.status === 404) return { list: [], sha: null }; throw e; }
+}
+async function commitList(fn, message) {
+  for (let i = 0; i < 3; i++) {
+    const { list, sha } = await fetchRemote();
+    const next = fn((Array.isArray(list) ? list : []).map(clean)).map(store);
+    try {
+      const r = await gh('/contents/refs.json', { method: 'PUT', body: JSON.stringify({ message, branch: BRANCH, content: b64enc(JSON.stringify(next, null, 1) + '\n'), ...(sha ? { sha } : {}) }) });
+      fileSha = r.content.sha; refs = next.map(clean); render(); return;
+    } catch (e) { if (!(e.status === 409 || e.status === 422) || i === 2) throw e; }
+  }
+}
+async function putFile(path, b64, message) {
+  await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify({ message, branch: BRANCH, content: b64 }) });
+}
+
+/* ---------- unfurl (Microlink) + image proxy (weserv) ---------- */
+async function unfurl(url) {
+  const r = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(url));
+  if (r.status === 429) throw Object.assign(new Error('limit'), { limit: true });
+  const j = await r.json();
+  if (j.status !== 'success') throw new Error('unfurl');
+  const d = j.data || {};
+  return { title: d.title || '', description: d.description || '', publisher: d.publisher || '', image: d.image && d.image.url || '' };
+}
+async function screenshotOf(url) {
+  const r = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(url) + '&screenshot=true&meta=false&viewport.width=1440&viewport.height=900');
+  if (r.status === 429) throw Object.assign(new Error('limit'), { limit: true });
+  const j = await r.json();
+  return j.status === 'success' && j.data && j.data.screenshot ? j.data.screenshot.url : '';
+}
+async function grabImage(src) {
+  const r = await fetch('https://images.weserv.nl/?url=' + encodeURIComponent(src) + '&w=1200&h=750&fit=cover&a=top&output=webp&q=80');
+  if (!r.ok) throw new Error('image');
+  const b = await r.blob(); if (!/^image\//.test(b.type) || b.size < 500) throw new Error('image');
+  return b;
+}
+async function shrink(f) {
+  if (f.type === 'image/gif' && f.size < 4e6) return f;
+  try { const bmp = await createImageBitmap(f); const s = Math.min(1, 1200 / bmp.width); const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(x => r(x || f), 'image/webp', .85)); } catch (e) { return f; }
+}
+async function uploadThumb(id, blob) {
+  const ext = blob.type === 'image/gif' ? 'gif' : blob.type === 'image/png' ? 'png' : blob.type === 'image/jpeg' ? 'jpg' : 'webp';
+  const path = 'thumbs/' + id + '-' + Date.now().toString(36) + '.' + ext;
+  await putFile(path, await blobB64(blob), 'Cover for ' + id);
+  localThumbs.set(path, URL.createObjectURL(blob));
+  return path;
+}
+
+/* ---------- render ---------- */
+function visible() {
+  const s = q.trim().toLowerCase();
+  let v = refs.filter(r => (tab === 'all' || r.type === tab) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
+  if (s) v = v.filter(r => [r.title, r.url, r.description, r.note, r.stack, r.tags.join(' '), TL[r.type]].join(' ').toLowerCase().includes(s));
+  return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
+}
+function thumbSrc(r) { return r.thumb ? (localThumbs.get(r.thumb) || r.thumb) : r.image; }
+function cover(r, h) { return `<span class="cov"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span>`; }
+
+function renderBar() {
+  const c = { all: refs.length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
+  const keep = ['all', 'icons', 'mockups', 'sites', 'galleries', 'code', 'decks'];
+  $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
+    .map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>`).join('');
+  placeInd();
+  const months = [...new Set(refs.map(r => mkey(r.createdAt)))].sort().reverse();
+  $('#month').innerHTML = '<option value="">All time</option>' + months.map(m => { const [y, mo] = m.split('-'); return `<option value="${esc(m)}"${m === month ? ' selected' : ''}>${new Date(+y, +mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</option>`; }).join('');
+  const stacks = [...new Set(refs.filter(r => r.type === 'code' && r.stack).map(r => r.stack))].sort();
+  const st = $('#stacks'); st.hidden = tab !== 'code' || !stacks.length;
+  st.innerHTML = ['', ...stacks].map(s => `<button class="sc" data-stack="${esc(s)}" aria-pressed="${s === stack}">${esc(s || 'All stacks')}</button>`).join('');
+  $('#sort span').textContent = sort === 'desc' ? 'Newest' : 'Oldest';
+  $('#missN').textContent = refs.filter(r => !r.thumb).length || '';
+}
+function placeInd() {
+  const a = document.querySelector('.tab[aria-selected=true]'), ind = $('#ind');
+  if (!a || !ind) return;
+  ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px';
+}
+function card(r, i) {
+  const h = host(r.url), t = r.title || h, src = thumbSrc(r);
+  const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : '')}">` : '';
+  return `<article class="card" style="--i:${Math.min(i, 14)}">
+    <a class="thumb t-${r.type}" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(t)}">${cover(r, h)}${img}${tab === 'all' ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
+    <div class="acts">
+      <button data-copy="${esc(r.id)}" aria-label="Copy link" title="Copy link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/></svg></button>
+      ${owner ? `<button data-edit="${esc(r.id)}" aria-label="Edit" title="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></button>` : ''}
+    </div>
+    <div class="meta">
+      <a class="ttl" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t)}</a>
+      ${r.note || r.description ? `<p class="desc">${esc(r.note || r.description)}</p>` : ''}
+      <div class="sub"><img src="${esc(fav(h))}" alt="" loading="lazy"><span class="h">${esc(h)}${r.stack ? ' · ' + esc(r.stack) : ''}</span><span class="t">${timeLabel(r.createdAt)}</span></div>
+      ${r.tags.length ? `<div class="tags">${r.tags.slice(0, 4).map(x => `<button data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+    </div>
+  </article>`;
+}
+function render() {
+  renderBar();
+  const feed = $('#feed');
+  if (!loaded) { feed.innerHTML = `<div class="grid" style="margin-top:56px">${'<div class="skel"><i></i><i></i></div>'.repeat(8)}</div>`; return; }
+  const v = visible();
+  if (!v.length) {
+    feed.innerHTML = refs.length ? `<div class="empty"><b>Nothing found</b>Try another tab, month or search.</div>`
+      : `<div class="empty"><b>No references yet</b>${owner ? 'Paste a link anywhere on the page, or press N.' : 'Check back soon.'}</div>`;
+    return;
+  }
+  const groups = []; let cur = null;
+  v.forEach(r => { const k = dkey(r.createdAt); if (!cur || cur.k !== k) { cur = { k, t: r.createdAt, items: [] }; groups.push(cur); } cur.items.push(r); });
+  let n = 0;
+  feed.innerHTML = groups.map(g => `<section><div class="day"><span>${esc(dayLabel(g.t))}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
+}
+// images: fade in on load, fall back to raw.githubusercontent, then to the cover
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.closest('.thumb')) e.target.classList.add('ok'); }, true);
+document.addEventListener('error', e => {
+  const im = e.target; if (im.tagName !== 'IMG') return;
+  if (im.dataset.fb) { const f = im.dataset.fb; im.dataset.fb = ''; im.src = f; return; }
+  if (im.closest('.thumb')) im.remove(); else im.style.visibility = 'hidden';
+}, true);
+
+/* ---------- load ---------- */
+async function load() {
+  render();
+  try {
+    if (owner) { const { list, sha } = await fetchRemote(); fileSha = sha; refs = (Array.isArray(list) ? list : []).map(clean).filter(r => r.url); }
+    else { const r = await fetch('refs.json?v=' + Date.now(), { cache: 'no-store' }); refs = r.ok ? (await r.json()).map(clean).filter(r => r.url) : []; }
+  } catch (e) { toast('Couldn’t load references'); refs = []; }
+  loaded = true; render();
+}
+async function checkOwner() {
+  if (!token) return false;
+  try { const j = await gh(''); return !!(j.permissions && j.permissions.push); } catch (e) { return false; }
+}
+function applyOwnerUI() { $('#addBtn').hidden = !owner; $('#menuBtn').hidden = !owner; $('#signin').hidden = owner; }
+
+/* ---------- add / edit modal ---------- */
+let draft = null, lastUnfurled = '', typeTouched = false, titleTouched = false, tagsTouched = false, ut = 0, unfurlSeq = 0;
+$('#fTypes').innerHTML = TYPES.map(([k, l]) => `<button type="button" role="radio" data-type="${k}" aria-checked="false">${esc(l)}</button>`).join('');
+function setType(k, auto) {
+  draft.type = k;
+  document.querySelectorAll('#fTypes button').forEach(b => b.setAttribute('aria-checked', b.dataset.type === k));
+  $('#stackRow').hidden = k !== 'code';
+  $('#autoBadge').hidden = !auto;
+}
+function renderTags() {
+  const box = $('#tagbox'), inp = $('#tagIn');
+  box.querySelectorAll('span').forEach(s => s.remove());
+  draft.tags.forEach((t, i) => { const s = document.createElement('span'); s.textContent = t; const b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove ' + t); b.dataset.rm = i; s.appendChild(b); box.insertBefore(s, inp); });
+}
+function setPreviewImg(src, loading) {
+  const el = $('#pvImg'), h = host(draft.url);
+  el.classList.toggle('loading', !!loading);
+  el.innerHTML = loading ? '' : (src ? `<img src="${esc(src)}" alt="">` : `<span class="cov t-${draft.type}"><img src="${esc(fav(h))}" alt=""><b>${esc(h)}</b></span>`) + '<span class="swap">Paste or drop to replace</span>';
+}
+function showPreview() {
+  $('#pv').hidden = false; $('#fields').hidden = false;
+  $('#fTitle').value = draft.title; $('#pvDesc').textContent = draft.description;
+  const h = host(draft.url); $('#pvHost').innerHTML = `<img src="${esc(fav(h))}" alt="">${esc(h)}`;
+  $('#save').disabled = false;
+}
+function openModal(r, presetUrl) {
+  if (!owner) return;
+  const edit = !!r;
+  draft = edit ? { ...r, tags: [...r.tags], blob: null, imgChanged: false } : { id: uid(), url: '', title: '', description: '', type: 'sites', stack: '', tags: [], note: '', thumb: '', image: '', createdAt: Date.now(), blob: null, imgChanged: false };
+  typeTouched = titleTouched = tagsTouched = edit; lastUnfurled = edit ? draft.url : '';
+  $('#mt').textContent = edit ? 'Edit reference' : 'Add reference';
+  $('#fUrl').value = edit ? r.url : (presetUrl || '');
+  $('#fStack').value = draft.stack; $('#fNote').value = draft.note; $('#fDate').value = dkey(draft.createdAt);
+  $('#err').textContent = ''; $('#del').hidden = !edit; $('#del').textContent = 'Delete'; $('#refresh').hidden = !edit;
+  $('#save').innerHTML = 'Save <kbd class="k">⌘↵</kbd>';
+  setType(draft.type, false); renderTags();
+  $('#pv').hidden = !edit; $('#fields').hidden = !edit; $('#save').disabled = !edit;
+  if (edit) { showPreview(); setPreviewImg(thumbSrc(r)); }
+  $('#ov').hidden = false;
+  setTimeout(() => $('#fUrl').focus(), 20);
+  if (presetUrl) runUnfurl();
+}
+function closeModal() { $('#ov').hidden = true; draft = null; }
+async function runUnfurl(force) {
+  const url = norm($('#fUrl').value);
+  if (!url || (!force && url === lastUnfurled)) return;
+  lastUnfurled = url; draft.url = url;
+  const seq = ++unfurlSeq;
+  if (!titleTouched) draft.title = titleFrom(url, '');
+  showPreview(); setPreviewImg('', true); $('#err').textContent = '';
+  let meta = { title: '', description: '', image: '' };
+  try { meta = await unfurl(url); } catch (e) { if (e.limit) $('#err').textContent = 'Daily preview limit reached — saved without auto-fill.'; }
+  if (seq !== unfurlSeq || !draft) return;
+  if (!titleTouched) draft.title = titleFrom(url, meta.title, meta.publisher);
+  draft.description = meta.description || '';
+  const g = classify(url, meta.title, meta.description);
+  if (!typeTouched) setType(g.type, true);
+  if (!draft.stack && g.stack) { draft.stack = g.stack; $('#fStack').value = g.stack; }
+  if (!tagsTouched) { draft.tags = g.tags; renderTags(); }
+  showPreview();
+  let img = meta.image && /^https:\/\//.test(meta.image) ? meta.image : '';
+  if (!img) { setPreviewImg('', true); try { img = await screenshotOf(url); } catch (e) {} }
+  if (seq !== unfurlSeq || !draft) return;
+  if (!draft.blob) { draft.image = img; draft.imgChanged = true; setPreviewImg(img); }
+}
+$('#fUrl').addEventListener('input', () => { clearTimeout(ut); ut = setTimeout(() => runUnfurl(), 450); });
+$('#fUrl').addEventListener('paste', () => setTimeout(() => runUnfurl(), 0));
+$('#fTitle').addEventListener('input', e => { titleTouched = true; draft.title = e.target.value; });
+$('#fTypes').addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (b) { typeTouched = true; setType(b.dataset.type, false); } });
+$('#refresh').addEventListener('click', () => { titleTouched = typeTouched = tagsTouched = false; runUnfurl(true); });
+$('#tagbox').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { tagsTouched = true; draft.tags.splice(+b.dataset.rm, 1); renderTags(); } else $('#tagIn').focus(); });
+$('#tagIn').addEventListener('keydown', e => {
+  const v = e.target.value.trim().replace(/,$/, '');
+  if ((e.key === 'Enter' || e.key === ',') && v) { e.preventDefault(); tagsTouched = true; if (!draft.tags.includes(v.toLowerCase())) draft.tags.push(v.toLowerCase()); e.target.value = ''; renderTags(); }
+  else if (e.key === 'Enter') e.preventDefault();
+  else if (e.key === 'Backspace' && !e.target.value && draft.tags.length) { tagsTouched = true; draft.tags.pop(); renderTags(); }
+});
+async function takeImage(f) { if (!f || !/^image\//.test(f.type) || !draft) return; draft.blob = await shrink(f); draft.imgChanged = true; if ($('#pv').hidden) showPreview(); setPreviewImg(URL.createObjectURL(draft.blob)); }
+const pvImg = $('#pvImg');
+pvImg.addEventListener('click', () => $('#file').click());
+pvImg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
+pvImg.addEventListener('dragover', e => { e.preventDefault(); pvImg.classList.add('drag'); });
+pvImg.addEventListener('dragleave', () => pvImg.classList.remove('drag'));
+pvImg.addEventListener('drop', e => { e.preventDefault(); pvImg.classList.remove('drag'); takeImage(e.dataTransfer.files[0]); });
+$('#file').addEventListener('change', e => { takeImage(e.target.files[0]); e.target.value = ''; });
+
+$('#del').addEventListener('click', async () => {
+  const b = $('#del'); if (b.textContent === 'Delete') { b.textContent = 'Click again to delete'; return; }
+  const id = draft.id; b.disabled = true;
+  try { await commitList(l => l.filter(x => x.id !== id), 'Remove ' + (draft.title || id)); closeModal(); toast('Deleted'); }
+  catch (e) { $('#err').textContent = 'Couldn’t delete (' + (e.status || e.message) + ').'; }
+  b.disabled = false;
+});
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!draft) return;
+  const url = norm($('#fUrl').value);
+  if (!url) { $('#err').textContent = 'Paste a valid link.'; $('#fUrl').focus(); return; }
+  const btn = $('#save'); btn.disabled = true; $('#err').textContent = '';
+  try {
+    const d = draft;
+    d.url = url; d.title = $('#fTitle').value.trim() || titleFrom(url, '');
+    d.stack = d.type === 'code' ? $('#fStack').value.trim() : ''; d.note = $('#fNote').value.trim();
+    const dv = $('#fDate').value;
+    if (dv && dv !== dkey(d.createdAt)) { const [y, m, dd] = dv.split('-').map(Number); d.createdAt = dv === dkey(Date.now()) ? Date.now() : new Date(y, m - 1, dd, 12).getTime(); }
+    if (d.imgChanged) {
+      btn.textContent = 'Saving cover…';
+      let blob = d.blob;
+      if (!blob && d.image) { try { blob = await grabImage(d.image); } catch (err) { blob = null; } }
+      if (blob) { d.thumb = await uploadThumb(d.id, blob); d.image = ''; }
+      else if (d.image) d.thumb = '';
+    }
+    btn.textContent = 'Saving…';
+    const rec = clean(d);
+    await commitList(l => { const i = l.findIndex(x => x.id === rec.id); if (i >= 0) l[i] = rec; else l.push(rec); return l; }, (refs.some(x => x.id === rec.id) ? 'Update ' : 'Add ') + rec.title);
+    closeModal(); toast('Saved — public page updates in about a minute');
+  } catch (err) {
+    btn.disabled = false; btn.innerHTML = 'Save <kbd class="k">⌘↵</kbd>';
+    $('#err').textContent = err.status === 401 || err.status === 403 ? 'Token can’t write to the repository. Sign in again.' : 'Couldn’t save (' + (err.status || err.message) + '). Try again.';
+  }
+});
+
+/* ---------- fetch missing previews (owner) ---------- */
+async function fillMissing() {
+  const todo = refs.filter(r => !r.thumb);
+  if (!todo.length) { toast('Every reference has a preview'); return; }
+  const done = {};
+  for (let i = 0; i < todo.length; i++) {
+    const r = todo[i];
+    toast(`Fetching previews ${i + 1}/${todo.length}`, 0);
+    try {
+      const m = await unfurl(r.url);
+      let img = m.image && /^https:\/\//.test(m.image) ? m.image : await screenshotOf(r.url);
+      if (!img) continue;
+      const path = await uploadThumb(r.id, await grabImage(img));
+      done[r.id] = { thumb: path, description: r.description || m.description || '' };
+    } catch (e) { if (e.limit) { toast('Daily preview limit reached — try again tomorrow', 4000); break; } }
+  }
+  const n = Object.keys(done).length;
+  if (n) await commitList(l => l.map(x => done[x.id] ? clean({ ...x, ...done[x.id], image: '' }) : x), `Add ${n} previews`);
+  toast(n ? `Added ${n} preview${n > 1 ? 's' : ''}` : 'No previews found', 3000);
+}
+
+/* ---------- sign in ---------- */
+function openAuth() { $('#aRepo').value = REPO; $('#aTok').value = ''; $('#aErr').textContent = ''; $('#ovAuth').hidden = false; setTimeout(() => $('#aTok').focus(), 20); }
+$('#signin').addEventListener('click', openAuth);
+$('#authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const repo = $('#aRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), tok = $('#aTok').value.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !tok) { $('#aErr').textContent = 'Fill in the repository and token.'; return; }
+  REPO = repo; token = tok;
+  if (await checkOwner()) { LS.set('refs.repo', repo); LS.set('refs.token', tok); owner = true; $('#ovAuth').hidden = true; applyOwnerUI(); toast('Signed in'); load(); }
+  else { token = ''; $('#aErr').textContent = 'This token can’t write to ' + repo + '.'; }
+});
+
+/* ---------- interactions ---------- */
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { closeModal(); $('#ovAuth').hidden = true; }));
+['ov', 'ovAuth'].forEach(id => $('#' + id).addEventListener('mousedown', e => { if (e.target.id === id) { if (id === 'ov') closeModal(); else e.target.hidden = true; } }));
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { location.hash = b.dataset.tab; b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } });
+$('#stacks').addEventListener('click', e => { const b = e.target.closest('[data-stack]'); if (b) { stack = b.dataset.stack; render(); } });
+$('#month').addEventListener('change', e => { month = e.target.value; render(); });
+$('#sort').addEventListener('click', () => { sort = sort === 'desc' ? 'asc' : 'desc'; render(); });
+let qt = 0; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value; render(); }, 120); });
+$('#addBtn').addEventListener('click', () => openModal());
+$('#menuBtn').addEventListener('click', e => { e.stopPropagation(); $('#menu').hidden = !$('#menu').hidden; });
+document.addEventListener('click', e => { if (!e.target.closest('#menu')) $('#menu').hidden = true; });
+$('#menu').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return; $('#menu').hidden = true;
+  if (a.dataset.act === 'fill') fillMissing().catch(() => toast('Couldn’t fetch previews'));
+  if (a.dataset.act === 'signout') { LS.set('refs.token', null); token = ''; owner = false; applyOwnerUI(); toast('Signed out'); load(); }
+});
+$('#feed').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-copy]'), tg = e.target.closest('[data-tag]');
+  if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
+  if (cp) { const r = refs.find(x => x.id === cp.dataset.copy); try { await navigator.clipboard.writeText(r.url); toast('Link copied'); } catch (err) { toast(r.url, 4000); } }
+  if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+});
+const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] ? h : 'all'; stack = ''; render(); };
+window.addEventListener('hashchange', fromHash);
+window.addEventListener('resize', placeInd);
+new ResizeObserver(() => document.documentElement.style.setProperty('--hh', $('#hdr').offsetHeight + 'px')).observe($('#hdr'));
+const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+document.addEventListener('keydown', e => {
+  const open = !$('#ov').hidden;
+  if (e.key === 'Escape') { if (open) closeModal(); $('#ovAuth').hidden = true; $('#menu').hidden = true; if (document.activeElement === $('#q')) $('#q').blur(); return; }
+  if (open && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!$('#save').disabled) $('#form').requestSubmit(); return; }
+  if (typing() || open || !$('#ovAuth').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
+  else if ((e.key === 'n' || e.key === 'N') && owner) { e.preventDefault(); openModal(); }
+});
+document.addEventListener('paste', e => {
+  const dt = e.clipboardData; if (!dt) return;
+  if (!$('#ov').hidden) { const img = [...dt.files].find(f => /^image\//.test(f.type)); if (img) { e.preventDefault(); takeImage(img); } return; }
+  if (typing() || !owner) return;
+  const t = (dt.getData('text') || '').trim();
+  if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t)) { e.preventDefault(); openModal(null, t); }
+});
+
+/* ---------- start ---------- */
+fromHash();
+(async () => { owner = await checkOwner(); if (token && !owner) LS.set('refs.token', null); applyOwnerUI(); load(); })();
+}

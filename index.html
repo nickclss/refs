@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>refs. — design references</title>
+<meta name="description" content="A personal library of design references: icons, mockups, sites, UI galleries, code and motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111'/%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap top">
+    <a class="logo" href="#all" aria-label="refs. home"><span class="mark"></span>refs.</a>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search references" autocomplete="off" aria-label="Search references">
+      <kbd>/</kbd>
+    </label>
+    <div class="right">
+      <button class="btn primary" id="addBtn" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add</span><kbd class="k">N</kbd></button>
+      <button class="icon-btn" id="menuBtn" hidden aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+      <div class="menu" id="menu" hidden>
+        <button data-act="fill">Fetch missing previews <span id="missN"></span></button>
+        <button data-act="signout">Sign out</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap bar">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Types"><span class="ind" id="ind"></span></nav>
+    <div class="tools">
+      <select id="month" aria-label="Month"><option value="">All time</option></select>
+      <button class="seg" id="sort" aria-label="Sort order"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 4v16m0 0-4-4m4 4 4-4M16 20V4m0 0 4 4m-4-4-4 4"/></svg><span>Newest</span></button>
+    </div>
+  </div>
+  <div class="wrap stacks" id="stacks" hidden></div>
+</header>
+
+<main class="wrap" id="main">
+  <h1 class="sr">Design references</h1>
+  <div id="feed"></div>
+</main>
+
+<footer class="wrap foot">
+  <span>refs. — collected by Nikita Yukhnovich</span>
+  <button class="link" id="signin">Owner sign in</button>
+</footer>
+
+<!-- add / edit -->
+<div class="ov" id="ov" hidden>
+  <form class="modal" id="form" novalidate autocomplete="off">
+    <div class="mh">
+      <h2 id="mt">Add reference</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <label class="urlf">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+      <input id="fUrl" type="url" inputmode="url" placeholder="Paste a link" aria-label="Link">
+    </label>
+    <div class="pv" id="pv" hidden>
+      <div class="pv-img" id="pvImg" tabindex="0" role="button" aria-label="Cover image: paste, drop or click to replace"></div>
+      <div class="pv-meta">
+        <input class="pv-title" id="fTitle" placeholder="Title" aria-label="Title">
+        <p class="pv-desc" id="pvDesc"></p>
+        <div class="pv-host" id="pvHost"></div>
+      </div>
+    </div>
+    <div class="fields" id="fields" hidden>
+      <div class="fl"><span class="lab">Type <i id="autoBadge">auto</i></span><div class="types" id="fTypes" role="radiogroup" aria-label="Type"></div></div>
+      <div class="fl" id="stackRow"><span class="lab">Stack</span><input class="inp" id="fStack" list="stackList" placeholder="React, GSAP, CSS…"></div>
+      <div class="fl"><span class="lab">Tags</span><div class="tagbox" id="tagbox"><input id="tagIn" placeholder="Add tag" aria-label="Add tag"></div></div>
+      <details class="more"><summary>Note and date</summary>
+        <div class="fl"><span class="lab">Note</span><textarea class="inp" id="fNote" rows="2" placeholder="What to look at"></textarea></div>
+        <div class="fl"><span class="lab">Added</span><input class="inp" id="fDate" type="date"></div>
+      </details>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <p class="err" id="err" role="alert"></p>
+    <div class="mf">
+      <button type="button" class="link danger" id="del" hidden>Delete</button>
+      <button type="button" class="link" id="refresh" hidden>Refresh preview</button>
+      <span class="sp"></span>
+      <button class="btn primary" id="save" type="submit" disabled>Save <kbd class="k">⌘↵</kbd></button>
+    </div>
+  </form>
+</div>
+
+<!-- sign in -->
+<div class="ov" id="ovAuth" hidden>
+  <form class="modal sm" id="authForm" novalidate>
+    <div class="mh"><h2>Owner sign in</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="hint">Paste a GitHub token with write access to this repository. It stays in this browser only.</p>
+    <div class="fl"><span class="lab">Repository</span><input class="inp" id="aRepo" placeholder="owner/repo"></div>
+    <div class="fl"><span class="lab">Token</span><input class="inp" id="aTok" type="password" placeholder="github_pat_…"></div>
+    <p class="err" id="aErr" role="alert"></p>
+    <div class="mf"><span class="sp"></span><button class="btn primary" type="submit">Sign in</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<datalist id="stackList"><option>React</option><option>CSS</option><option>GSAP</option><option>Framer Motion</option><option>Three.js</option><option>WebGL</option><option>Vue</option><option>Svelte</option><option>SwiftUI</option><option>Tailwind</option><option>Rive</option><option>Lottie</option><option>JS</option></datalist>
+<script src="classify.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
