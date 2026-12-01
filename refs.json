@@ -1,10 +1,110 @@
 [
- {"id":"s1","url":"https://60fps.design/","title":"60fps","description":"Endless collection of delightful details from best-in-class apps.","type":"galleries","tags":["animation","mobile"],"createdAt":1796128800000},
- {"id":"s2","url":"https://lucide.dev/","title":"Lucide","description":"Beautiful & consistent icon toolkit made by the community.","type":"icons","tags":["outline","open source"],"createdAt":1796116500000},
- {"id":"s3","url":"https://designbookmark.com/motion","title":"DesignBookmark — Motion","type":"code","stack":"React","tags":["react","animation","components"],"createdAt":1796058300000},
- {"id":"s4","url":"https://refero.design/","title":"Refero","description":"The largest library of real-world design references.","type":"galleries","tags":["web","mobile"],"createdAt":1796034000000},
- {"id":"s5","url":"https://ls.graphics/","title":"LS Graphics","description":"Premium mockups and design resources.","type":"mockups","tags":["device","print"],"createdAt":1795701600000},
- {"id":"s6","url":"https://bluma.design/","title":"Bluma","description":"React and SwiftUI components.","type":"code","stack":"React","tags":["react","components"],"createdAt":1794483000000},
- {"id":"s7","url":"https://gsap.com/","title":"GSAP","description":"A wildly robust JavaScript animation library built for professionals.","type":"code","stack":"GSAP","tags":["gsap","animation","scroll"],"createdAt":1791647100000},
- {"id":"s8","url":"https://mobbin.com/","title":"Mobbin","description":"Discover real-world design inspiration.","type":"galleries","tags":["mobile","web"],"createdAt":1791623400000}
+ {
+  "id": "s1",
+  "url": "https://60fps.design/",
+  "title": "60fps",
+  "description": "Endless collection of delightful details from best-in-class apps.",
+  "type": "galleries",
+  "tags": [
+   "animation",
+   "mobile"
+  ],
+  "createdAt": 1796128800000,
+  "image": "https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif"
+ },
+ {
+  "id": "s2",
+  "url": "https://lucide.dev/",
+  "title": "Lucide",
+  "description": "Beautiful & consistent icon toolkit made by the community.",
+  "type": "icons",
+  "tags": [
+   "outline",
+   "open source"
+  ],
+  "createdAt": 1796116500000,
+  "image": "https://lucide.dev/og.png"
+ },
+ {
+  "id": "s3",
+  "url": "https://designbookmark.com/motion",
+  "title": "DesignBookmark — Motion",
+  "type": "code",
+  "stack": "React",
+  "tags": [
+   "react",
+   "animation",
+   "components"
+  ],
+  "createdAt": 1796058300000,
+  "image": "https://designbookmark.com/opengraph-image.png"
+ },
+ {
+  "id": "s4",
+  "url": "https://refero.design/",
+  "title": "Refero",
+  "description": "The largest library of real-world design references.",
+  "type": "galleries",
+  "tags": [
+   "web",
+   "mobile"
+  ],
+  "createdAt": 1796034000000,
+  "image": "https://refero.design/open-graph-5-1200x630.png"
+ },
+ {
+  "id": "s5",
+  "url": "https://ls.graphics/",
+  "title": "LS Graphics",
+  "description": "Premium mockups and design resources.",
+  "type": "mockups",
+  "tags": [
+   "device",
+   "print"
+  ],
+  "createdAt": 1795701600000,
+  "image": "https://ls-graphics-directus-direct.b-cdn.net/assets/922a8882-1999-4a16-8d2d-a3983a929e23"
+ },
+ {
+  "id": "s6",
+  "url": "https://bluma.design/",
+  "title": "Bluma",
+  "description": "Animated components for SwiftUI and React, live in your browser.",
+  "type": "code",
+  "stack": "React",
+  "tags": [
+   "react",
+   "components"
+  ],
+  "createdAt": 1794483000000,
+  "image": "https://image.thum.io/get/width/1440/crop/900/noanimate/https://bluma.design/"
+ },
+ {
+  "id": "s7",
+  "url": "https://gsap.com/",
+  "title": "GSAP",
+  "description": "A wildly robust JavaScript animation library built for professionals.",
+  "type": "code",
+  "stack": "GSAP",
+  "tags": [
+   "gsap",
+   "animation",
+   "scroll"
+  ],
+  "createdAt": 1791647100000,
+  "image": "https://gsap.com/GSAP-share-image.png"
+ },
+ {
+  "id": "s8",
+  "url": "https://mobbin.com/",
+  "title": "Mobbin",
+  "description": "Discover real-world design inspiration.",
+  "type": "galleries",
+  "tags": [
+   "mobile",
+   "web"
+  ],
+  "createdAt": 1791623400000,
+  "image": "https://mobbin.com/mobbin-marketing-pages/images/og/mobbin.png"
+ }
 ]

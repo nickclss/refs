@@ -76,19 +76,21 @@ async function putFile(path, b64, message) {
 
 /* ---------- unfurl (Microlink) + image proxy (weserv) ---------- */
 async function unfurl(url) {
-  const r = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(url));
-  if (r.status === 429) throw Object.assign(new Error('limit'), { limit: true });
-  const j = await r.json();
-  if (j.status !== 'success') throw new Error('unfurl');
-  const d = j.data || {};
-  return { title: d.title || '', description: d.description || '', publisher: d.publisher || '', image: d.image && d.image.url || '' };
+  // 1) Microlink (fast, clean); 2) Jina reader fallback (parses og: tags from the page HTML)
+  try {
+    const r = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(url));
+    const j = await r.json();
+    if (j.status === 'success') { const d = j.data || {}; return { title: d.title || '', description: d.description || '', publisher: d.publisher || '', image: d.image && d.image.url || '' }; }
+  } catch (e) {}
+  const r = await fetch('https://r.jina.ai/' + url, { headers: { 'X-Return-Format': 'html' } });
+  if (!r.ok) throw Object.assign(new Error('unfurl'), { limit: r.status === 429 });
+  const d = new DOMParser().parseFromString(await r.text(), 'text/html');
+  const m = s => (d.querySelector(s) || { getAttribute: () => '' }).getAttribute('content') || '';
+  let image = m('meta[property="og:image"]') || m('meta[name="og:image"]') || m('meta[name="twitter:image"]') || m('meta[property="twitter:image"]');
+  try { image = image ? new URL(image, url).href : ''; } catch (e) { image = ''; }
+  return { title: m('meta[property="og:title"]') || d.title || '', description: m('meta[property="og:description"]') || m('meta[name="description"]'), publisher: m('meta[property="og:site_name"]'), image };
 }
-async function screenshotOf(url) {
-  const r = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(url) + '&screenshot=true&meta=false&viewport.width=1440&viewport.height=900');
-  if (r.status === 429) throw Object.assign(new Error('limit'), { limit: true });
-  const j = await r.json();
-  return j.status === 'success' && j.data && j.data.screenshot ? j.data.screenshot.url : '';
-}
+async function screenshotOf(url) { return 'https://image.thum.io/get/width/1440/crop/900/noanimate/' + url; }
 async function grabImage(src) {
   const r = await fetch('https://images.weserv.nl/?url=' + encodeURIComponent(src) + '&w=1200&h=750&fit=cover&a=top&output=webp&q=80');
   if (!r.ok) throw new Error('image');
@@ -115,7 +117,7 @@ function visible() {
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
 function thumbSrc(r) { return r.thumb ? (localThumbs.get(r.thumb) || r.thumb) : r.image; }
-function cover(r, h) { return `<span class="cov"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span>`; }
+function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span></span>`; }
 
 function renderBar() {
   const c = { all: refs.length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
@@ -169,11 +171,11 @@ function render() {
   feed.innerHTML = groups.map(g => `<section><div class="day"><span>${esc(dayLabel(g.t))}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
 }
 // images: fade in on load, fall back to raw.githubusercontent, then to the cover
-document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.closest('.thumb')) e.target.classList.add('ok'); }, true);
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.parentElement && e.target.parentElement.classList.contains('thumb')) e.target.classList.add('ok'); }, true);
 document.addEventListener('error', e => {
   const im = e.target; if (im.tagName !== 'IMG') return;
   if (im.dataset.fb) { const f = im.dataset.fb; im.dataset.fb = ''; im.src = f; return; }
-  if (im.closest('.thumb')) im.remove(); else im.style.visibility = 'hidden';
+  if (im.parentElement && im.parentElement.classList.contains('thumb')) im.remove(); else im.style.visibility = 'hidden';
 }, true);
 
 /* ---------- load ---------- */
@@ -208,7 +210,7 @@ function renderTags() {
 function setPreviewImg(src, loading) {
   const el = $('#pvImg'), h = host(draft.url);
   el.classList.toggle('loading', !!loading);
-  el.innerHTML = loading ? '' : (src ? `<img src="${esc(src)}" alt="">` : `<span class="cov t-${draft.type}"><img src="${esc(fav(h))}" alt=""><b>${esc(h)}</b></span>`) + '<span class="swap">Paste or drop to replace</span>';
+  el.innerHTML = loading ? '' : (src ? `<img src="${esc(src)}" alt="">` : `<span class="cov t-${draft.type}"><span class="cv"><img src="${esc(fav(h))}" alt=""><b>${esc(h)}</b></span></span>`) + '<span class="swap">Paste or drop to replace</span>';
 }
 function showPreview() {
   $('#pv').hidden = false; $('#fields').hidden = false;
@@ -322,8 +324,8 @@ async function fillMissing() {
     const r = todo[i];
     toast(`Fetching previews ${i + 1}/${todo.length}`, 0);
     try {
-      const m = await unfurl(r.url);
-      let img = m.image && /^https:\/\//.test(m.image) ? m.image : await screenshotOf(r.url);
+      let img = r.image, m = { description: '' };
+      if (!img) { m = await unfurl(r.url); img = m.image && /^https:\/\//.test(m.image) ? m.image : await screenshotOf(r.url); }
       if (!img) continue;
       const path = await uploadThumb(r.id, await grabImage(img));
       done[r.id] = { thumb: path, description: r.description || m.description || '' };
