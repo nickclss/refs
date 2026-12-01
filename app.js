@@ -271,6 +271,12 @@ function stepPanel(dir) {
   const c = document.querySelector(`.card[data-id="${CSS.escape(n.id)}"]`); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 $('#pClose').addEventListener('click', closePanel);
+// click on empty space outside the panel closes it (cards keep switching its content)
+document.addEventListener('click', e => {
+  if ($('#panel').hidden || e.button !== 0) return;
+  if (e.target.closest('#panel, .card, #pop, .ov, #toast, #monthSel, #menuBtn, .hdr')) return;
+  closePanel();
+});
 $('#panel').addEventListener('click', async e => {
   const o = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-pcopy]'), tg = e.target.closest('[data-tag]');
   if (o && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(o.dataset.open); }
