@@ -66,7 +66,7 @@ async function commitList(fn, message) {
     const next = fn((Array.isArray(list) ? list : []).map(clean)).map(store);
     try {
       const r = await gh('/contents/refs.json', { method: 'PUT', body: JSON.stringify({ message, branch: BRANCH, content: b64enc(JSON.stringify(next, null, 1) + '\n'), ...(sha ? { sha } : {}) }) });
-      fileSha = r.content.sha; refs = next.map(clean); render(); return;
+      fileSha = r.content.sha; refs = next.map(clean); render(); if (openId) openPanel(openId); return;
     } catch (e) { if (!(e.status === 409 || e.status === 422) || i === 2) throw e; }
   }
 }
@@ -142,14 +142,14 @@ function placeInd() {
 function card(r, i) {
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
   const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : r.image)}">` : '';
-  return `<article class="card" style="--i:${Math.min(i, 14)}">
-    <a class="thumb t-${r.type}" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(t)}">${cover(r, h)}${img}${tab === 'all' ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
+  return `<article class="card${r.id === openId ? ' sel' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(i, 14)}">
+    <a class="thumb t-${r.type}" href="?r=${esc(r.id)}" data-open="${esc(r.id)}" aria-label="${esc(t)} — details">${cover(r, h)}${img}${tab === 'all' ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
     <div class="acts">
-      <button data-copy="${esc(r.id)}" aria-label="Copy link" title="Copy link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/></svg></button>
-      ${owner ? `<button data-edit="${esc(r.id)}" aria-label="Edit" title="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></button>` : ''}
+      <a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(t)}" title="Open site">${ICON.ext}</a>
+      ${owner ? `<button data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
     </div>
     <div class="meta">
-      <a class="ttl" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t)}</a>
+      <a class="ttl" href="?r=${esc(r.id)}" data-open="${esc(r.id)}">${esc(t)}</a>
       ${r.note || r.description ? `<p class="desc">${esc(r.note || r.description)}</p>` : ''}
       <div class="sub"><img src="${esc(fav(h))}" alt="" loading="lazy"><span class="h">${esc(h)}${r.stack ? ' · ' + esc(r.stack) : ''}</span><span class="t">${timeLabel(r.createdAt)}</span></div>
       ${r.tags.length ? `<div class="tags">${r.tags.slice(0, 4).map(x => `<button data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
@@ -169,6 +169,7 @@ function render() {
   const groups = []; let cur = null;
   v.forEach(r => { const k = dkey(r.createdAt); if (!cur || cur.k !== k) { cur = { k, t: r.createdAt, items: [] }; groups.push(cur); } cur.items.push(r); });
   let n = 0;
+  if (openId && !refs.some(x => x.id === openId)) closePanel();
   feed.innerHTML = groups.map(g => `<section><div class="day"><span>${esc(dayLabel(g.t))}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
 }
 // images: fade in on load, fall back to raw.githubusercontent, then to the cover
@@ -179,6 +180,69 @@ document.addEventListener('error', e => {
   if (im.parentElement && im.parentElement.classList.contains('thumb')) im.remove(); else im.style.visibility = 'hidden';
 }, true);
 
+
+/* ---------- details panel (DesignBookmark-style) ---------- */
+const ICON = {
+  ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',
+  copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/></svg>'
+};
+let openId = '';
+function setRefParam(id) {
+  const u = new URL(location.href);
+  if (id) u.searchParams.set('r', id); else u.searchParams.delete('r');
+  history.replaceState(null, '', u.pathname + u.search + u.hash);
+}
+function openPanel(id) {
+  const r = refs.find(x => x.id === id); if (!r) return;
+  openId = id; setRefParam(id);
+  const h = host(r.url), t = r.title || h, src = thumbSrc(r);
+  const similar = refs.filter(x => x.id !== r.id && (x.type === r.type || x.tags.some(g => r.tags.includes(g))))
+    .sort((a, b) => (b.type === r.type) - (a.type === r.type) || b.createdAt - a.createdAt).slice(0, 6);
+  const d = new Date(r.createdAt);
+  const rows = [['Type', TL[r.type]], r.stack && ['Stack', r.stack], ['Source', h], ['Added', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + timeLabel(r.createdAt)]].filter(Boolean);
+  $('#pBody').innerHTML = `
+    <a class="p-img t-${r.type}" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(t)}">${cover(r, h)}${src ? `<img src="${esc(src)}" alt="" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : r.image)}">` : ''}</a>
+    <div class="p-head"><img src="${esc(fav(h))}" alt=""><h2>${esc(t)}</h2></div>
+    ${r.description ? `<p class="p-desc">${esc(r.description)}</p>` : ''}
+    <div class="p-cta">
+      <a class="btn primary wide" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website ${ICON.ext}</a>
+      <button class="sq" data-pcopy aria-label="Copy link" title="Copy link">${ICON.copy}</button>
+      ${owner ? `<button class="sq" data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
+    </div>
+    ${r.note ? `<div class="p-note">${esc(r.note)}</div>` : ''}
+    <dl class="p-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    ${r.tags.length ? `<div class="p-sec"><p>Tags</p><div class="tags">${r.tags.map(x => `<button data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
+    ${similar.length ? `<div class="p-sec"><p>Similar</p><div class="p-sim">${similar.map(x => { const xh = host(x.url); return `<a href="?r=${esc(x.id)}" data-open="${esc(x.id)}"><img src="${esc(fav(xh))}" alt=""><span>${esc(x.title || xh)}</span><i>${esc(xh)}</i></a>`; }).join('')}</div></div>` : ''}`;
+  $('#panel').setAttribute('aria-label', t + ' details');
+  const p = $('#panel');
+  if (p.hidden) { p.hidden = false; requestAnimationFrame(() => p.classList.add('on')); }
+  $('#pBody').scrollTop = 0;
+  document.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel'));
+  const c = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if (c) c.classList.add('sel');
+}
+function closePanel() {
+  const p = $('#panel'); if (p.hidden) return;
+  openId = ''; setRefParam('');
+  p.classList.remove('on');
+  document.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel'));
+  setTimeout(() => { if (!openId) p.hidden = true; }, 260);
+}
+function stepPanel(dir) {
+  const v = visible(), i = v.findIndex(x => x.id === openId);
+  const n = v[i + dir]; if (!n) return;
+  openPanel(n.id);
+  const c = document.querySelector(`.card[data-id="${CSS.escape(n.id)}"]`); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+$('#pClose').addEventListener('click', closePanel);
+$('#panel').addEventListener('click', async e => {
+  const o = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-pcopy]'), tg = e.target.closest('[data-tag]');
+  if (o && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(o.dataset.open); }
+  if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
+  if (cp) { const r = refs.find(x => x.id === openId); try { await navigator.clipboard.writeText(r.url); toast('Link copied'); } catch (err) { toast(r.url, 4000); } }
+  if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); }
+});
+
 /* ---------- load ---------- */
 async function load() {
   render();
@@ -187,6 +251,7 @@ async function load() {
     else { const r = await fetch('refs.json?v=' + Date.now(), { cache: 'no-store' }); refs = r.ok ? (await r.json()).map(clean).filter(r => r.url) : []; }
   } catch (e) { toast('Couldn’t load references'); refs = []; }
   loaded = true; render();
+  const rp = new URL(location.href).searchParams.get('r'); if (rp && refs.some(x => x.id === rp)) openPanel(rp);
 }
 async function checkOwner() {
   if (!token) return false;
@@ -366,7 +431,8 @@ $('#menu').addEventListener('click', e => {
   if (a.dataset.act === 'signout') { LS.set('refs.token', null); token = ''; owner = false; applyOwnerUI(); toast('Signed out'); load(); }
 });
 $('#feed').addEventListener('click', async e => {
-  const ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-copy]'), tg = e.target.closest('[data-tag]');
+  const op = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-copy]'), tg = e.target.closest('[data-tag]');
+  if (op && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(op.dataset.open); return; }
   if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
   if (cp) { const r = refs.find(x => x.id === cp.dataset.copy); try { await navigator.clipboard.writeText(r.url); toast('Link copied'); } catch (err) { toast(r.url, 4000); } }
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -378,9 +444,12 @@ new ResizeObserver(() => document.documentElement.style.setProperty('--hh', $('#
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
 document.addEventListener('keydown', e => {
   const open = !$('#ov').hidden;
+  if (e.key === 'Escape' && !open && $('#ovAuth').hidden && !$('#panel').hidden && document.activeElement !== $('#q')) { closePanel(); return; }
   if (e.key === 'Escape') { if (open) closeModal(); $('#ovAuth').hidden = true; $('#menu').hidden = true; if (document.activeElement === $('#q')) $('#q').blur(); return; }
   if (open && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!$('#save').disabled) $('#form').requestSubmit(); return; }
   if (typing() || open || !$('#ovAuth').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (openId && (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'j')) { e.preventDefault(); stepPanel(1); return; }
+  if (openId && (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'k')) { e.preventDefault(); stepPanel(-1); return; }
   if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
   else if ((e.key === 'n' || e.key === 'N') && owner) { e.preventDefault(); openModal(); }
 });
