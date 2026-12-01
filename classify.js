@@ -1,12 +1,14 @@
 /* Guesses type, stack and tags for a reference from its URL, title and description. */
 (function (root) {
   const TYPES = [
-    ['icons', 'Icons'], ['mockups', 'Mockups'], ['sites', 'Sites'], ['galleries', 'UI galleries'],
-    ['code', 'Code & motion'], ['decks', 'Presentations'], ['fonts', 'Fonts'], ['tools', 'Tools'], ['other', 'Other']
+    ['sites', 'Sites'], ['agencies', 'Agencies'], ['portfolios', 'Portfolios'], ['galleries', 'UI galleries'], ['systems', 'Design systems'],
+    ['icons', 'Icons'], ['mockups', 'Mockups'], ['code', 'Code & motion'], ['decks', 'Presentations'], ['fonts', 'Fonts'], ['tools', 'Tools'], ['other', 'Other']
   ];
 
   // Known domains win over text rules
   const DOMAINS = {
+    systems: ['designsystems.surf', 'untitledui.com', 'useblank.design', 'shadcndesign', 'alignui', 'glowui', 'preline.co', 'boardui', 'atomizedesign', 'gradientdeck', 'material.io', 'm3.material', 'carbondesignsystem', 'polaris.shopify', 'atlassian.design', 'designsystemsrepo', 'component.gallery'],
+    agencies: ['pentagram.com', 'artlebedev', 'cuberto', 'clay.global', 'basicagency', 'deptagency', 'only.digital', 'uplab.ru', 'purrweb', 'cpeople.ru', 'ony.ru', 'themagma', 'wemakefab', 'reformcollective', 'oddfellows', 'monikersf', 'bravepeople', 'primary.studio', 'pinks.agency', 'unikorns', 'makereign', 'konpo.studio', 'grape.ua', 'deeep.com', 'chulakov', 'pragmatica.design', 'kolibri.studio', 'sloy.design', 'mish.design'],
     icons: ['lucide.dev', 'phosphoricons', 'iconoir', 'tabler.io', 'heroicons', 'fontawesome', 'icons8', 'flaticon', 'streamlinehq', 'remixicon', 'iconify', 'hugeicons', 'nucleoapp', 'central-icons', 'iconsax', 'untitledui.com/icons', 'svgrepo', 'feathericons', 'akaricons', 'radix-ui.com/icons', 'boxicons', 'thenounproject'],
     mockups: ['ls.graphics', 'mockup', 'artboardstudio', 'rotato', 'shots.so', 'pixeltrue', 'unblast', 'anthingmockups', 'yellowimages', 'previewed.app', 'mockuuups', 'smartmockups', 'placeit', 'pixelbuddha', 'graphicburger'],
     galleries: ['refero.design', 'mobbin', '60fps.design', 'pageflows', 'godly.website', 'land-book', 'lapa.ninja', 'siteinspire', 'awwwards', 'dribbble', 'behance', 'designbookmark', 'saaspo', 'checklist.design', 'uiverse', 'cosmos.so', 'savee.it', 'onepagelove', 'darkmodedesign', 'minimal.gallery', 'httpster', 'nicelydone', 'screenlane', 'collectui', 'designspells', 'uigarage', 'appshots', 'scrnshts', 'pinterest', 'are.na', 'footer.design', 'navbar.gallery', 'landingfolio', 'webinteractions', 'motionsites'],
@@ -18,12 +20,15 @@
 
   // Text rules, checked in order (first match wins)
   const TEXT = [
+    ['systems', /\bdesign ?systems?\b|\bui kit\b|\bcomponent library\b/],
     ['icons', /\b(icon\s?(set|pack|library|font|family)|\d[\d,.]*\+?\s+(free\s+)?icons|icons? for)\b|\bicons\b/],
     ['mockups', /\bmock-?ups?\b|\bpsd\b.*\bdevice|\bdevice frames?\b|\bscene creator\b/],
     ['fonts', /\b(typeface|type foundry|font family|fonts?\b|typefaces)\b/],
     ['decks', /\b(presentation|slide ?deck|pitch ?deck|slides|keynote template|google slides)\b/],
     ['galleries', /\b(inspiration|curated|gallery|showcase|real[- ]world (ui|apps|screens)|screens? (from|of)|ui patterns|design patterns|references? library|collection of (websites|apps|screens)|best (websites|landing pages))\b/],
     ['code', /\b(react|component|components|animation library|snippets?|gsap|three\.?js|webgl|shaders?|npm|framer motion|tailwind|swiftui|copy (the )?code|open[- ]source library|css (effect|animation)s?|ui library|hooks?)\b/],
+    ['agencies', /\b((design|digital|creative|branding|product|web|ux) (agency|studio|bureau)|agency|агентство|студия)\b/],
+    ['portfolios', /\bportfolio\b|\b(freelance|independent) designer\b|\bart director\b|\bdesigner (and|&) (developer|art director)\b/],
     ['tools', /\b(tool|plugin|generator|extension|converter|app for|ai[- ]powered|builder|editor|workflow)\b/]
   ];
 
@@ -66,12 +71,18 @@
   function titleFrom(url, title, publisher) {
     let t = String(title || '').replace(/\s+/g, ' ').trim();
     // trim common " | Site" / " — Site" suffixes when the rest is meaningful
-    const parts = t.split(/\s+[|·—–-]\s+/);
-    if (parts.length > 1 && parts[0].length >= 4) t = parts[0];
+    const parts = t.split(/\s+[|·—–-]\s+/).filter(p => !/^(home|main|главная|homepage|welcome)$/i.test(p.trim()));
+    if (parts.length) t = parts.length > 1 && parts[0].length >= 4 ? parts[0] : parts.join(' — ');
+    if (/^(home|main|главная)$/i.test(t)) t = '';
+    // slug-based titles for galleries that hide their meta (Dribbble, Behance, 21st, Figma Community)
+    if (!t || /^(dribbble|behance|figma|21st)$/i.test(t)) {
+      const m = String(url).match(/(?:shots\/\d+-|gallery\/\d+\/|components\/[^/]+\/|design\/[^/]+\/)([^/?#]+)/);
+      if (m) t = decodeURIComponent(m[1]).replace(/[-_]+/g, ' ').replace(/\(Community\)/i, '').trim();
+    }
     if (!t) {
       const h = host(url).split('.');
       const name = h.length > 2 && h[0] !== 'app' ? h[h.length - 2] : h[0];
-      t = name ? name.charAt(0).toUpperCase() + name.slice(1) : url;
+      t = name && name.length > 4 ? name.charAt(0).toUpperCase() + name.slice(1) : (h.join('.') || url);
     }
     return t.slice(0, 120);
   }

@@ -141,7 +141,7 @@ function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${es
 
 function renderBar() {
   const c = { all: refs.length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
-  const keep = ['all', 'icons', 'mockups', 'sites', 'galleries', 'code', 'decks'];
+  const keep = ['all'];
   $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
     .map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>`).join('');
   placeInd(lastTab !== tab); lastTab = tab;
