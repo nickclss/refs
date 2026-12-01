@@ -326,3 +326,4 @@ textarea.inp{resize:vertical}
 .tab[aria-selected=true]{opacity:1}
 .tab sup{color:var(--ink3)}
 .bar{justify-content:space-between}
+.t-agencies{--tb:#eef3ea;--tc:#3d5a2a}.t-portfolios{--tb:#f6eefb;--tc:#6a2f86}.t-systems{--tb:#e9f3fb;--tc:#1d5c8a}
