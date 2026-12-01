@@ -116,7 +116,8 @@ function visible() {
   if (s) v = v.filter(r => [r.title, r.url, r.description, r.note, r.stack, r.tags.join(' '), TL[r.type]].join(' ').toLowerCase().includes(s));
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
-function thumbSrc(r) { return r.thumb ? (localThumbs.get(r.thumb) || r.thumb) : r.image; }
+const prox = (u, w = 800) => 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&h=' + Math.round(w * .625) + '&fit=cover&a=top&output=webp&q=82';
+function thumbSrc(r) { return r.thumb ? (localThumbs.get(r.thumb) || r.thumb) : r.image ? prox(r.image) : ''; }
 function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span></span>`; }
 
 function renderBar() {
@@ -140,7 +141,7 @@ function placeInd() {
 }
 function card(r, i) {
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
-  const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : '')}">` : '';
+  const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : r.image)}">` : '';
   return `<article class="card" style="--i:${Math.min(i, 14)}">
     <a class="thumb t-${r.type}" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(t)}">${cover(r, h)}${img}${tab === 'all' ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
     <div class="acts">
@@ -256,7 +257,7 @@ async function runUnfurl(force) {
   let img = meta.image && /^https:\/\//.test(meta.image) ? meta.image : '';
   if (!img) { setPreviewImg('', true); try { img = await screenshotOf(url); } catch (e) {} }
   if (seq !== unfurlSeq || !draft) return;
-  if (!draft.blob) { draft.image = img; draft.imgChanged = true; setPreviewImg(img); }
+  if (!draft.blob) { draft.image = img; draft.imgChanged = true; setPreviewImg(img ? prox(img, 480) : ''); }
 }
 $('#fUrl').addEventListener('input', () => { clearTimeout(ut); ut = setTimeout(() => runUnfurl(), 450); });
 $('#fUrl').addEventListener('paste', () => setTimeout(() => runUnfurl(), 0));
