@@ -2,7 +2,7 @@
 (function (root) {
   const TYPES = [
     ['sites', 'Sites'], ['agencies', 'Agencies'], ['portfolios', 'Portfolios'], ['galleries', 'UI galleries'], ['systems', 'Design systems'],
-    ['icons', 'Icons'], ['mockups', 'Mockups'], ['code', 'Code & motion'], ['decks', 'Presentations'], ['fonts', 'Fonts'], ['tools', 'Tools'], ['other', 'Other']
+    ['icons', 'Icons'], ['mockups', 'Mockups'], ['code', 'Code & motion'], ['decks', 'Presentations'], ['youtube', 'YouTube'], ['tools', 'Tools'], ['other', 'Other']
   ];
 
   // Known domains win over text rules
@@ -14,7 +14,7 @@
     galleries: ['refero.design', 'mobbin', '60fps.design', 'pageflows', 'godly.website', 'land-book', 'lapa.ninja', 'siteinspire', 'awwwards', 'dribbble', 'behance', 'designbookmark', 'saaspo', 'checklist.design', 'uiverse', 'cosmos.so', 'savee.it', 'onepagelove', 'darkmodedesign', 'minimal.gallery', 'httpster', 'nicelydone', 'screenlane', 'collectui', 'designspells', 'uigarage', 'appshots', 'scrnshts', 'pinterest', 'are.na', 'footer.design', 'navbar.gallery', 'landingfolio', 'webinteractions', 'motionsites'],
     code: ['github.com', 'codepen.io', 'motion.dev', 'gsap.com', 'greensock', 'codesandbox', 'reactbits', 'aceternity', 'magicui', 'threejs.org', 'animate-ui', 'ui.shadcn', 'kokonutui', 'smoothui', 'stackblitz', 'npmjs.com', 'bluma.design', 'libraries.dev', 'cult-ui', 'originui', 'hover.dev', 'framer.com/motion', 'react-spring', 'rive.app', 'lottiefiles', 'shadertoy', 'tympanus.net', 'codrops', 'vercel.com/templates', 'animata', 'ibelick', 'paper.design/shaders', 'unicorn.studio'],
     decks: ['pitch.com', 'gamma.app', 'speakerdeck', 'slidesgo', 'slideshare', 'beautiful.ai', 'tome.app', 'deckrobot', 'pitchdeck', 'slides.com', 'docsend'],
-    fonts: ['fonts.google', 'pangrampangram', 'fontshare', 'typewolf', 'futurefonts', 'klim.co.nz', 'fontsinuse', 'myfonts', 'atipofoundry', 'commercialtype', 'grillitype', 'displaay', 'velvetyne', 'collletttivo', 'uncut.wtf', 'fonts.adobe', 'typetype', 'fontfabric', 'dinamo', 'abcdinamo', 'productiontype', 'typography.com'],
+    youtube: ['youtube.com', 'youtu.be'],
     tools: ['figma.com/community', 'chromewebstore', 'chrome.google.com/webstore', 'raycast.com', 'producthunt', 'coolors', 'realtimecolors', 'colorhunt', 'tinypng', 'squoosh', 'remove.bg', 'haikei', 'fffuel', 'cssgradient', 'meshgradient', 'svgomg', 'excalidraw', 'whimsical', 'spline.design', 'jitter.video', 'linear.app', 'notion.so']
   };
 
@@ -23,7 +23,6 @@
     ['systems', /\bdesign ?systems?\b|\bui kit\b|\bcomponent library\b/],
     ['icons', /\b(icon\s?(set|pack|library|font|family)|\d[\d,.]*\+?\s+(free\s+)?icons|icons? for)\b|\bicons\b/],
     ['mockups', /\bmock-?ups?\b|\bpsd\b.*\bdevice|\bdevice frames?\b|\bscene creator\b/],
-    ['fonts', /\b(typeface|type foundry|font family|fonts?\b|typefaces)\b/],
     ['decks', /\b(presentation|slide ?deck|pitch ?deck|slides|keynote template|google slides)\b/],
     ['galleries', /\b(inspiration|curated|gallery|showcase|real[- ]world (ui|apps|screens)|screens? (from|of)|ui patterns|design patterns|references? library|collection of (websites|apps|screens)|best (websites|landing pages))\b/],
     ['code', /\b(react|component|components|animation library|snippets?|gsap|three\.?js|webgl|shaders?|npm|framer motion|tailwind|swiftui|copy (the )?code|open[- ]source library|css (effect|animation)s?|ui library|hooks?)\b/],

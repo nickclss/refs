@@ -136,7 +136,9 @@ function visible() {
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
 const prox = (u, w = 800) => 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&h=' + Math.round(w * .525) + '&fit=cover&a=top&output=webp&q=82';
-function thumbSrc(r) { return r.thumb ? (localThumbs.get(r.thumb) || r.thumb) : r.image ? prox(r.image) : ''; }
+const ytId = u => { const m = String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ''; };
+function thumbSrc(r) {
+  if (!r.thumb && !r.image && ytId(r.url)) return 'https://i.ytimg.com/vi/' + ytId(r.url) + '/hqdefault.jpg'; return r.thumb ? (localThumbs.get(r.thumb) || r.thumb) : r.image ? prox(r.image) : ''; }
 function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span></span>`; }
 
 function renderBar() {
@@ -151,7 +153,6 @@ function renderBar() {
   const stacks = [...new Set(refs.filter(r => r.type === 'code' && r.stack).map(r => r.stack))].sort();
   const st = $('#stacks'); st.hidden = tab !== 'code' || !stacks.length;
   st.innerHTML = ['', ...stacks].map(s => `<button class="sc" data-stack="${esc(s)}" aria-pressed="${s === stack}">${esc(s || 'All stacks')}</button>`).join('');
-  $('#sort span').textContent = sort === 'desc' ? 'Newest' : 'Oldest';
   $('#missN').textContent = refs.filter(r => !r.thumb).length || '';
 }
 // Segmented-control thumb (after Bluma Segmented): the leading edge stretches to the new tab, then the trailing edge catches up
@@ -260,6 +261,7 @@ function openPanel(id) {
     ${r.note ? `<div class="p-note">${esc(r.note)}</div>` : ''}
     <dl class="p-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${r.tags.length ? `<div class="p-sec"><p>Tags</p><div class="tags">${r.tags.map(x => `<button data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
+    ${owner ? `<div class="p-foot"><button class="p-del" data-pdel="${esc(r.id)}">${POPI.del}<span>Delete reference</span></button></div>` : ''}
     ${similar.length ? `<div class="p-sec"><p>Similar</p><div class="p-sim">${similar.map(x => { const xh = host(x.url); return `<a href="?r=${esc(x.id)}" data-open="${esc(x.id)}"><img src="${esc(fav(xh))}" alt=""><span>${esc(x.title || xh)}</span><i>${esc(xh)}</i></a>`; }).join('')}</div></div>` : ''}`;
   $('#panel').setAttribute('aria-label', t + ' details');
   const p = $('#panel');
@@ -285,7 +287,7 @@ $('#pClose').addEventListener('click', closePanel);
 // click on empty space outside the panel closes it (cards keep switching its content)
 document.addEventListener('click', e => {
   if ($('#panel').hidden || e.button !== 0) return;
-  if (e.target.closest('#panel, .card, #pop, .ov, #toast, #monthSel, #menuBtn, .hdr')) return;
+  if (e.target.closest('#panel, .card, #pop, .ov, #ovConfirm, #toast, #monthSel, #menuBtn, .hdr')) return;
   closePanel();
 });
 $('#panel').addEventListener('click', async e => {
@@ -293,6 +295,7 @@ $('#panel').addEventListener('click', async e => {
   if (o && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(o.dataset.open); }
   if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
   if (cp) { const r = refs.find(x => x.id === openId); copyLink(r.url, cp); }
+  const pd = e.target.closest('[data-pdel]'); if (pd) confirmDelete(pd.dataset.pdel);
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); }
 });
 
@@ -352,7 +355,7 @@ function cardMenu(r, x, y) {
     { icon: 'ext', label: 'Open site', hint: host(r.url), fn: () => window.open(r.url, '_blank', 'noopener') },
     { icon: 'copy', label: 'Copy link', fn: () => copyLink(r.url) }
   ];
-  if (owner) items.push('-', { icon: 'edit', label: 'Edit', fn: () => openModal(r) }, { icon: 'del', label: 'Delete', danger: true, confirm: 'Tap again to delete', fn: () => deleteRef(r.id) });
+  if (owner) items.push('-', { icon: 'edit', label: 'Edit', fn: () => openModal(r) }, { icon: 'del', label: 'Delete', danger: true, fn: () => confirmDelete(r.id) });
   openPop(x, y, items);
 }
 
@@ -432,7 +435,7 @@ async function runUnfurl(force) {
   if (!draft.stack && g.stack) { draft.stack = g.stack; $('#fStack').value = g.stack; }
   if (!tagsTouched) { draft.tags = g.tags; renderTags(); }
   showPreview();
-  let img = meta.image && /^https:\/\//.test(meta.image) ? meta.image : '';
+  let img = ytId(url) ? 'https://i.ytimg.com/vi/' + ytId(url) + '/hqdefault.jpg' : meta.image && /^https:\/\//.test(meta.image) ? meta.image : '';
   if (!img) { setPreviewImg('', true); try { img = await screenshotOf(url); } catch (e) {} }
   if (seq !== unfurlSeq || !draft) return;
   if (!draft.blob) { draft.image = img; draft.imgChanged = true; setPreviewImg(img ? prox(img, 480) : ''); }
@@ -506,6 +509,16 @@ function deleteRef(id) {
   } });
 }
 
+function confirmDelete(id) {
+  const r = refs.find(x => x.id === id); if (!r) return;
+  $('#cfName').textContent = r.title || host(r.url);
+  $('#ovConfirm').hidden = false;
+  setTimeout(() => $('#cfCancel').focus(), 20);
+  $('#cfOk').onclick = () => { $('#ovConfirm').hidden = true; deleteRef(id); };
+}
+$('#cfCancel').addEventListener('click', () => { $('#ovConfirm').hidden = true; });
+$('#ovConfirm').addEventListener('mousedown', e => { if (e.target.id === 'ovConfirm') e.target.hidden = true; });
+
 /* ---------- fetch missing previews (owner) ---------- */
 async function fillMissing() {
   const todo = refs.filter(r => !r.thumb);
@@ -568,7 +581,6 @@ let monthOpts = [['', 'All time']];
   });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#monthSel')) close(); });
 }
-$('#sort').addEventListener('click', () => { sort = sort === 'desc' ? 'asc' : 'desc'; render(); });
 let qt = 0; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value; render(); }, 120); });
 $('#addBtn').addEventListener('click', () => openModal());
 $('#menuBtn').addEventListener('click', e => {
@@ -609,6 +621,7 @@ const typing = () => { const a = document.activeElement; return a && /^(INPUT|TE
 document.addEventListener('keydown', e => {
   const open = !$('#ov').hidden;
   if (e.key === 'Escape' && !open && $('#ovAuth').hidden && !$('#panel').hidden && document.activeElement !== $('#q')) { closePanel(); return; }
+  if (e.key === 'Escape' && !$('#ovConfirm').hidden) { $('#ovConfirm').hidden = true; return; }
   if (e.key === 'Escape' && !$('#pop').hidden) { closePop(); return; }
   if (e.key === 'Escape') { if (open) closeModal(); $('#ovAuth').hidden = true; $('#menu').hidden = true; if (document.activeElement === $('#q')) $('#q').blur(); return; }
   if (open && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!$('#save').disabled) $('#form').requestSubmit(); return; }
