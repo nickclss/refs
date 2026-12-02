@@ -9,8 +9,8 @@
    "animation",
    "mobile"
   ],
-  "createdAt": 1796128800000,
-  "image": "https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif"
+  "image": "https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif",
+  "createdAt": 1796128800000
  },
  {
   "id": "s2",
@@ -22,8 +22,8 @@
    "outline",
    "open source"
   ],
-  "createdAt": 1796116500000,
-  "image": "https://lucide.dev/og.png"
+  "image": "https://lucide.dev/og.png",
+  "createdAt": 1796116500000
  },
  {
   "id": "tg348",
@@ -35,9 +35,9 @@
    "animation",
    "components"
   ],
-  "createdAt": 1796058300000,
   "note": "Designbookmark.com motion",
-  "image": "https://designbookmark.com/opengraph-image.png?opengraph-image.24xbbcv7nq2a0.png"
+  "image": "https://designbookmark.com/opengraph-image.png?opengraph-image.24xbbcv7nq2a0.png",
+  "createdAt": 1796058300000
  },
  {
   "id": "s4",
@@ -50,8 +50,8 @@
    "mobile",
    "screens"
   ],
-  "createdAt": 1796034000000,
-  "image": "https://refero.design/open-graph-5-1200x630.png"
+  "image": "https://refero.design/open-graph-5-1200x630.png",
+  "createdAt": 1796034000000
  },
  {
   "id": "s5",
@@ -65,8 +65,8 @@
    "3d",
    "illustration"
   ],
-  "createdAt": 1795701600000,
-  "image": "https://ls-graphics-directus-direct.b-cdn.net/assets/922a8882-1999-4a16-8d2d-a3983a929e23"
+  "image": "https://ls-graphics-directus-direct.b-cdn.net/assets/922a8882-1999-4a16-8d2d-a3983a929e23",
+  "createdAt": 1795701600000
  },
  {
   "id": "s6",
@@ -79,8 +79,8 @@
    "react",
    "components"
   ],
-  "createdAt": 1794483000000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://bluma.design/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://bluma.design/",
+  "createdAt": 1794483000000
  },
  {
   "id": "s7",
@@ -94,8 +94,8 @@
    "animation",
    "scroll"
   ],
-  "createdAt": 1791647100000,
-  "image": "https://gsap.com/GSAP-share-image.png"
+  "image": "https://gsap.com/GSAP-share-image.png",
+  "createdAt": 1791647100000
  },
  {
   "id": "s8",
@@ -107,38 +107,35 @@
    "mobile",
    "web"
   ],
-  "createdAt": 1791623400000,
-  "image": "https://mobbin.com/mobbin-marketing-pages/images/og/mobbin.png"
+  "image": "https://mobbin.com/mobbin-marketing-pages/images/og/mobbin.png",
+  "createdAt": 1791623400000
  },
  {
   "id": "tg000",
   "url": "https://stryds.com/",
   "title": "Stryds",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1704978010000,
   "description": "The social health app.",
-  "image": "https://cdn.prod.website-files.com/664eea9e5a26d00faaa2716e/66abf1a7396e571a87dea156_open_graph.avif"
+  "type": "sites",
+  "image": "https://cdn.prod.website-files.com/664eea9e5a26d00faaa2716e/66abf1a7396e571a87dea156_open_graph.avif",
+  "createdAt": 1704978010000
  },
  {
   "id": "tg001",
   "url": "https://og.art/",
   "title": "OG.Art",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1705475624000,
   "description": "Experimental, generative, interactive projects based on dynamic NFTs.",
-  "image": "https://og-web-dev.vercel.app/open-graph/main.png"
+  "type": "sites",
+  "image": "https://og-web-dev.vercel.app/open-graph/main.png",
+  "createdAt": 1705475624000
  },
  {
   "id": "tg002",
   "url": "https://thenerodesign.com/",
   "title": "Marco Grimaldi",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1705920984000,
   "description": "Marco Grimaldi is a multi-disciplinary designer and director with a background in traditional graphic design and development. His work primarily focuses on digital design, immersive experience and identity design.",
-  "image": "https://www.thenerodesign.com/wp-content/uploads/2023/11/facebook.jpg"
+  "type": "portfolios",
+  "image": "https://www.thenerodesign.com/wp-content/uploads/2023/11/facebook.jpg",
+  "createdAt": 1705920984000
  },
  {
   "id": "tg003",
@@ -148,365 +145,327 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1706861718000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dribbble.com/shots/22922657-Financial-Services-Website"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dribbble.com/shots/22922657-Financial-Services-Website",
+  "createdAt": 1706861718000
  },
  {
   "id": "tg004",
   "url": "https://pioneer-portfolio.webflow.io/",
   "title": "PIONEER",
+  "description": "PIONEER is a super modern and clean Webflow Template carefully crafted to launch an amazing website.",
   "type": "sites",
   "tags": [
    "web"
   ],
-  "createdAt": 1708074631000,
-  "description": "PIONEER is a super modern and clean Webflow Template carefully crafted to launch an amazing website.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pioneer-portfolio.webflow.io/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pioneer-portfolio.webflow.io/",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg005",
   "url": "https://astroshock.com/",
   "title": "Astroshock • You Design, We Build",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1706864927000,
   "description": "From Barcelona to beyond, we’re crafting digital experiences by blending designer creativity with our development expertise",
-  "image": "https://astroshock-site-en.s3.eu-central-1.amazonaws.com/about/w1200/homepage_20240614144652__885e182c.jpeg"
- },
- {
-  "id": "tg006",
-  "url": "https://behance.net/gallery/166781321/BRANDVERSE-NFT-WEB3-CRYPTO",
-  "title": "BRANDVERSE NFT WEB3 CRYPTO",
-  "type": "galleries",
-  "tags": [
-   "branding"
-  ],
-  "createdAt": 1706876709000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/166781321/BRANDVERSE-NFT-WEB3-CRYPTO"
+  "type": "agencies",
+  "image": "https://astroshock-site-en.s3.eu-central-1.amazonaws.com/about/w1200/homepage_20240614144652__885e182c.jpeg",
+  "createdAt": 1706864927000
  },
  {
   "id": "tg007",
   "url": "https://codebydennis.com/",
   "title": "Dennis Snellenberg • Freelance Designer & Developer",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1707136528000,
   "description": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
-  "image": "https://dennissnellenberg.com/media/site/89d468b455-1646837228/meta-image-dennis-snellenberg-860x540-crop-q72.jpg"
+  "type": "sites",
+  "image": "https://dennissnellenberg.com/media/site/89d468b455-1646837228/meta-image-dennis-snellenberg-860x540-crop-q72.jpg",
+  "createdAt": 1707136528000
  },
  {
   "id": "tg022",
   "url": "https://hiro.so/",
   "title": "Hiro",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1708348592000,
   "description": "Building on Bitcoin is hard. Hiro’s developer tools make it easier.",
-  "image": "https://cdn.prod.website-files.com/5ff21113877dd72b9f913b35/640716c02d669a6611a14ea4_img-opengraph-sitecover.jpg"
+  "type": "sites",
+  "image": "https://cdn.prod.website-files.com/5ff21113877dd72b9f913b35/640716c02d669a6611a14ea4_img-opengraph-sitecover.jpg",
+  "createdAt": 1708348592000
  },
  {
   "id": "tg009",
   "url": "https://eurecah.com/",
   "title": "Eurecah",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1708074631000,
-  "image": "https://cdn.prod.website-files.com/631e3ff2a6a75c84ede77991/65776f7be810b0847a069883_Eurecah-cover.png"
+  "image": "https://cdn.prod.website-files.com/631e3ff2a6a75c84ede77991/65776f7be810b0847a069883_Eurecah-cover.png",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg011",
   "url": "https://uni.agency/",
   "title": "Uni Agency",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1708074631000,
-  "image": "https://uni.agency/_site/og-default.jpg"
+  "image": "https://uni.agency/_site/og-default.jpg",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg012",
   "url": "https://findyourvana.com/",
   "title": "Find Your VANA",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1708074631000,
-  "image": "https://images.prismic.io/vana/3922366a-a5cc-430c-8516-6cf047ff4eb9_VANA+Main+Website+OG.png?auto=compress,format&rect=0,0,2400,1260&w=2400&h=1260"
+  "image": "https://images.prismic.io/vana/3922366a-a5cc-430c-8516-6cf047ff4eb9_VANA+Main+Website+OG.png?auto=compress,format&rect=0,0,2400,1260&w=2400&h=1260",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg013",
   "url": "https://changers.studio/",
   "title": "Changers",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1708074631000,
-  "image": "https://changers.studio/assets/404f7c901b14906334e0.png"
+  "image": "https://changers.studio/assets/404f7c901b14906334e0.png",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg014",
   "url": "https://digitalists.at/",
   "title": "digitalists",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1708074631000,
-  "image": "https://digitalists.at/wp-content/uploads/2026/03/digitalists-sharing-image.jpg"
+  "image": "https://digitalists.at/wp-content/uploads/2026/03/digitalists-sharing-image.jpg",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg096",
   "url": "https://readymag.com/",
   "title": "Readymag",
+  "description": "Make the web more like you",
   "type": "galleries",
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "description": "Make the web more like you",
-  "image": "https://c-p.rmcdn.net/50dad5df6b52d70000000006/Image-225a879c-f8dd-4155-a14b-e0b0e4f1c5e7.jpg"
+  "image": "https://c-p.rmcdn.net/50dad5df6b52d70000000006/Image-225a879c-f8dd-4155-a14b-e0b0e4f1c5e7.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg016",
   "url": "https://nehahattangdi.com/",
   "title": "Neha Hattangdi",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1708074631000,
   "description": "Work 2026",
-  "image": "https://c-p.rmcdn.net/5c316e747cc02d69a1cc7e21/4373343/Screenshot-39f5ec60-d1d7-44da-9cc0-97807fd3d3d4_readyscr_1024.jpg"
+  "type": "sites",
+  "image": "https://c-p.rmcdn.net/5c316e747cc02d69a1cc7e21/4373343/Screenshot-39f5ec60-d1d7-44da-9cc0-97807fd3d3d4_readyscr_1024.jpg",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg017",
   "url": "https://nn-swinton.world/",
   "title": "NN Swinton type family",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1708074631000,
-  "image": "https://c-p.rmcdn.net/5b05c2abe7b5550072739726/4251741/Screenshot-288d1562-cfb3-4121-a075-a9c9f480020a_readyscr_1024.jpg"
+  "image": "https://c-p.rmcdn.net/5b05c2abe7b5550072739726/4251741/Screenshot-288d1562-cfb3-4121-a075-a9c9f480020a_readyscr_1024.jpg",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg019",
   "url": "https://jessicamillearchitecte.com/",
   "title": "Jessica Mille",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1708074631000,
-  "image": "https://jessicamillearchitecte.com/images/default-share.jpg"
+  "image": "https://jessicamillearchitecte.com/images/default-share.jpg",
+  "createdAt": 1708074631000
  },
  {
   "id": "tg023",
   "url": "https://henry.tv/",
   "title": "HENRY",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1709018488000,
   "description": "HENRY is a creative production studio representing singular film talent from around the world. Based in Paris, operating worldwide.",
-  "image": "https://images.prismic.io/henrytv/GHvdAlaqK4pZOFpN_Captured%E2%80%99%C3%A9cran2026-10-13%C3%A013.54.52.png?w=1200&h=630&fit=crop&crop=faces%2Centropy&fm=jpg&q=70&cs=strip"
+  "type": "portfolios",
+  "image": "https://images.prismic.io/henrytv/GHvdAlaqK4pZOFpN_Captured%E2%80%99%C3%A9cran2026-10-13%C3%A013.54.52.png?w=1200&h=630&fit=crop&crop=faces%2Centropy&fm=jpg&q=70&cs=strip",
+  "createdAt": 1709018488000
  },
  {
   "id": "tg024",
   "url": "https://monogrid.com/",
   "title": "Monogrid",
+  "description": "MONOGRID is a Creative Innovation, Studio. We craft elevated experiences for premium and luxury brands that drive future relevance and command consumer preference.",
   "type": "agencies",
   "tags": [
    "branding"
   ],
-  "createdAt": 1714054767000,
-  "description": "MONOGRID is a Creative Innovation, Studio. We craft elevated experiences for premium and luxury brands that drive future relevance and command consumer preference.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://monogrid.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://monogrid.com/",
+  "createdAt": 1714054767000
  },
  {
   "id": "tg026",
   "url": "https://driftime.com/",
   "title": "Driftime",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1711370183000,
-  "image": "https://cdn.sanity.io/images/ai4peca6/production/6c578443d4ca36339e6fa10158a9420673a4497c-2400x1260.png?w=1200&h=630&fm=webp&fit=crop"
+  "image": "https://cdn.sanity.io/images/ai4peca6/production/6c578443d4ca36339e6fa10158a9420673a4497c-2400x1260.png?w=1200&h=630&fm=webp&fit=crop",
+  "createdAt": 1711370183000
  },
  {
   "id": "tg027",
   "url": "https://senyafanasyev.com/",
   "title": "Senya Afanasyev",
+  "description": "Portfolio",
   "type": "portfolios",
   "tags": [
    "portfolio"
   ],
-  "createdAt": 1711370462000,
-  "description": "Portfolio",
-  "image": "https://c-p.rmcdn.net/5e1c2449ee56e15b3b0aba29/4203992/Screenshot-b7c8b493-ecd1-4bb3-9874-503b3a5a8ad0_readyscr_1024.jpg"
+  "image": "https://c-p.rmcdn.net/5e1c2449ee56e15b3b0aba29/4203992/Screenshot-b7c8b493-ecd1-4bb3-9874-503b3a5a8ad0_readyscr_1024.jpg",
+  "createdAt": 1711370462000
  },
  {
   "id": "tg029",
   "url": "https://resonant-link.com/",
   "title": "Power Medical Devices, Electric Vehicles, and Phones",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1712246099000,
   "description": "Breakthrough wireless power with 5x higher performance for faster charging, easier alignment, and higher efficiency.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://resonant-link.com/"
+  "type": "sites",
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://resonant-link.com/",
+  "createdAt": 1712246099000
  },
  {
   "id": "tg030",
   "url": "https://refire.com/",
   "title": "REFIRE",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1712246099000,
   "description": "REFIRE electrolyser and fuel cell technologies are helping to drive the revolution in clean hydrogen energy and power.",
-  "image": "https://en.refire.com/images/og/image.jpg"
+  "type": "sites",
+  "image": "https://en.refire.com/images/og/image.jpg",
+  "createdAt": 1712246099000
  },
  {
   "id": "tg031",
   "url": "https://pave.ai/",
   "title": "PAVE®",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1712246099000,
   "description": "Automate vehicle inspections with PAVE® AI. Detect damage, capture vehicle condition, and generate consistent reports for fleets, dealers, and mobility teams.",
-  "image": "https://pave.ai/wp-content/uploads/2026/07/image_facebook_meta.jpg"
+  "type": "sites",
+  "image": "https://pave.ai/wp-content/uploads/2026/07/image_facebook_meta.jpg",
+  "createdAt": 1712246099000
  },
  {
   "id": "tg032",
   "url": "https://go-electra.com/",
   "title": "Fast charging stations and a revolutionary experience",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1712246099000,
   "description": "Locate our Electra charging stations and charge your electric vehicle in a flash. Easy-to-use, reliable “Superchargers”.",
-  "image": "https://a.storyblok.com/f/236077/1920x1080/cb80b74752/thumbnail-rebranding-blog-article.jpg/m/1200x627/smart"
+  "type": "sites",
+  "image": "https://a.storyblok.com/f/236077/1920x1080/cb80b74752/thumbnail-rebranding-blog-article.jpg/m/1200x627/smart",
+  "createdAt": 1712246099000
  },
  {
   "id": "tg033",
   "url": "https://kinetic.auto/",
   "title": "Effortless modern vehicle repair",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1712246099000,
   "description": "Effortless modern vehicle repair. Service electric and autonomous vehicles at scale with effortless speed and precision using our all-in-one, in-the-box…",
-  "image": "https://unruly-galah.transforms.svdcdn.com/production/Kinetic-SEO.jpg?w=1200&h=630&q=82&auto=format&fit=crop&dm=1696520159&s=2b73ea19dd93cfbd0b2b1d38b1de52c5"
+  "type": "sites",
+  "image": "https://unruly-galah.transforms.svdcdn.com/production/Kinetic-SEO.jpg?w=1200&h=630&q=82&auto=format&fit=crop&dm=1696520159&s=2b73ea19dd93cfbd0b2b1d38b1de52c5",
+  "createdAt": 1712246099000
  },
  {
   "id": "tg034",
   "url": "https://wrk-timepieces.com/",
   "title": "Advanced Horology Engineering",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1712246099000,
   "description": "Innovation, precision engineering and timeless design, manufactured with passion in Switzerland. Explore our collection of timepieces inspired by motorsport, engineering excellence, and minimalist aesthetics.",
-  "image": "https://a.storyblok.com/f/265471/1200x630/c021031aa2/og-home.png"
+  "type": "sites",
+  "image": "https://a.storyblok.com/f/265471/1200x630/c021031aa2/og-home.png",
+  "createdAt": 1712246099000
  },
  {
   "id": "tg035",
   "url": "https://workos.com/",
   "title": "WorkOS",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1712677835000,
   "description": "Developer APIs/SDKs for Enterprise Ready features like Single Sign-On, Directory Sync, Audit Logging, and more. Get started for free.",
-  "image": "https://cdn.prod.website-files.com/621f54116cab10f6e9215d8b/627321b887917b110d342e2b_homepage.png"
+  "type": "sites",
+  "image": "https://cdn.prod.website-files.com/621f54116cab10f6e9215d8b/627321b887917b110d342e2b_homepage.png",
+  "createdAt": 1712677835000
  },
  {
   "id": "tg037",
   "url": "https://brainsave.ai/",
   "title": "Brainsave",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1713258030000,
-  "image": "https://brainsave.ai/images/social-share.jpg"
+  "image": "https://brainsave.ai/images/social-share.jpg",
+  "createdAt": 1713258030000
  },
  {
   "id": "tg039",
   "url": "https://integrated-reasoning.com/",
   "title": "Integrated-reasoning",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1713258030000,
-  "image": "https://cdn.sanity.io/images/vf9pp78d/production/2cb34ec4f2f48670233a58c3404c857155cbc3d2-1200x630.jpg"
+  "image": "https://cdn.sanity.io/images/vf9pp78d/production/2cb34ec4f2f48670233a58c3404c857155cbc3d2-1200x630.jpg",
+  "createdAt": 1713258030000
  },
  {
   "id": "tg040",
   "url": "https://sturdy.co/",
   "title": "STURDY",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1713258030000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://sturdy.co/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://sturdy.co/",
+  "createdAt": 1713258030000
  },
  {
   "id": "tg041",
   "url": "https://theboncollectif.com/",
   "title": "The Bon Collectif",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1713258030000,
-  "image": "https://theboncollectif.com/og.png"
+  "image": "https://theboncollectif.com/og.png",
+  "createdAt": 1713258030000
  },
  {
   "id": "tg043",
   "url": "https://fabric.vc/",
   "title": "Fabric.vc",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1713258030000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://fabric.vc/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://fabric.vc/",
+  "createdAt": 1713258030000
  },
  {
   "id": "tg045",
   "url": "https://createstudio.com/",
   "title": "CreateStudio",
+  "description": "CreateStudio uses AI to create highly-engaging 3D video ads, explainer videos, social content and more – no design skills needed.",
   "type": "tools",
   "tags": [
    "3d",
    "ai"
   ],
-  "createdAt": 1713559831000,
-  "description": "CreateStudio uses AI to create highly-engaging 3D video ads, explainer videos, social content and more – no design skills needed.",
-  "image": "https://cdn.prod.website-files.com/6949d3a87b7cb40491e30da4/6949d3a87b7cb40491e31103_open%20graph.png"
+  "image": "https://cdn.prod.website-files.com/6949d3a87b7cb40491e30da4/6949d3a87b7cb40491e31103_open%20graph.png",
+  "createdAt": 1713559831000
  },
  {
   "id": "tg046",
   "url": "https://yard.me/",
   "title": "YARD",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1713776844000,
   "description": "Yard is a creative house powered by people embracing current culture - whatever shape or form: music, fashion, art, sport.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://yard.me/"
+  "type": "sites",
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://yard.me/",
+  "createdAt": 1713776844000
  },
  {
   "id": "tg049",
   "url": "https://found.byspotify.com/",
   "title": "Made to Be Found — Spotify for Artists",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1715867505000,
   "note": "1) 2)",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://found.byspotify.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://found.byspotify.com/",
+  "createdAt": 1715867505000
  },
  {
   "id": "tg050",
   "url": "https://linearity.io/",
   "title": "Linearity",
+  "description": "Linearity’s AI design generator turns one prompt into a full set of editable, on-brand campaign assets. Every format, every channel, ready to ship.",
   "type": "tools",
   "tags": [
    "ai",
    "branding"
   ],
-  "createdAt": 1716283064000,
-  "description": "Linearity’s AI design generator turns one prompt into a full set of editable, on-brand campaign assets. Every format, every channel, ready to ship.",
-  "image": "https://www.linearity.io/images/og-linearity.jpg"
+  "image": "https://www.linearity.io/images/og-linearity.jpg",
+  "createdAt": 1716283064000
  },
  {
   "id": "tg051",
   "url": "https://dekks.app/",
   "title": "Magic as a Service™",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1716408051000,
   "description": "Magic as a Service™ is a creative-engineering company, delivering digital products and services that equip others to build cutting-edge experiences.",
-  "image": "https://maas.nbg1.your-objectstorage.com/251113-maas-brand-maskot-1200x630.jpg"
+  "type": "agencies",
+  "image": "https://maas.nbg1.your-objectstorage.com/251113-maas-brand-maskot-1200x630.jpg",
+  "createdAt": 1716408051000
  },
  {
   "id": "tg052",
   "url": "https://relume.io/",
   "title": "Relume",
+  "description": "Build from the human-made component system behind 2M+ websites. Publish and grow your site in Relume, or export to Webflow, Figma & React. Free to start.",
   "type": "tools",
   "tags": [
    "react",
@@ -515,41 +474,38 @@
    "figma",
    "components"
   ],
-  "createdAt": 1720464721000,
-  "description": "Build from the human-made component system behind 2M+ websites. Publish and grow your site in Relume, or export to Webflow, Figma & React. Free to start.",
-  "image": "https://cdn.prod.website-files.com/6177739448baa66404ce1d9c/6a8660a8897b488119f6ed90_og-default-v1.png"
+  "image": "https://cdn.prod.website-files.com/6177739448baa66404ce1d9c/6a8660a8897b488119f6ed90_og-default-v1.png",
+  "createdAt": 1720464721000
  },
  {
   "id": "tg054",
   "url": "https://uxcel.com/",
   "title": "Uxcel",
+  "description": "Learn in-demand UX design, product management & AI skills with bite-sized interactive courses, career paths, and live events. Join 500k+ professionals advancing careers.",
   "type": "other",
   "tags": [
    "ai"
   ],
-  "createdAt": 1720793557000,
-  "description": "Learn in-demand UX design, product management & AI skills with bite-sized interactive courses, career paths, and live events. Join 500k+ professionals advancing careers.",
-  "image": "https://img.uxcel.com/assets/marketing/open-graph-v3/OG%20-%20Uxcel%20-%20Home.png"
+  "image": "https://img.uxcel.com/assets/marketing/open-graph-v3/OG%20-%20Uxcel%20-%20Home.png",
+  "createdAt": 1720793557000
  },
  {
   "id": "tg055",
   "url": "https://halfof8.com/",
   "title": "Anton",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1720887462000,
   "description": "Hi, I'm Anton. I live in Tokyo, Japan, with my wife and son, where I work as a strategic executive, keep a journal on YouTube, and build digital projects.",
-  "image": "https://halfof8.com/img/halfof8_og_meta.jpg"
+  "type": "portfolios",
+  "image": "https://halfof8.com/img/halfof8_og_meta.jpg",
+  "createdAt": 1720887462000
  },
  {
   "id": "tg056",
   "url": "https://evanfasquelle.com/",
   "title": "Evan Fasquelle",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1720888197000,
   "description": "France-based Digital Designer & Art Director passionate about creating memorable experiences and helping companies with fresh ideas and user friendly solutions.",
-  "image": "https://images.prismic.io/evanfolio/658b89b9531ac2845a26f0e1_Metadataimg.jpg?auto=format,compress"
+  "type": "portfolios",
+  "image": "https://images.prismic.io/evanfolio/658b89b9531ac2845a26f0e1_Metadataimg.jpg?auto=format,compress",
+  "createdAt": 1720888197000
  },
  {
   "id": "tg057",
@@ -559,29 +515,28 @@
   "tags": [
    "free"
   ],
-  "createdAt": 1721334342000,
-  "image": "https://www.figma.com/file/EqIlc9pQwSv6fO1TBq2qgJ/thumbnail?ver=thumbnails/c03d6205-1377-4b30-83d3-2d158a18c18e"
+  "image": "https://www.figma.com/file/EqIlc9pQwSv6fO1TBq2qgJ/thumbnail?ver=thumbnails/c03d6205-1377-4b30-83d3-2d158a18c18e",
+  "createdAt": 1721334342000
  },
  {
   "id": "tg058",
   "url": "https://figma.com/design/4S1HRyU0n5IQl0bzZCw7Ko/Free-Crypto-Blockchain-web3-Glass-Icon-Set-%7C-Glassmorphism-%7C-3D-By-Coral-Lab-%F0%9F%AA%B8-(Community)",
   "title": "Crypto & Web3 Glass Icon Set",
   "type": "icons",
-  "tags": [],
-  "createdAt": 1721334787000,
-  "image": "https://www.figma.com/file/4S1HRyU0n5IQl0bzZCw7Ko/thumbnail?ver=thumbnails/31668ba2-962b-4cb1-be52-8ff20971b066"
+  "image": "https://www.figma.com/file/4S1HRyU0n5IQl0bzZCw7Ko/thumbnail?ver=thumbnails/31668ba2-962b-4cb1-be52-8ff20971b066",
+  "createdAt": 1721334787000
  },
  {
   "id": "tg059",
   "url": "https://iconic.app/",
   "title": "Iconic",
+  "description": "Free, “do wtf you want with” pixel-perfect icons. New icons added every week.",
   "type": "icons",
   "tags": [
    "free"
   ],
-  "createdAt": 1725813392000,
-  "description": "Free, “do wtf you want with” pixel-perfect icons. New icons added every week.",
-  "image": "https://iconic.app/wp-content/themes/basis-iconic/media/meta-image-square.jpg"
+  "image": "https://iconic.app/wp-content/themes/basis-iconic/media/meta-image-square.jpg",
+  "createdAt": 1725813392000
  },
  {
   "id": "tg060",
@@ -591,35 +546,32 @@
   "tags": [
    "figma"
   ],
-  "createdAt": 1793259643000,
-  "image": "https://cdn.prod.website-files.com/636496d3f0ebfdaba9784655/69aba352ecd7a4b4314ea4cd_untitled-ui-open-graph.jpg"
+  "image": "https://cdn.prod.website-files.com/636496d3f0ebfdaba9784655/69aba352ecd7a4b4314ea4cd_untitled-ui-open-graph.jpg",
+  "createdAt": 1793259643000
  },
  {
   "id": "tg061",
   "url": "https://useblank.design/",
   "title": "Blank",
   "type": "systems",
-  "tags": [],
-  "createdAt": 1725814605000,
-  "image": "https://useblank.design/opengraph-image.png?opengraph-image.0cxv1sh8_.rq0.png?dpl=dpl_FAWxdr5pC3vNgSTDCM14UNoRwtwz"
+  "image": "https://useblank.design/opengraph-image.png?opengraph-image.0cxv1sh8_.rq0.png?dpl=dpl_FAWxdr5pC3vNgSTDCM14UNoRwtwz",
+  "createdAt": 1725814605000
  },
  {
   "id": "tg112",
   "url": "https://nicelydone.club/",
   "title": "Nicelydone",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://nicelydone.club/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://nicelydone.club/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg064",
   "url": "https://saaspo.com/",
   "title": "Saaspo",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1728642999000,
-  "image": "https://images.saaspo.com/site/saaspo-og.jpg"
+  "image": "https://images.saaspo.com/site/saaspo-og.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg065",
@@ -629,35 +581,32 @@
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://www.landing.gallery/opengraph-lg.jpg"
+  "image": "https://www.landing.gallery/opengraph-lg.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg066",
   "url": "https://maxibestof.one/",
   "title": "Maxibestof",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://maxibestof.one/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://maxibestof.one/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg067",
   "url": "https://storyset.com/",
   "title": "Storyset",
   "type": "other",
-  "tags": [],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://storyset.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://storyset.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg068",
   "url": "https://iconscout.com/",
   "title": "IconScout",
   "type": "icons",
-  "tags": [],
-  "createdAt": 1728642999000,
-  "image": "https://static.iconscout.com/img/homepage.fba9c6a.png"
+  "image": "https://static.iconscout.com/img/homepage.fba9c6a.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg069",
@@ -667,8 +616,8 @@
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://cdn.land-book.com/assets/og-image.webp"
+  "image": "https://cdn.land-book.com/assets/og-image.webp",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg070",
@@ -678,8 +627,8 @@
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://onepagelove.com/wp-content/uploads/opl-social-covers/62b25bdd4145dd037ba3b12843544801dfb1f8037bc48db629acf665be51418b.jpg"
+  "image": "https://onepagelove.com/wp-content/uploads/opl-social-covers/62b25bdd4145dd037ba3b12843544801dfb1f8037bc48db629acf665be51418b.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg071",
@@ -689,32 +638,32 @@
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://lapa.ninja/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://lapa.ninja/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg072",
   "url": "https://niceverynice.com/",
   "title": "Nice, Very Nice: free image, PDF and GIF tools",
+  "description": "Free image, PDF and GIF tools that run in your browser. Convert images and PDFs, compress an image to an exact size and make GIFs. Files stay on your device.",
   "type": "galleries",
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "description": "Free image, PDF and GIF tools that run in your browser. Convert images and PDFs, compress an image to an exact size and make GIFs. Files stay on your device.",
-  "image": "https://niceverynice.com/img/share/home.png"
+  "image": "https://niceverynice.com/img/share/home.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg073",
   "url": "https://owwly.com/",
   "title": "Owwly",
+  "description": "A comprehensive collection of the latest AI tools gathered in one place empowering you to explore, evaluate, and integrate cutting-edge technologies seamlessly.",
   "type": "galleries",
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "description": "A comprehensive collection of the latest AI tools gathered in one place empowering you to explore, evaluate, and integrate cutting-edge technologies seamlessly.",
-  "image": "https://owwly.com/assets/url_share_3.png"
+  "image": "https://owwly.com/assets/url_share_3.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg074",
@@ -726,8 +675,8 @@
    "web",
    "saas"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://saaslandingpage.com/wp-content/uploads/2023/12/Link-Share-Img@2x.png"
+  "image": "https://saaslandingpage.com/wp-content/uploads/2023/12/Link-Share-Img@2x.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg075",
@@ -737,8 +686,8 @@
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://landingfolio.com/og-home.jpg"
+  "image": "https://landingfolio.com/og-home.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg076",
@@ -748,21 +697,21 @@
   "tags": [
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pagecollective.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pagecollective.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg079",
   "url": "https://draftss.com/",
   "title": "Draftss",
+  "description": "Top Graphic Designers, UI Designers, Developers, Marketers, Video Editors & Motion Graphic Experts in one subscription. Hire Full Creative Team on monthly subscription.",
   "type": "galleries",
   "tags": [
    "landing",
    "saas"
   ],
-  "createdAt": 1728642999000,
-  "description": "Top Graphic Designers, UI Designers, Developers, Marketers, Video Editors & Motion Graphic Experts in one subscription. Hire Full Creative Team on monthly subscription.",
-  "image": "https://draftss.com/assets/og-images/OG-img.jpg"
+  "image": "https://draftss.com/assets/og-images/OG-img.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg080",
@@ -773,8 +722,8 @@
    "web",
    "dark mode"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://cdn.prod.website-files.com/5ea7fc450fe2ee12b924f695/63f1a4bc731066c857d55d0b_97ffe48072aebe00cb0efe5b320f4130_OpenGraph-min.png"
+  "image": "https://cdn.prod.website-files.com/5ea7fc450fe2ee12b924f695/63f1a4bc731066c857d55d0b_97ffe48072aebe00cb0efe5b320f4130_OpenGraph-min.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg081",
@@ -784,8 +733,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://siteinspire.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://siteinspire.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg082",
@@ -795,8 +744,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://httpster.net/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://httpster.net/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg083",
@@ -807,20 +756,20 @@
    "web",
    "landing"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://landing.love/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://landing.love/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg084",
   "url": "https://straightline.jp/",
   "title": "Straightline",
+  "description": "straightlineは、インターネット上に安心できる「居場所」をつくることをライフワークとするフリーランスのWebデザイナーです。1998年より、Webコミュニティの企画・開発・運営を個人で行ってきました。企業では難しい表現や構造も、個人だからこそできる形で、人の孤独や不安に寄り添えるWeb体験を探求しています。",
   "type": "galleries",
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "description": "straightlineは、インターネット上に安心できる「居場所」をつくることをライフワークとするフリーランスのWebデザイナーです。1998年より、Webコミュニティの企画・開発・運営を個人で行ってきました。企業では難しい表現や構造も、個人だからこそできる形で、人の孤独や不安に寄り添えるWeb体験を探求しています。",
-  "image": "https://straightline.jp/static/og-image.png?2025071500"
+  "image": "https://straightline.jp/static/og-image.png?2025071500",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg085",
@@ -830,8 +779,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://recent.design/og.png"
+  "image": "https://recent.design/og.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg087",
@@ -841,20 +790,20 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://loadmo.re/media/pages/home/332c07bf8f-1603905890/loadmore-opengraph.png"
+  "image": "https://loadmo.re/media/pages/home/332c07bf8f-1603905890/loadmore-opengraph.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg090",
   "url": "https://hoverstat.es/",
   "title": "HOVERSTAT.ES",
+  "description": "The home of alternative design, code and content on the world wide web.",
   "type": "galleries",
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "description": "The home of alternative design, code and content on the world wide web.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://hoverstat.es/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://hoverstat.es/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg091",
@@ -864,8 +813,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://21ef0880.delivery.rocketcdn.me/wp-content/themes/minimalgallery/assets/img/meta/og.jpg"
+  "image": "https://21ef0880.delivery.rocketcdn.me/wp-content/themes/minimalgallery/assets/img/meta/og.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg167",
@@ -875,8 +824,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1747118934000,
-  "image": "https://framerusercontent.com/images/vt65Mbfi3w8ymfTyRfbmgM4Tyo.png"
+  "image": "https://framerusercontent.com/images/vt65Mbfi3w8ymfTyRfbmgM4Tyo.png",
+  "createdAt": 1747118934000
  },
  {
   "id": "tg093",
@@ -886,8 +835,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://thefwa.com/og-default.png"
+  "image": "https://thefwa.com/og-default.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg094",
@@ -897,8 +846,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://the-responsive.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://the-responsive.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg095",
@@ -908,8 +857,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://assets.awwwards.com/assets/images/pages/about-certificates/awwwards.jpg"
+  "image": "https://assets.awwwards.com/assets/images/pages/about-certificates/awwwards.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg097",
@@ -919,8 +868,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://admiretheweb.com/og-image.png"
+  "image": "https://admiretheweb.com/og-image.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg098",
@@ -930,8 +879,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://static.bestwebsite.gallery/transforms/gallery_bestwebsite/craft/images/graphics/_1200x630_crop_center-center_82_none/bestwebsite-ogImageTemplate-websites.png?mtime=1787175726"
+  "image": "https://static.bestwebsite.gallery/transforms/gallery_bestwebsite/craft/images/graphics/_1200x630_crop_center-center_82_none/bestwebsite-ogImageTemplate-websites.png?mtime=1787175726",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg099",
@@ -941,8 +890,8 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://ecomm.design/wp-content/uploads/2022/03/ecomm-design-gallery-4.png"
+  "image": "https://ecomm.design/wp-content/uploads/2022/03/ecomm-design-gallery-4.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg100",
@@ -952,20 +901,20 @@
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://brutalistwebsites.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://brutalistwebsites.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg102",
   "url": "https://klart.io/",
   "title": "Klart",
+  "description": "Save a link and screenshot of anything with just a click.",
   "type": "galleries",
   "tags": [
    "web"
   ],
-  "createdAt": 1728642999000,
-  "description": "Save a link and screenshot of anything with just a click.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://klart.io/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://klart.io/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg103",
@@ -975,20 +924,20 @@
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://screensdesign.com/img/sd_preview_v2.jpg?v=2"
+  "image": "https://screensdesign.com/img/sd_preview_v2.jpg?v=2",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg104",
   "url": "https://uisources.com/",
   "title": "ScreensDesign: App Design Library & AI Screen Generator",
+  "description": "Research real iOS app screens, onboarding flows, paywalls, and revenue-backed patterns, then generate app screens from proven mobile design examples.",
   "type": "galleries",
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "description": "Research real iOS app screens, onboarding flows, paywalls, and revenue-backed patterns, then generate app screens from proven mobile design examples.",
-  "image": "https://screensdesign.com/img/sd_preview_v3.jpg?v=3"
+  "image": "https://screensdesign.com/img/sd_preview_v3.jpg?v=3",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg106",
@@ -998,8 +947,8 @@
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://screenlane.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://screenlane.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg107",
@@ -1009,8 +958,8 @@
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pageflows.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pageflows.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg108",
@@ -1020,8 +969,8 @@
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://laudableapps.com/images/og.jpg"
+  "image": "https://laudableapps.com/images/og.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg109",
@@ -1031,20 +980,20 @@
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://screensdesign.com/img/sd_preview_v3.jpg?v=3"
+  "image": "https://screensdesign.com/img/sd_preview_v3.jpg?v=3",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg110",
   "url": "https://adapty.io/",
   "title": "The Best Solution to Grow Mobile In-App Purchases",
+  "description": "The all-in-one service for in-app subscriptions. Develop, optimize and grow apps with iOS, Android, React Native, Flutter, Unity and Web support.",
   "type": "galleries",
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "description": "The all-in-one service for in-app subscriptions. Develop, optimize and grow apps with iOS, Android, React Native, Flutter, Unity and Web support.",
-  "image": "https://adapty.io/img/og/revenueos.png"
+  "image": "https://adapty.io/img/og/revenueos.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg111",
@@ -1054,20 +1003,20 @@
   "tags": [
    "mobile"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://paywallscreens.com/opengraph-image.jpg"
+  "image": "https://paywallscreens.com/opengraph-image.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg116",
   "url": "https://spectacle.is/",
   "title": "Startup Videos",
+  "description": "A curated library of the best brand, product, and marketing videos. Find inspiration by industry, style, length, and use case.",
   "type": "galleries",
   "tags": [
    "motion"
   ],
-  "createdAt": 1728642999000,
-  "description": "A curated library of the best brand, product, and marketing videos. Find inspiration by industry, style, length, and use case.",
-  "image": "https://startupvideos.com/og-image.png"
+  "image": "https://startupvideos.com/og-image.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg118",
@@ -1077,8 +1026,8 @@
   "tags": [
    "branding"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://worldbranddesign.com/opengraph.jpg"
+  "image": "https://worldbranddesign.com/opengraph.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg120",
@@ -1088,8 +1037,8 @@
   "tags": [
    "branding"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://fls-a308a4a0-40a0-4df8-8dbb-117b4b947e86.laravel.cloud/site/SEO-Image.jpg"
+  "image": "https://fls-a308a4a0-40a0-4df8-8dbb-117b4b947e86.laravel.cloud/site/SEO-Image.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg121",
@@ -1099,8 +1048,8 @@
   "tags": [
    "branding"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://visualjournal.it/content//social.jpg"
+  "image": "https://visualjournal.it/content//social.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg123",
@@ -1110,20 +1059,20 @@
   "tags": [
    "graphics"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://www.ogimage.gallery/assets/6040b8a8176ad35fd8dbf709/606597ba2d86c0c02d518010_og.jpg"
+  "image": "https://www.ogimage.gallery/assets/6040b8a8176ad35fd8dbf709/606597ba2d86c0c02d518010_og.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg124",
   "url": "https://zajno.com/",
   "title": "Zajno Digital Studio",
+  "description": "We are making award-winning immersive websites and apps with cool custom graphics, photos, videos, and animations. Let",
   "type": "tools",
   "tags": [
    "graphics"
   ],
-  "createdAt": 1728642999000,
-  "description": "We are making award-winning immersive websites and apps with cool custom graphics, photos, videos, and animations. Let",
-  "image": "https://images.prismic.io/zajno-website-2023/32c5af84-b1b3-4af2-adf2-e475b1070bd6_Zajno-2.webp?fm=jpg&q=100&rect=0,0,1200,630&w=1200&h=630"
+  "image": "https://images.prismic.io/zajno-website-2023/32c5af84-b1b3-4af2-adf2-e475b1070bd6_Zajno-2.webp?fm=jpg&q=100&rect=0,0,1200,630&w=1200&h=630",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg128",
@@ -1133,8 +1082,8 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://i.imgur.com/xExQQzN.png"
+  "image": "https://i.imgur.com/xExQQzN.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg129",
@@ -1144,8 +1093,8 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://storage.googleapis.com/gpt-engineer-file-uploads/7MqUWMj9kbZ82t3YN80UGEZgoau2/social-images/social-1775239826566-Untitled_(4500_x_4000_px)_(1).webp"
+  "image": "https://storage.googleapis.com/gpt-engineer-file-uploads/7MqUWMj9kbZ82t3YN80UGEZgoau2/social-images/social-1775239826566-Untitled_(4500_x_4000_px)_(1).webp",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg130",
@@ -1155,8 +1104,8 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://dannpetty.com/og.jpg?v=2"
+  "image": "https://dannpetty.com/og.jpg?v=2",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg131",
@@ -1166,32 +1115,32 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://reallygoodemails.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://reallygoodemails.com/",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg132",
   "url": "https://abduzeedo.com/",
   "title": "Abduzeedo Design Inspiration",
+  "description": "The design world at your fingertips. Inspiration about design, photography, and UI/UX since 2006.",
   "type": "galleries",
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "description": "The design world at your fingertips. Inspiration about design, photography, and UI/UX since 2006.",
-  "image": "https://abduzeedo.com/og-image.jpg"
+  "image": "https://abduzeedo.com/og-image.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg135",
   "url": "https://scrapp.me/",
   "title": "Scrapp",
+  "description": "Application which helps you fill and organize a collection of design decisions",
   "type": "galleries",
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "description": "Application which helps you fill and organize a collection of design decisions",
-  "image": "https://scrapp.me/assets/promo/images/laptop-social.jpg"
+  "image": "https://scrapp.me/assets/promo/images/laptop-social.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg138",
@@ -1201,8 +1150,8 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://m.savee-cdn.com/img/new-home/og-image.jpg"
+  "image": "https://m.savee-cdn.com/img/new-home/og-image.jpg",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg139",
@@ -1212,8 +1161,8 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://www.are.na/og-image.png"
+  "image": "https://www.are.na/og-image.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg140",
@@ -1223,8 +1172,8 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://cdn.prod.website-files.com/601062bc12c9324f2293a390/6228f82921bb7be0db8e0267_homepage.png"
+  "image": "https://cdn.prod.website-files.com/601062bc12c9324f2293a390/6228f82921bb7be0db8e0267_homepage.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg141",
@@ -1234,8 +1183,8 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://static1.squarespace.com/static/53a9419fe4b00d7a9215bdb6/t/6112d84fc03c5113bbafa046/1791839196246/ilovecreatives-home.jpg?format=1500w"
+  "image": "https://static1.squarespace.com/static/53a9419fe4b00d7a9215bdb6/t/6112d84fc03c5113bbafa046/1791839196246/ilovecreatives-home.jpg?format=1500w",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg143",
@@ -1245,203 +1194,192 @@
   "tags": [
    "misc"
   ],
-  "createdAt": 1728642999000,
-  "image": "https://simpleicons.org/og.png"
+  "image": "https://simpleicons.org/og.png",
+  "createdAt": 1728642999000
  },
  {
   "id": "tg144",
   "url": "https://endless.design/",
   "title": "System Studio",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1728827266000,
   "description": "System is an experimental studio making identity, software, objects, and other useful things.",
-  "image": "https://system.studio/og.png"
+  "type": "agencies",
+  "image": "https://system.studio/og.png",
+  "createdAt": 1728827266000
  },
  {
   "id": "tg145",
   "url": "https://dzrgo.com/",
   "title": "Dul Zorigoo",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1728827638000,
   "description": "Software Designer",
-  "image": "https://www.dzrgo.com/opengraph-image?6ca8fd370e879ed6"
+  "type": "portfolios",
+  "image": "https://www.dzrgo.com/opengraph-image?6ca8fd370e879ed6",
+  "createdAt": 1728827638000
  },
  {
   "id": "tg146",
   "url": "https://pravosudov.com/",
   "title": "Матвей Правосудов",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1728932791000,
   "description": "Ведущий дизайнер интерфейсов в KODE. Проектирую мобилки, настраиваю дизайн-процесс",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pravosudov.com/"
+  "type": "portfolios",
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pravosudov.com/",
+  "createdAt": 1728932791000
  },
  {
   "id": "tg147",
   "url": "https://seanobrien.com.au/",
   "title": "Sean O'Brien",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1728992059000,
   "description": "Sean O'Brien is an Australian professional windsurfer and former Olympic Team coach, currently competing on the PWA World Tour in slalom & formula.",
-  "image": "https://seanobrien.com.au/wp-content/uploads/windsurfing-great-barrier-reef-sean-obrien-aus120-21.jpg"
+  "type": "sites",
+  "image": "https://seanobrien.com.au/wp-content/uploads/windsurfing-great-barrier-reef-sean-obrien-aus120-21.jpg",
+  "createdAt": 1728992059000
  },
  {
   "id": "tg148",
   "url": "https://mingcute.com/",
   "title": "MingCute Icons",
+  "description": "MingCute Icon is a set of simple and exquisite open-source icon library. Whether you're a designer or a developer, it's perfect for use in web and mobile.",
   "type": "icons",
   "tags": [
    "mobile",
    "open source"
   ],
-  "createdAt": 1729082691000,
-  "description": "MingCute Icon is a set of simple and exquisite open-source icon library. Whether you're a designer or a developer, it's perfect for use in web and mobile.",
-  "image": "https://github.com/mingcute-design/mingcute-docs/raw/main/images/figma.png"
+  "image": "https://github.com/mingcute-design/mingcute-docs/raw/main/images/figma.png",
+  "createdAt": 1729082691000
  },
  {
   "id": "tg149",
   "url": "https://ycode.com/",
   "title": "Ycode",
+  "description": "Ycode is all-in-one website builder and CMS to design, host, and update your custom design website.",
   "type": "tools",
   "tags": [
    "web"
   ],
-  "createdAt": 1729349788000,
-  "description": "Ycode is all-in-one website builder and CMS to design, host, and update your custom design website.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://ycode.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://ycode.com/",
+  "createdAt": 1729349788000
  },
  {
   "id": "tg150",
   "url": "https://dreamcut.ai/",
   "title": "DreamCut",
+  "description": "DreamCut helps creators turn rough screen recordings into polished videos with transcript editing, customizable captions, AI tools, MCP agents, voiceovers, and media generation.",
   "type": "tools",
   "tags": [
    "ai"
   ],
-  "createdAt": 1729624841000,
-  "description": "DreamCut helps creators turn rough screen recordings into polished videos with transcript editing, customizable captions, AI tools, MCP agents, voiceovers, and media generation.",
-  "image": "https://dreamcut.ai/social/home.png"
+  "image": "https://dreamcut.ai/social/home.png",
+  "createdAt": 1729624841000
  },
  {
   "id": "tg151",
   "url": "https://plain.com/",
   "title": "Plain",
+  "description": "Plain is the AI support stack built for B2B teams. Composable infrastructure that gives you complete flexibility to build a support motion that grows with your business — no-code or all-code.",
   "type": "sites",
   "tags": [
    "animation",
    "ai"
   ],
-  "createdAt": 1737716680000,
-  "description": "Plain is the AI support stack built for B2B teams. Composable infrastructure that gives you complete flexibility to build a support motion that grows with your business — no-code or all-code.",
-  "image": "https://framerusercontent.com/assets/anweobYrbODqDEgwpyFHKwo4o.jpg"
+  "image": "https://framerusercontent.com/assets/anweobYrbODqDEgwpyFHKwo4o.jpg",
+  "createdAt": 1737716680000
  },
  {
   "id": "tg152",
   "url": "https://dribbble.com/shots/20331484-Rewards-GG-UI-Components",
   "title": "Rewards GG UI Components",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1737902438000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dribbble.com/shots/20331484-Rewards-GG-UI-Components"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dribbble.com/shots/20331484-Rewards-GG-UI-Components",
+  "createdAt": 1737902438000
  },
  {
   "id": "tg153",
   "url": "https://nelson.co/",
   "title": "Gavin Nelson, Designer",
+  "description": "The website and design portfolio of Gavin Nelson.",
   "type": "portfolios",
   "tags": [
    "web",
    "portfolio"
   ],
-  "createdAt": 1739699830000,
-  "description": "The website and design portfolio of Gavin Nelson.",
-  "image": "https://media.nelson.co/media/c6ed6607930afb2bce443fb9090aa2874d8c502f1b439c76555e7a7d6629933c/og.png"
+  "image": "https://media.nelson.co/media/c6ed6607930afb2bce443fb9090aa2874d8c502f1b439c76555e7a7d6629933c/og.png",
+  "createdAt": 1739699830000
  },
  {
   "id": "tg154",
   "url": "https://chrpsh.surge.sh/",
   "title": "sasha cherepanov",
   "type": "portfolios",
-  "tags": [],
-  "createdAt": 1740834387000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://chrpsh.surge.sh/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://chrpsh.surge.sh/",
+  "createdAt": 1740834387000
  },
  {
   "id": "tg155",
   "url": "https://yarygin.co/",
   "title": "Michael Yarygin",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1741182286000,
   "description": "Selected Work",
-  "image": "https://framerusercontent.com/assets/FFH6Ehf1YRFcXEj8JXFw6jLw.png"
+  "type": "portfolios",
+  "image": "https://framerusercontent.com/assets/FFH6Ehf1YRFcXEj8JXFw6jLw.png",
+  "createdAt": 1741182286000
  },
  {
   "id": "tg156",
   "url": "https://rushan-kaiumov.ru/",
   "title": "Rushan Kaiumov",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1741182465000,
   "description": "He is dedicated to finding innovative solutions for complex challenges, improving the user experience in every detail, and helping to achieve business goals.",
-  "image": "https://static.tildacdn.com/tild3439-3666-4633-b535-333433616663/Hero.png"
+  "type": "portfolios",
+  "image": "https://static.tildacdn.com/tild3439-3666-4633-b535-333433616663/Hero.png",
+  "createdAt": 1741182465000
  },
  {
   "id": "tg157",
   "url": "https://behance.net/gallery/154611321/C-LAB-branding",
   "title": "C LAB: branding",
+  "description": "C LAB is a high-tech cosmetology clinic that focuses on natural beauty and treats cosmetology as self-care, not a duty. We were tasked to make customer research and create a brand visual identity based on clients' needs and expectations.",
   "type": "galleries",
   "tags": [
    "branding"
   ],
-  "createdAt": 1742234670000,
-  "description": "C LAB is a high-tech cosmetology clinic that focuses on natural beauty and treats cosmetology as self-care, not a duty. We were tasked to make customer research and create a brand visual identity based on clients' needs and expectations.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/154611321/C-LAB-branding"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/154611321/C-LAB-branding",
+  "createdAt": 1742234670000
  },
  {
   "id": "tg158",
   "url": "https://designsystems.surf/",
   "title": "Design Systems Surf",
   "type": "systems",
-  "tags": [],
-  "createdAt": 1742652675000,
   "note": "designsystems.surf",
-  "image": "https://framerusercontent.com/images/LXqdPaxFqWbO3zHBGgOGKq0.png"
+  "image": "https://framerusercontent.com/images/LXqdPaxFqWbO3zHBGgOGKq0.png",
+  "createdAt": 1742652675000
  },
  {
   "id": "tg159",
   "url": "https://florafauna.ai/",
   "title": "FLORA",
+  "description": "FLORA is the AI-powered canvas for designers, brand teams, and agencies. Generate, edit, and produce visuals across 50+ models in one workspace.",
   "type": "tools",
   "tags": [
    "ai",
    "branding"
   ],
-  "createdAt": 1743364586000,
-  "description": "FLORA is the AI-powered canvas for designers, brand teams, and agencies. Generate, edit, and produce visuals across 50+ models in one workspace.",
-  "image": "https://flora.ai/marketing/KvFrB9O0c0Fi38F2FjdhcbC0.c03e2d97.png"
+  "image": "https://flora.ai/marketing/KvFrB9O0c0Fi38F2FjdhcbC0.c03e2d97.png",
+  "createdAt": 1743364586000
  },
  {
   "id": "tg160",
   "url": "https://behance.net/gallery/218867837/Carmelo-Pace-Marathon-Capsule",
   "title": "Carmelo Pace Marathon Capsule",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1743441225000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/218867837/Carmelo-Pace-Marathon-Capsule"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/218867837/Carmelo-Pace-Marathon-Capsule",
+  "createdAt": 1743441225000
  },
  {
   "id": "tg161",
   "url": "https://venyavekk.com/",
   "title": "Veniamin Vekk",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1743517502000,
   "description": "Designer, musician, and filmmaker",
-  "image": "https://venyavekk.com/assets/zhoGyz3txRaZFjgEq7BreUwhbQ.jpeg"
+  "type": "portfolios",
+  "image": "https://venyavekk.com/assets/zhoGyz3txRaZFjgEq7BreUwhbQ.jpeg",
+  "createdAt": 1743517502000
  },
  {
   "id": "tg162",
@@ -1452,173 +1390,162 @@
    "3d",
    "branding"
   ],
-  "createdAt": 1746468684000,
-  "image": "https://s3-alpha.figma.com/hub/file/2819934975/db5ec662-8567-48ca-b1ad-574fb087fc7f-cover.png"
+  "image": "https://s3-alpha.figma.com/hub/file/2819934975/db5ec662-8567-48ca-b1ad-574fb087fc7f-cover.png",
+  "createdAt": 1746468684000
  },
  {
   "id": "tg163",
   "url": "https://figma.com/community/file/1267582337037921700",
   "title": "Social Media Icons",
   "type": "icons",
-  "tags": [],
-  "createdAt": 1746468684000,
-  "image": "https://s3-alpha.figma.com/hub/file/3906358691/0c98cf18-a245-424b-a966-97c8300d5178-cover.png"
+  "image": "https://s3-alpha.figma.com/hub/file/3906358691/0c98cf18-a245-424b-a966-97c8300d5178-cover.png",
+  "createdAt": 1746468684000
  },
  {
   "id": "tg164",
   "url": "https://figma.com/community/file/1317179996950532149",
   "title": "Social Media & Apps Icons with Glass Effect",
   "type": "icons",
-  "tags": [],
-  "createdAt": 1746468684000,
-  "image": "https://s3-alpha.figma.com/hub/file/4814096923/79e19473-3670-455a-88e2-0199ef4a5965-cover.png"
+  "image": "https://s3-alpha.figma.com/hub/file/4814096923/79e19473-3670-455a-88e2-0199ef4a5965-cover.png",
+  "createdAt": 1746468684000
  },
  {
   "id": "tg166",
   "url": "https://rayon.design/",
   "title": "Rayon",
   "type": "tools",
-  "tags": [],
-  "createdAt": 1747118934000,
-  "image": "https://framerusercontent.com/images/XvSJ2Jny0FPvR3TKnja0ZuwL0M.png"
+  "image": "https://framerusercontent.com/images/XvSJ2Jny0FPvR3TKnja0ZuwL0M.png",
+  "createdAt": 1747118934000
  },
  {
   "id": "tg168",
   "url": "https://reweb.so/",
   "title": "Reweb",
   "type": "tools",
-  "tags": [],
-  "createdAt": 1747118934000,
-  "image": "https://reweb.so/images/og.png"
+  "image": "https://reweb.so/images/og.png",
+  "createdAt": 1747118934000
  },
  {
   "id": "tg169",
   "url": "https://klingai.com/",
   "title": "Kling AI: Next-Gen AI Video & Image Generator",
+  "description": "Create high-quality AI videos and images with Kling AI. Turn text, images, and references into multimodal creative content in one studio.",
   "type": "tools",
   "tags": [
    "ai"
   ],
-  "createdAt": 1747118934000,
-  "description": "Create high-quality AI videos and images with Kling AI. Turn text, images, and references into multimodal creative content in one studio.",
-  "image": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-web/kling-logo-payment-en.png"
+  "image": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-web/kling-logo-payment-en.png",
+  "createdAt": 1747118934000
  },
  {
   "id": "tg170",
   "url": "https://recraft.ai/",
   "title": "Recraft",
   "type": "tools",
-  "tags": [],
-  "createdAt": 1747118934000,
-  "image": "https://static.recraft.ai/apps/images/home/og.jpg"
+  "image": "https://static.recraft.ai/apps/images/home/og.jpg",
+  "createdAt": 1747118934000
  },
  {
   "id": "tg171",
   "url": "https://ideogram.ai/",
   "title": "Ideogram",
   "type": "tools",
-  "tags": [],
-  "createdAt": 1747118934000,
-  "image": "https://storage.googleapis.com/ideogram-static/website/images/ba16d402d8d0b906.jpeg"
+  "image": "https://storage.googleapis.com/ideogram-static/website/images/ba16d402d8d0b906.jpeg",
+  "createdAt": 1747118934000
  },
  {
   "id": "tg173",
   "url": "https://behance.net/gallery/216487853/Streetwear-Designs",
   "title": "Streetwear Designs",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1747586030000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/216487853/Streetwear-Designs"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/216487853/Streetwear-Designs",
+  "createdAt": 1747586030000
  },
  {
   "id": "tg174",
   "url": "https://spottedinprod.com/",
   "title": "Spotted in Prod",
+  "description": "Spotted in Prod is a curated collection of standout iOS apps and interactions. Discover the makers behind the work—and download apps that do it right.",
   "type": "galleries",
   "tags": [
    "mobile"
   ],
-  "createdAt": 1753892195000,
-  "description": "Spotted in Prod is a curated collection of standout iOS apps and interactions. Discover the makers behind the work—and download apps that do it right.",
-  "image": "https://www.spottedinprod.com/opengraph-image.png?opengraph-image.1h6dnxrl2tjtj.png"
+  "image": "https://www.spottedinprod.com/opengraph-image.png?opengraph-image.1h6dnxrl2tjtj.png",
+  "createdAt": 1753892195000
  },
  {
   "id": "tg175",
   "url": "https://behance.net/gallery/227185383/Formula-1",
   "title": "Formula 1",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1754503417000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/227185383/Formula-1"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/227185383/Formula-1",
+  "createdAt": 1754503417000
  },
  {
   "id": "tg176",
   "url": "https://screenbook.ru/",
   "title": "ScreenBook",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1754911332000,
-  "image": "https://screenbook.ru/static/img/og/og-main.jpg"
+  "image": "https://screenbook.ru/static/img/og/og-main.jpg",
+  "createdAt": 1754911332000
  },
  {
   "id": "tg177",
   "url": "https://surr.app/",
   "title": "Surreal app",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1755165635000,
   "description": "Browse & collect onchain media",
-  "image": "https://surreal-web-app.vercel.app/opengraph-image.png?c00269ac33794afd"
+  "type": "sites",
+  "image": "https://surreal-web-app.vercel.app/opengraph-image.png?c00269ac33794afd",
+  "createdAt": 1755165635000
  },
  {
   "id": "tg178",
   "url": "https://kittl.com/",
   "title": "Kittl",
-  "type": "tools",
-  "tags": [],
-  "createdAt": 1755942090000,
   "description": "Kittl is the AI design platform built for creativity. Create with top image gen models, pro editing tools, mockups, and curated assets — free to start.",
-  "image": "https://www.kittl.com/images/og-image.jpg"
+  "type": "tools",
+  "image": "https://www.kittl.com/images/og-image.jpg",
+  "createdAt": 1755942090000
  },
  {
   "id": "tg179",
   "url": "https://base44.com/",
   "title": "Build Apps with AI in Minutes",
+  "description": "From idea to live app in minutes. Base44 gives you the tools to launch fully-functional apps - no code, no setup, no hassle.",
   "type": "tools",
   "tags": [
    "ai"
   ],
-  "createdAt": 1755942733000,
-  "description": "From idea to live app in minutes. Base44 gives you the tools to launch fully-functional apps - no code, no setup, no hassle.",
-  "image": "https://media.base44.com/images/public/marketing-site-assets/social-share-og-en.jpg?v=20260817"
+  "image": "https://media.base44.com/images/public/marketing-site-assets/social-share-og-en.jpg?v=20260817",
+  "createdAt": 1755942733000
  },
  {
   "id": "tg180",
   "url": "https://wonder.so/",
   "title": "Wonder",
-  "type": "tools",
-  "tags": [],
-  "createdAt": 1756185637000,
   "description": "Meet Wonder, the design tool where you can generate designs, make precise edits and work with your code context on the same canvas.",
-  "image": "https://wonder.design/opengraph-image.jpg"
+  "type": "tools",
+  "image": "https://wonder.design/opengraph-image.jpg",
+  "createdAt": 1756185637000
  },
  {
   "id": "tg181",
   "url": "https://weavy.ai/",
   "title": "Figma Weave",
+  "description": "Transform your creative vision into scalable workflows with Figma Weave. Integrate AI models and editing tools in one seamless, node-based platform.",
   "type": "tools",
   "tags": [
    "ai",
    "figma"
   ],
-  "createdAt": 1756923310000,
-  "description": "Transform your creative vision into scalable workflows with Figma Weave. Integrate AI models and editing tools in one seamless, node-based platform.",
-  "image": "https://cdn.prod.website-files.com/681b040781d5b5e278a69989/6829db27001db19910ac428b_OG%20image%20option1.avif"
+  "image": "https://cdn.prod.website-files.com/681b040781d5b5e278a69989/6829db27001db19910ac428b_OG%20image%20option1.avif",
+  "createdAt": 1756923310000
  },
  {
   "id": "tg245",
   "url": "https://21st.dev/",
   "title": "21st.dev",
+  "description": "12,000+ hand-crafted React and Tailwind CSS components, templates, and shadcn themes by real design engineers. Preview live, install with one command — for you and your AI agent.",
   "type": "code",
   "tags": [
    "react",
@@ -1626,159 +1553,149 @@
    "components",
    "animation"
   ],
-  "createdAt": 1764079525000,
-  "description": "12,000+ hand-crafted React and Tailwind CSS components, templates, and shadcn themes by real design engineers. Preview live, install with one command — for you and your AI agent.",
-  "image": "https://21st.dev/opengraph-image.png"
+  "image": "https://21st.dev/opengraph-image.png",
+  "createdAt": 1764079525000
  },
  {
   "id": "tg183",
   "url": "https://dribbble.com/Alien_pixels",
   "title": "Alien pixels",
+  "description": "Alien pixels | UI/UX Designer ⚡️Illustrator | Connect with them on Dribbble; the global community for designers and creative professionals.",
   "type": "portfolios",
   "tags": [
    "illustration"
   ],
-  "createdAt": 1757250058000,
-  "description": "Alien pixels | UI/UX Designer ⚡️Illustrator | Connect with them on Dribbble; the global community for designers and creative professionals.",
-  "image": "https://cdn.dribbble.com/userupload/49783853/file/still-b83fedd00c31f32fa099c64349344460.png?resize=1600x1200"
+  "image": "https://cdn.dribbble.com/userupload/49783853/file/still-b83fedd00c31f32fa099c64349344460.png?resize=1600x1200",
+  "createdAt": 1757250058000
  },
  {
   "id": "tg184",
   "url": "https://dribbble.com/slabpixel",
   "title": "SlabPixel",
+  "description": "SlabPixel | We are SlabPixel, a creative agency based in Yogyakarta, Indonesia. Our forte lies in offering unlimited design services through a highly efficient and high-performing team, specializing in three core services: branding, digital experience, and development. Get in touch! | Connect with t",
   "type": "portfolios",
   "tags": [
    "branding"
   ],
-  "createdAt": 1757944170000,
-  "description": "SlabPixel | We are SlabPixel, a creative agency based in Yogyakarta, Indonesia. Our forte lies in offering unlimited design services through a highly efficient and high-performing team, specializing in three core services: branding, digital experience, and development. Get in touch! | Connect with t",
-  "image": "https://cdn.dribbble.com/userupload/49754993/file/still-c867353a6d7a2676f9fca00c7d60360c.png?resize=2800x2100"
+  "image": "https://cdn.dribbble.com/userupload/49754993/file/still-c867353a6d7a2676f9fca00c7d60360c.png?resize=2800x2100",
+  "createdAt": 1757944170000
  },
  {
   "id": "tg210",
   "url": "https://wemakefab.ru/",
   "title": "Wemakefab",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1759779138000,
   "description": "Исследуем задачи бизнеса, проектируем сервисы, создаём дизайн и разрабатываем решения для компаний-лидеров и тех, кто ими становится.",
-  "image": "https://wemakefab.ru/d/oblozhka.png"
+  "type": "agencies",
+  "image": "https://wemakefab.ru/d/oblozhka.png",
+  "createdAt": 1759779138000
  },
  {
   "id": "tg186",
   "url": "https://interfaceanimation.ru/",
   "title": "Курс Анимация интерфейсов с нуля",
-  "type": "other",
-  "tags": [],
-  "createdAt": 1758533961000,
   "description": "Делать живой эмоциональный UI с микровзаимодействиями, презентовать решения заказчикам, разработчикам и пользователям, усилить своё портфолио: сильно выделить кейсы среди других дизайнеров.",
-  "image": "https://interfaceanimation.ru/preview.jpg"
+  "type": "other",
+  "image": "https://interfaceanimation.ru/preview.jpg",
+  "createdAt": 1758533961000
  },
  {
   "id": "tg187",
   "url": "https://hera.video/",
   "title": "Hera",
+  "description": "Generate images, design, and create editable AI motion graphics on one canvas. Direct multiple AI agents, refine layers, and stay in control with Hera.",
   "type": "tools",
   "tags": [
    "animation",
    "ai"
   ],
-  "createdAt": 1758608603000,
-  "description": "Generate images, design, and create editable AI motion graphics on one canvas. Direct multiple AI agents, refine layers, and stay in control with Hera.",
-  "image": "https://hera.video/hera-creative-canvas-og.png?v=4"
+  "image": "https://hera.video/hera-creative-canvas-og.png?v=4",
+  "createdAt": 1758608603000
  },
  {
   "id": "tg188",
   "url": "https://iconsax.io/",
   "title": "Iconsax",
-  "type": "icons",
-  "tags": [],
-  "createdAt": 1758710886000,
   "description": "Iconsax - Iconsax is a collection of icons for designers and developers",
-  "image": "https://iconsax.io/hero.png"
+  "type": "icons",
+  "image": "https://iconsax.io/hero.png",
+  "createdAt": 1758710886000
  },
  {
   "id": "tg189",
   "url": "https://endlesstools.io/",
   "title": "Endless Tools",
+  "description": "No-coding tool to create 3D assets, key visual for social media, identity elements and other marketing and design need",
   "type": "tools",
   "tags": [
    "3d"
   ],
-  "createdAt": 1758715726000,
-  "description": "No-coding tool to create 3D assets, key visual for social media, identity elements and other marketing and design need",
-  "image": "https://endlesstools.io/opengraph-image.png?opengraph-image.ca128374.png"
+  "image": "https://endlesstools.io/opengraph-image.png?opengraph-image.ca128374.png",
+  "createdAt": 1758715726000
  },
  {
   "id": "tg190",
   "url": "https://artlebedev.com/",
   "title": "Multidisciplinary Design Studio",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1758716956000,
   "description": "Art. Lebedev Studio is a global multidisciplinary design company. We bring a deep tech approach to design for advertising, apps, architecture, books, cities, environments, fonts, graphics, identities, interfaces, patterns, packaging, products, wayfinding, and websites.",
-  "image": "https://img.artlebedev.ru/svalka/als-og-2018.png"
+  "type": "agencies",
+  "image": "https://img.artlebedev.ru/svalka/als-og-2018.png",
+  "createdAt": 1758716956000
  },
  {
   "id": "tg221",
   "url": "https://artlebedev.ru/",
   "title": "Студия Артемия Лебедева",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1760037063000,
   "description": "Студия Артемия Лебедева основана в 1995 году. Основные направления — автоматизация дизайна, графический дизайн, создание сайтов, городской дизайн, архитектура, дизайн среды, системы навигации, промышленный дизайн, проектирование интерфейсов, создание шрифтов и паттернов, книгоиздание.",
-  "image": "https://img.artlebedev.ru/svalka/als-og-2018.png"
+  "type": "agencies",
+  "image": "https://img.artlebedev.ru/svalka/als-og-2018.png",
+  "createdAt": 1760037063000
  },
  {
   "id": "tg327",
   "url": "https://layers.to/",
   "title": "Layers",
-  "type": "galleries",
-  "tags": [],
-  "createdAt": 1785915897000,
   "description": "Explore the latest design layers from the community",
-  "image": "https://layers.to/images/meta.jpg?v=2"
+  "type": "galleries",
+  "image": "https://layers.to/images/meta.jpg?v=2",
+  "createdAt": 1785915897000
  },
  {
   "id": "tg195",
   "url": "https://savee.com/",
   "title": "Savee",
-  "type": "galleries",
-  "tags": [],
-  "createdAt": 1758973213000,
   "description": "Savee is a curated place for visual inspiration. Discover references chosen by designers, collect what matters, and build a sharper eye without ads or clutter.",
-  "image": "https://m.savee-cdn.com/img/new-home/og-image.jpg"
+  "type": "galleries",
+  "image": "https://m.savee-cdn.com/img/new-home/og-image.jpg",
+  "createdAt": 1758973213000
  },
  {
   "id": "tg196",
   "url": "https://ai.work/",
   "title": "Henry",
+  "description": "Repetitive IT work, handled — 5× faster teams in just weeks.",
   "type": "sites",
   "tags": [
    "ai"
   ],
-  "createdAt": 1759221035000,
-  "description": "Repetitive IT work, handled — 5× faster teams in just weeks.",
-  "image": "https://framerusercontent.com/images/YHK2n3fdCoURo2Mp4NLbthuK8M.png"
+  "image": "https://framerusercontent.com/images/YHK2n3fdCoURo2Mp4NLbthuK8M.png",
+  "createdAt": 1759221035000
  },
  {
   "id": "tg197",
   "url": "https://behance.net/gallery/218703091/Toppen-White-Label-App",
   "title": "Toppen White Label App",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1759385277000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/218703091/Toppen-White-Label-App"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/218703091/Toppen-White-Label-App",
+  "createdAt": 1759385277000
  },
  {
   "id": "tg198",
   "url": "https://base.org/",
   "title": "Base",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1759473472000,
   "description": "Base is the blockchain for global finance.",
-  "image": "https://www.base.org/images/base-open-graph-v2.png"
+  "type": "sites",
+  "image": "https://www.base.org/images/base-open-graph-v2.png",
+  "createdAt": 1759473472000
  },
  {
   "id": "tg199",
@@ -1788,17 +1705,16 @@
   "tags": [
    "ai"
   ],
-  "createdAt": 1759485133000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/220726507/Ticker-Your-AI-Companion-for-macOS"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/220726507/Ticker-Your-AI-Companion-for-macOS",
+  "createdAt": 1759485133000
  },
  {
   "id": "tg200",
   "url": "https://collectiveee.com/",
   "title": "Collectiveee",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1759485967000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://collectiveee.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://collectiveee.com/",
+  "createdAt": 1759485967000
  },
  {
   "id": "tg201",
@@ -1809,8 +1725,8 @@
    "scroll",
    "portfolio"
   ],
-  "createdAt": 1759578265000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dribbble.com/shots/25990452-Portfolio-Card-Reveal-on-Scroll"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dribbble.com/shots/25990452-Portfolio-Card-Reveal-on-Scroll",
+  "createdAt": 1759578265000
  },
  {
   "id": "tg277",
@@ -1820,72 +1736,69 @@
   "tags": [
    "agency"
   ],
-  "createdAt": 1765974592000,
-  "image": "https://www.purrweb.com/og-default.jpg"
+  "image": "https://www.purrweb.com/og-default.jpg",
+  "createdAt": 1765974592000
  },
  {
   "id": "tg203",
   "url": "https://design-nikitin.ru/",
   "title": "Nikitin Design",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1759665625000,
-  "image": "https://static.tildacdn.com/tild3834-3066-4361-a538-656531313664/Frame_2.png"
+  "image": "https://static.tildacdn.com/tild3834-3066-4361-a538-656531313664/Frame_2.png",
+  "createdAt": 1759665625000
  },
  {
   "id": "tg204",
   "url": "https://lmigroupintl.com/",
   "title": "LMI Group: data science in service of the arts & cultural heritage",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1759673074000,
-  "image": "https://cdn.sanity.io/images/v6jgs74n/production/f971b83d19efe565581dd2e0528acea4edb7e33c-1600x900.svg?w=1200&h=630&q=80&fm=webp&fit=crop&dpr=1"
+  "image": "https://cdn.sanity.io/images/v6jgs74n/production/f971b83d19efe565581dd2e0528acea4edb7e33c-1600x900.svg?w=1200&h=630&q=80&fm=webp&fit=crop&dpr=1",
+  "createdAt": 1759673074000
  },
  {
   "id": "tg205",
   "url": "https://basicagency.com/",
   "title": "BASIC/DEPT®",
+  "description": "We design digital products, services, and eCommerce experiences for brands like Google, Airbnb, Patagonia, Apple, Beats by Dre and other category leaders.",
   "type": "agencies",
   "tags": [
    "branding",
    "ecommerce"
   ],
-  "createdAt": 1759682718000,
-  "description": "We design digital products, services, and eCommerce experiences for brands like Google, Airbnb, Patagonia, Apple, Beats by Dre and other category leaders.",
-  "image": "https://cdn.sanity.io/images/8nn8fua5/production/d300e3dee1aa4ff7768bbaa9be1df0fd07986ad7-1200x630.png"
+  "image": "https://cdn.sanity.io/images/8nn8fua5/production/d300e3dee1aa4ff7768bbaa9be1df0fd07986ad7-1200x630.png",
+  "createdAt": 1759682718000
  },
  {
   "id": "tg206",
   "url": "https://seccosquared.com/",
   "title": "Secco Squared",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1759683102000,
-  "image": "https://seccosquared.com/opengraph-image.png"
+  "image": "https://seccosquared.com/opengraph-image.png",
+  "createdAt": 1759683102000
  },
  {
   "id": "tg207",
   "url": "https://web-designlondon.co.uk/",
   "title": "web-designlondon.co.uk",
+  "description": "Reactive Graphics is a web design agency in London offering award-winning brand identity design, web design and web development.",
   "type": "sites",
   "tags": [
    "branding"
   ],
-  "createdAt": 1759683156000,
-  "description": "Reactive Graphics is a web design agency in London offering award-winning brand identity design, web design and web development.",
-  "image": "https://www.web-designlondon.co.uk/wp-content/uploads/2024/12/Reactive-web-design-london.png"
+  "image": "https://www.web-designlondon.co.uk/wp-content/uploads/2024/12/Reactive-web-design-london.png",
+  "createdAt": 1759683156000
  },
  {
   "id": "tg208",
   "url": "https://coder.com/",
   "title": "Coder",
+  "description": "Give developers a secure, governed environment to run AI coding agents at scale. Self-hosted infrastructure with full control over agent permissions, audit logging, and compliance.",
   "type": "sites",
   "tags": [
    "ai"
   ],
-  "createdAt": 1759683278000,
-  "description": "Give developers a secure, governed environment to run AI coding agents at scale. Self-hosted infrastructure with full control over agent permissions, audit logging, and compliance.",
-  "image": "https://coder.com/og/home"
+  "image": "https://coder.com/og/home",
+  "createdAt": 1759683278000
  },
  {
   "id": "tg211",
@@ -1895,208 +1808,194 @@
   "tags": [
    "checkout"
   ],
-  "createdAt": 1764246920000,
-  "image": "https://cpeople.ru/storage/cp.jpg?nowebp"
+  "image": "https://cpeople.ru/storage/cp.jpg?nowebp",
+  "createdAt": 1764246920000
  },
  {
   "id": "tg324",
   "url": "https://pragmatica.design/",
   "title": "Pragmatica",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1782383495000,
-  "image": "https://cdn.prod.website-files.com/63197e85e0dfff428e7d62cb/6a1f024d25cd306090035308_main-og.webp"
+  "image": "https://cdn.prod.website-files.com/63197e85e0dfff428e7d62cb/6a1f024d25cd306090035308_main-og.webp",
+  "createdAt": 1782383495000
  },
  {
   "id": "tg213",
   "url": "https://grape.ua/",
   "title": "Grape agency",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1759993553000,
   "description": "We create daring ideas, products, brands and communications.",
-  "image": "https://api.grape.ua/storage/media/20/Open-Graph.png"
+  "type": "agencies",
+  "image": "https://api.grape.ua/storage/media/20/Open-Graph.png",
+  "createdAt": 1759993553000
  },
  {
   "id": "tg214",
   "url": "https://konpo.studio/",
   "title": "Konpo",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1759993553000,
   "description": "Award-winning software design team specialized in branding, websites, products and systems from 0 → 1 for Startups and Fortune 500 Companies.",
-  "image": "https://cdn.prod.website-files.com/65544f28fc8e963bc080b6f4/65e04b5adcbf56e2d1f85cd3_open%20graph.png"
+  "type": "agencies",
+  "image": "https://cdn.prod.website-files.com/65544f28fc8e963bc080b6f4/65e04b5adcbf56e2d1f85cd3_open%20graph.png",
+  "createdAt": 1759993553000
  },
  {
   "id": "tg215",
   "url": "https://makereign.com/",
   "title": "MakeReign®",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1759993553000,
   "description": "Through research, user-centred design and testing with real customers, we create well-informed, high-quality digital interfaces.",
-  "image": "https://www.datocms-assets.com/92937/1694444756-makereign-clients-3d-render.webp?w=1000"
+  "type": "agencies",
+  "image": "https://www.datocms-assets.com/92937/1694444756-makereign-clients-3d-render.webp?w=1000",
+  "createdAt": 1759993553000
  },
  {
   "id": "tg297",
   "url": "https://clay.global/",
   "title": "Clay",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1777101022000,
   "description": "Clay is a global UI/UX design and branding firm headquartered in San Francisco. We create digital products, websites, design systems, and brand identities across industries, with deep experience in B2B, SaaS, AI, and fintech.",
-  "image": "https://cdn.sanity.io/images/r115idoc/production/c8746a71f35bb26acd725fb9eb7e7299b671f2db-1200x600.jpg?q=75&fit=clip&auto=format"
+  "type": "agencies",
+  "image": "https://cdn.sanity.io/images/r115idoc/production/c8746a71f35bb26acd725fb9eb7e7299b671f2db-1200x600.jpg?q=75&fit=clip&auto=format",
+  "createdAt": 1777101022000
  },
  {
   "id": "tg217",
   "url": "https://unikorns.agency/",
   "title": "Unikorns Agency",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1759993553000,
   "description": "Unikorns is a Creative Design & Development Agency specializing in Branding and Website Design, UI/UX and Design maintenance",
-  "image": "https://unikorns.agency/opengraph?title=Unikorns%20Agency%20%7C%20Creative%20Design%20and%20Development%20Agency&description=Unikorns%20is%20a%20Creative%20Design%20%26%20Development%20Agency%20specializing%20in%20Branding%20and%20Website%20Design%2C%20UI%2FUX%20and%20Design%20maintenance"
+  "type": "agencies",
+  "image": "https://unikorns.agency/opengraph?title=Unikorns%20Agency%20%7C%20Creative%20Design%20and%20Development%20Agency&description=Unikorns%20is%20a%20Creative%20Design%20%26%20Development%20Agency%20specializing%20in%20Branding%20and%20Website%20Design%2C%20UI%2FUX%20and%20Design%20maintenance",
+  "createdAt": 1759993553000
  },
  {
   "id": "tg218",
   "url": "https://deptagency.com/",
   "title": "The Growth Invention Company",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1759993553000,
   "description": "DEPT® invents new opportunities for customer growth, then brings together the right combination of marketing, technology, and AI to make them real.",
-  "image": "https://www.dept.global/wp-content/uploads/2025/10/DEPT-Growth-Invention-Company.webp"
+  "type": "agencies",
+  "image": "https://www.dept.global/wp-content/uploads/2025/10/DEPT-Growth-Invention-Company.webp",
+  "createdAt": 1759993553000
  },
  {
   "id": "tg219",
   "url": "https://deeep.com/",
   "title": "Deeep",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1759993553000,
   "description": "AI-powered Designtech & Martech products, forged from 17 years of digital craftsmanship",
-  "image": "https://deeep.com/assets/images/meta/og-deeep.jpg"
+  "type": "agencies",
+  "image": "https://deeep.com/assets/images/meta/og-deeep.jpg",
+  "createdAt": 1759993553000
  },
  {
   "id": "tg220",
   "url": "https://chulakov.ru/",
   "title": "Chulakov",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1759993553000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://chulakov.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://chulakov.ru/",
+  "createdAt": 1759993553000
  },
  {
   "id": "tg231",
   "url": "https://uxdesign.cc/",
   "title": "Uxdesign",
   "type": "other",
-  "tags": [],
-  "createdAt": 1761065285000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://uxdesign.cc/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://uxdesign.cc/",
+  "createdAt": 1761065285000
  },
  {
   "id": "tg232",
   "url": "https://designfornative.com/",
   "title": "Design for Native",
+  "description": "Practical tips for designing native iOS and Android apps",
   "type": "other",
   "tags": [
    "mobile"
   ],
-  "createdAt": 1761065470000,
-  "description": "Practical tips for designing native iOS and Android apps",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://designfornative.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://designfornative.com/",
+  "createdAt": 1761065470000
  },
  {
   "id": "tg234",
   "url": "https://scrn.gallery/",
   "title": "Screen Gallery",
-  "type": "galleries",
-  "tags": [],
-  "createdAt": 1761997855000,
   "description": "Библиотека с тысячами скриншотов мобильных приложений, размеченных по сценариям (user flows), UX-паттернам и UI-элементам. Исследуйте дизайн интерфейсов, находите вдохновение и лучшие практики.",
-  "image": "https://scrn.gallery/SocialPreview.webp"
+  "type": "galleries",
+  "image": "https://scrn.gallery/SocialPreview.webp",
+  "createdAt": 1761997855000
  },
  {
   "id": "tg235",
   "url": "https://woopicx.com/",
   "title": "AI Stock Photos, 3D Icons & Mockups",
+  "description": "AI-generated stock photos, 3D icons & mockups. Choose from a large library and edit with AI. Free to browse and download.",
   "type": "mockups",
   "tags": [
    "3d",
    "ai",
    "free"
   ],
-  "createdAt": 1762252187000,
-  "description": "AI-generated stock photos, 3D icons & mockups. Choose from a large library and edit with AI. Free to browse and download.",
-  "image": "https://woopicx.com/woopicx-og.png"
+  "image": "https://woopicx.com/woopicx-og.png",
+  "createdAt": 1762252187000
  },
  {
   "id": "tg236",
   "url": "https://dribbble.com/glebich",
   "title": "Gleb Kuznetsov ✈",
+  "description": "Gleb Kuznetsov ✈ | Gleb Kuznetsov designs interfaces for technology that doesn't have one yet. He has worked through every major platform shift, from operating systems and consumer electronics to spatial computing and now AI. Companies bring him in before the next experience is obvious, to turn new ",
   "type": "portfolios",
   "tags": [
    "ai"
   ],
-  "createdAt": 1762881356000,
-  "description": "Gleb Kuznetsov ✈ | Gleb Kuznetsov designs interfaces for technology that doesn't have one yet. He has worked through every major platform shift, from operating systems and consumer electronics to spatial computing and now AI. Companies bring him in before the next experience is obvious, to turn new ",
-  "image": "https://cdn.dribbble.com/userupload/49480185/file/still-48f6c3de640edde81029ae9cda4811d4.png?resize=1440x1080"
+  "image": "https://cdn.dribbble.com/userupload/49480185/file/still-48f6c3de640edde81029ae9cda4811d4.png?resize=1440x1080",
+  "createdAt": 1762881356000
  },
  {
   "id": "tg237",
   "url": "https://svgl.app/",
   "title": "SVGL",
+  "description": "A beautiful library with SVG logos",
   "type": "icons",
   "tags": [
    "branding"
   ],
-  "createdAt": 1763017437000,
-  "description": "A beautiful library with SVG logos",
-  "image": "https://svgl.app/images/screenshot_dark.png"
+  "image": "https://svgl.app/images/screenshot_dark.png",
+  "createdAt": 1763017437000
  },
  {
   "id": "tg238",
   "url": "https://dsgners.ru/",
   "title": "дизайнерс",
-  "type": "systems",
-  "tags": [],
-  "createdAt": 1763451254000,
-  "note": "🤖 Дизайн система Wildberries и как AI меняет подход к проектированию Влад из Wildberries рассказал об архитектуре дизайн системы «Ритм», которая состоит из трёх уровней: примитивы (токены), абстракции (рецепты) и экспорт (готовые компоненты). Дизайнеры работают только с экспортны",
   "description": "На платформе свободные дизайнеры и бизнес пишут статьи, дайджесты и уроки, делятся профессиональными кейсами и обсуждают актуальные новости индустрии.",
-  "image": "https://dsgners.ru/assets/img/og-default.jpg"
+  "type": "systems",
+  "note": "🤖 Дизайн система Wildberries и как AI меняет подход к проектированию Влад из Wildberries рассказал об архитектуре дизайн системы «Ритм», которая состоит из трёх уровней: примитивы (токены), абстракции (рецепты) и экспорт (готовые компоненты). Дизайнеры работают только с экспортны",
+  "image": "https://dsgners.ru/assets/img/og-default.jpg",
+  "createdAt": 1763451254000
  },
  {
   "id": "tg239",
   "url": "https://youtube.com/watch?v=3tJCuq_lpI0",
   "title": "Youtube",
   "type": "youtube",
-  "tags": [],
-  "createdAt": 1763451254000,
-  "note": "🤖 Дизайн система Wildberries и как AI меняет подход к проектированию Влад из Wildberries рассказал об архитектуре дизайн системы «Ритм», которая состоит из трёх уровней: примитивы (токены), абстракции (рецепты) и экспорт (готовые компоненты). Дизайнеры работают только с экспортны"
+  "note": "🤖 Дизайн система Wildberries и как AI меняет подход к проектированию Влад из Wildberries рассказал об архитектуре дизайн системы «Ритм», которая состоит из трёх уровней: примитивы (токены), абстракции (рецепты) и экспорт (готовые компоненты). Дизайнеры работают только с экспортны",
+  "createdAt": 1763451254000
  },
  {
   "id": "tg240",
   "url": "https://sethlukin.com/",
   "title": "Seth Lukin",
+  "description": "A colorful corner of the internet where Seth shares design work across product, visual, and motion — infused with pixel nostalgia and playful details.",
   "type": "portfolios",
   "tags": [
    "pixel",
    "animation"
   ],
-  "createdAt": 1763640398000,
-  "description": "A colorful corner of the internet where Seth shares design work across product, visual, and motion — infused with pixel nostalgia and playful details.",
-  "image": "https://sethlukin.com/og/sethlukin.png"
+  "image": "https://sethlukin.com/og/sethlukin.png",
+  "createdAt": 1763640398000
  },
  {
   "id": "tg243",
   "url": "https://madarplatform.com/",
   "title": "مدار",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1763660906000,
   "description": "منصة وسوق لوجستي من الجيل الجديد — رؤية لحظية، وأتمتة ذكية، وتكامل سلس مع الخدمات الحكومية، ومدفوعات رقمية. حقق أقصى استفادة من عملياتك اللوجستية.",
-  "image": "https://madarplatform.com/assets/manifest/og.png"
+  "type": "sites",
+  "image": "https://madarplatform.com/assets/manifest/og.png",
+  "createdAt": 1763660906000
  },
  {
   "id": "tg244",
@@ -2106,109 +2005,104 @@
   "tags": [
    "ai"
   ],
-  "createdAt": 1765102647000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://videinfra.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://videinfra.ru/",
+  "createdAt": 1765102647000
  },
  {
   "id": "tg249",
   "url": "https://fin.ai/",
   "title": "fin.ai",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1764140622000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://fin.ai/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://fin.ai/",
+  "createdAt": 1764140622000
  },
  {
   "id": "tg250",
   "url": "https://toptier.relats.com/",
   "title": "Relats Top Tier",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1764182219000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://toptier.relats.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://toptier.relats.com/",
+  "createdAt": 1764182219000
  },
  {
   "id": "tg251",
   "url": "https://mount-media.com/",
   "title": "Mount Media",
   "type": "sites",
-  "tags": [],
-  "createdAt": 1764186104000,
-  "image": "https://www.mount-media.com/wp-content/uploads/mm_omg_image.jpg"
+  "image": "https://www.mount-media.com/wp-content/uploads/mm_omg_image.jpg",
+  "createdAt": 1764186104000
  },
  {
   "id": "tg252",
   "url": "https://daydreamplayer.com/",
   "title": "DAYDREAM",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1764187708000,
   "description": "A music player built for the now. Seamless, social, and made to move with you.",
-  "image": "https://opengraph.b-cdn.net/production/images/a829d42c-ed09-4747-8f43-58e1499022a0.png?token=ruKvAORKjKW6MaMDFUDxz1sDkvyHb4T9LHGU_8z5Zko&height=297&width=512&expires=33282915381"
+  "type": "sites",
+  "image": "https://opengraph.b-cdn.net/production/images/a829d42c-ed09-4747-8f43-58e1499022a0.png?token=ruKvAORKjKW6MaMDFUDxz1sDkvyHb4T9LHGU_8z5Zko&height=297&width=512&expires=33282915381",
+  "createdAt": 1764187708000
  },
  {
   "id": "tg253",
   "url": "https://13322566869.com/",
   "title": "Digital Producer",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1764189134000,
   "description": "Navigating your digital transformation through bespoke creative solutions, providing a personal touch.",
-  "image": "https://api.13322566869.com/uploads/opengraph_8129eae57f.png"
+  "type": "portfolios",
+  "image": "https://api.13322566869.com/uploads/opengraph_8129eae57f.png",
+  "createdAt": 1764189134000
  },
  {
   "id": "tg299",
   "url": "https://primary.studio/",
   "title": "Primary",
+  "description": "Primary is a brand sprint agency. We design launch-ready brand identities in just two weeks.",
   "type": "agencies",
   "tags": [
    "branding",
    "button"
   ],
-  "createdAt": 1777378461000,
-  "description": "Primary is a brand sprint agency. We design launch-ready brand identities in just two weeks.",
-  "image": "https://framerusercontent.com/images/ExdqBZdi7vwilxNcAMIuDdWdUyM.png"
+  "image": "https://framerusercontent.com/images/ExdqBZdi7vwilxNcAMIuDdWdUyM.png",
+  "createdAt": 1777378461000
  },
  {
   "id": "tg256",
   "url": "https://behance.net/gallery/87240561/Dope-Sound",
   "title": "Dope Sound",
+  "description": "Branding & website concept for a \"Dope Sound\" music label.",
   "type": "galleries",
   "tags": [
    "web",
    "branding"
   ],
-  "createdAt": 1764249059000,
-  "description": "Branding & website concept for a \"Dope Sound\" music label.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/87240561/Dope-Sound"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/87240561/Dope-Sound",
+  "createdAt": 1764249059000
  },
  {
   "id": "tg257",
   "url": "https://unveil.fr/",
   "title": "UNVEIL",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1764249800000,
   "description": "UNVEIL® is a creative studio using artificial intelligence to expand human creativity.",
-  "image": "https://www.datocms-assets.com/127841/1763650338-unveil_seo_2.png?auto=format&fit=max&w=1200"
+  "type": "agencies",
+  "image": "https://www.datocms-assets.com/127841/1763650338-unveil_seo_2.png?auto=format&fit=max&w=1200",
+  "createdAt": 1764249800000
  },
  {
   "id": "tg258",
   "url": "https://sagesmask.com/",
   "title": "sagesmask",
+  "description": "Download High-quality Free & Premium Mockups. Discover mockups and creative images at Sagesmask.",
   "type": "mockups",
   "tags": [
    "mockup",
    "free"
   ],
-  "createdAt": 1764337684000,
-  "description": "Download High-quality Free & Premium Mockups. Discover mockups and creative images at Sagesmask.",
-  "image": "https://storage.ghost.io/c/01/f7/01f7fddb-1a68-4a00-842a-ad5848f847ac/content/images/size/w1200/2026/11/Cover-Website.jpg"
+  "image": "https://storage.ghost.io/c/01/f7/01f7fddb-1a68-4a00-842a-ad5848f847ac/content/images/size/w1200/2026/11/Cover-Website.jpg",
+  "createdAt": 1764337684000
  },
  {
   "id": "tg260",
   "url": "https://unblast.com/",
   "title": "You searched for iphone",
+  "description": "You are searching through our free to download resources. Browse through our library mockups, fonts, templates, icons, and other graphics.",
   "type": "mockups",
   "tags": [
    "mockup",
@@ -2216,49 +2110,48 @@
    "free",
    "device"
   ],
-  "createdAt": 1764338681000,
-  "description": "You are searching through our free to download resources. Browse through our library mockups, fonts, templates, icons, and other graphics.",
-  "image": "https://unblast.com/wp-content/uploads/2020/05/unblast-social.jpg"
+  "image": "https://unblast.com/wp-content/uploads/2020/05/unblast-social.jpg",
+  "createdAt": 1764338681000
  },
  {
   "id": "tg261",
   "url": "https://nocodeshader.com/",
   "title": "No Code Shader",
+  "description": "A library of crazy WebGL shaders made with Unicorn Studio",
   "type": "tools",
   "tags": [
    "webgl",
    "shader"
   ],
-  "createdAt": 1764660511000,
-  "description": "A library of crazy WebGL shaders made with Unicorn Studio",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://nocodeshader.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://nocodeshader.com/",
+  "createdAt": 1764660511000
  },
  {
   "id": "tg262",
   "url": "https://ancora.agency/",
   "title": "Ancora.Agency: Создаем сайты, приложения и сервисы",
+  "description": "Помогаем хорошим брендам стать уникальными. Превращаем идеи в цифровые эмоции и улучшаем показатели бизнеса заказчиков.",
   "type": "agencies",
   "tags": [
    "case study",
    "agency"
   ],
-  "createdAt": 1764747950000,
-  "description": "Помогаем хорошим брендам стать уникальными. Превращаем идеи в цифровые эмоции и улучшаем показатели бизнеса заказчиков.",
-  "image": "https://static.tildacdn.com/tild3064-3537-4435-b439-636664323861/Frame_2087327861.png"
+  "image": "https://static.tildacdn.com/tild3064-3537-4435-b439-636664323861/Frame_2087327861.png",
+  "createdAt": 1764747950000
  },
  {
   "id": "tg263",
   "url": "https://brandappart.com/",
   "title": "Brand Appart",
+  "description": "Branding, UX/UI and product design for funded startups. We ship iconic brands, conversion-ready websites and investor-proof decks. Book a discovery call.",
   "type": "agencies",
   "tags": [
    "agency",
    "web",
    "branding"
   ],
-  "createdAt": 1764748892000,
-  "description": "Branding, UX/UI and product design for funded startups. We ship iconic brands, conversion-ready websites and investor-proof decks. Book a discovery call.",
-  "image": "https://www.brandappart.com/opengraph.avif"
+  "image": "https://www.brandappart.com/opengraph.avif",
+  "createdAt": 1764748892000
  },
  {
   "id": "tg264",
@@ -2274,50 +2167,49 @@
   "id": "tg265",
   "url": "https://autoexportkorea.ru/",
   "title": "Авто из Кореи под ключ по всей России",
+  "description": "Подбор, проверка и доставка автомобилей из Южной Кореи по всей России. Выкуп у дилеров и на аукционах, логистика и растаможка под ключ. Прозрачные условия и договор.",
   "type": "sites",
   "tags": [
    "how it works"
   ],
-  "createdAt": 1764764006000,
-  "description": "Подбор, проверка и доставка автомобилей из Южной Кореи по всей России. Выкуп у дилеров и на аукционах, логистика и растаможка под ключ. Прозрачные условия и договор.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://autoexportkorea.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://autoexportkorea.ru/",
+  "createdAt": 1764764006000
  },
  {
   "id": "tg266",
   "url": "https://pinks.agency/",
   "title": "Креативное бренд-ателье Пинк",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1765046226000,
   "description": "Комплексный брендинг: исследования, бренд-платформа, нейминг, айдентика, логотип, брендбук и упаковка. Кейсы с метриками, понятные сроки и фикс-бюджет.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pinks.agency/"
+  "type": "agencies",
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pinks.agency/",
+  "createdAt": 1765046226000
  },
  {
   "id": "tg267",
   "url": "https://pinkman.ru/",
   "title": "Студия Пинкман",
-  "type": "agencies",
-  "tags": [],
-  "createdAt": 1765102400000,
   "description": "Делаем продуктовый дизайн для корпораций с 2015 года. Обновляем сайт и коммуникации банка ВТБ, создаем внутренние продукты X5. Работаем с банками, ритейлом, страхованием, логистикой.",
-  "image": "https://pinkman.ru/images/6717d958e16fdfb6e86dc87d_og.jpg"
+  "type": "agencies",
+  "image": "https://pinkman.ru/images/6717d958e16fdfb6e86dc87d_og.jpg",
+  "createdAt": 1765102400000
  },
  {
   "id": "tg269",
   "url": "https://dprofile.ru/",
   "title": "Дипрофайл",
+  "description": "Дипрофайл — международный онлайн-сервис для дизайнеров и заказчиков | Все талантливые специалисты и их работы здесь!",
   "type": "agencies",
   "tags": [
    "web"
   ],
-  "createdAt": 1765103072000,
-  "description": "Дипрофайл — международный онлайн-сервис для дизайнеров и заказчиков | Все талантливые специалисты и их работы здесь!",
-  "image": "https://dprofile.ru/ogImage.jpg"
+  "image": "https://dprofile.ru/ogImage.jpg",
+  "createdAt": 1765103072000
  },
  {
   "id": "tg270",
   "url": "https://wannathis.one/",
   "title": "Wannathis: Premium Mockups for Designers and Studios",
+  "description": "Wannathis is a library of premium mockups for designers, studios and brands, with Figma and PSD files, an online mockup editor and free mockups.",
   "type": "mockups",
   "tags": [
    "mockup",
@@ -2327,31 +2219,29 @@
    "figma",
    "device"
   ],
-  "createdAt": 1765278135000,
-  "description": "Wannathis is a library of premium mockups for designers, studios and brands, with Figma and PSD files, an online mockup editor and free mockups.",
-  "image": "https://d2pas86kykpvmq.cloudfront.net/twitter/wannathis-main-og.png"
+  "image": "https://d2pas86kykpvmq.cloudfront.net/twitter/wannathis-main-og.png",
+  "createdAt": 1765278135000
  },
  {
   "id": "tg271",
   "url": "https://behance.net/gallery/196153083/LA-CABINE-Digital-Media-Brand-Identity",
   "title": "LA CABINE",
-  "type": "galleries",
-  "tags": [],
-  "createdAt": 1765279919000,
   "description": "La Cabine is graduation project for a master's degree in art direction.We started by defining our concept, then we developped a creative axis in the art direction phase, and finally we produced all the content. We created a strong visual identity, a cohe...",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/196153083/LA-CABINE-Digital-Media-Brand-Identity"
+  "type": "galleries",
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/196153083/LA-CABINE-Digital-Media-Brand-Identity",
+  "createdAt": 1765279919000
  },
  {
   "id": "tg272",
   "url": "https://twelvelabs.io/",
   "title": "TwelveLabs: Video Intelligence Platform & API",
+  "description": "TwelveLabs delivers enterprise video AI powered by multimodal intelligence. Search, analyze, and understand video across vision, audio, and language.",
   "type": "sites",
   "tags": [
    "ai"
   ],
-  "createdAt": 1765288513000,
-  "description": "TwelveLabs delivers enterprise video AI powered by multimodal intelligence. Search, analyze, and understand video across vision, audio, and language.",
-  "image": "https://website-assets.twelvelabs.io/51e4d723c9cdd5c4/og-thumbnail.png"
+  "image": "https://website-assets.twelvelabs.io/51e4d723c9cdd5c4/og-thumbnail.png",
+  "createdAt": 1765288513000
  },
  {
   "id": "tg273",
@@ -2361,30 +2251,29 @@
   "tags": [
    "case study"
   ],
-  "createdAt": 1765365568000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://monikersf.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://monikersf.com/",
+  "createdAt": 1765365568000
  },
  {
   "id": "tg274",
   "url": "https://pentagram.com/",
   "title": "Pentagram",
+  "description": "Pentagram is the world’s largest independent design consultancy. The firm is owned and run by 24 partners, each of whom are leaders in their individual fields.",
   "type": "agencies",
   "tags": [
    "case study",
    "branding"
   ],
-  "createdAt": 1765368794000,
-  "description": "Pentagram is the world’s largest independent design consultancy. The firm is owned and run by 24 partners, each of whom are leaders in their individual fields.",
-  "image": "https://www.pentagram.com/pentagram_social.png"
+  "image": "https://www.pentagram.com/pentagram_social.png",
+  "createdAt": 1765368794000
  },
  {
   "id": "tg275",
   "url": "https://aic.ru/",
   "title": "aic — сервис дизайн и консалтинг",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1765960182000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://aic.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://aic.ru/",
+  "createdAt": 1765960182000
  },
  {
   "id": "tg276",
@@ -2394,40 +2283,38 @@
   "tags": [
    "agency"
   ],
-  "createdAt": 1765963201000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://uplab.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://uplab.ru/",
+  "createdAt": 1765963201000
  },
  {
   "id": "tg278",
   "url": "https://generalintelligencecompany.com/",
   "title": "General Intelligence Company",
+  "description": "The General Intelligence Company is an applied AI lab working towards automating businesses full-stack with AI.",
   "type": "sites",
   "tags": [
    "ai"
   ],
-  "createdAt": 1766992895000,
-  "description": "The General Intelligence Company is an applied AI lab working towards automating businesses full-stack with AI.",
-  "image": "https://www.generalintelligencecompany.com/images/og-home-fall.jpg"
+  "image": "https://www.generalintelligencecompany.com/images/og-home-fall.jpg",
+  "createdAt": 1766992895000
  },
  {
   "id": "tg279",
   "url": "https://chemistry.vc/",
   "title": "Chemistry",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1766993097000,
   "description": "We are an early-stage venture firm that leads investments from the first check through Series B.",
-  "image": "https://www.chemistry.vc/og/home.png"
+  "type": "sites",
+  "image": "https://www.chemistry.vc/og/home.png",
+  "createdAt": 1766993097000
  },
  {
   "id": "tg280",
   "url": "https://hustlefund.vc/",
   "title": "Hustle Fund",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1766993214000,
   "description": "Hustle Fund invests in hilariously early pre-seed software startups, then supports founders with practical knowledge and a broad investor network.",
-  "image": "https://cdn.ploy.ai/929c7c31-3368-48e7-810a-80e6e01bf001/user/ce70abbd-c7da1585-hustle-fund-social-share.webp"
+  "type": "sites",
+  "image": "https://cdn.ploy.ai/929c7c31-3368-48e7-810a-80e6e01bf001/user/ce70abbd-c7da1585-hustle-fund-social-share.webp",
+  "createdAt": 1766993214000
  },
  {
   "id": "tg281",
@@ -2437,8 +2324,8 @@
   "tags": [
    "agency"
   ],
-  "createdAt": 1766993870000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://yandex.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://yandex.ru/",
+  "createdAt": 1766993870000
  },
  {
   "id": "tg282",
@@ -2448,8 +2335,8 @@
   "tags": [
    "agency"
   ],
-  "createdAt": 1766994005000,
-  "image": "https://ony.ru/assets/favicon/og-image.png"
+  "image": "https://ony.ru/assets/favicon/og-image.png",
+  "createdAt": 1766994005000
  },
  {
   "id": "tg283",
@@ -2459,38 +2346,36 @@
   "tags": [
    "agency"
   ],
-  "createdAt": 1766994038000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://themagma.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://themagma.ru/",
+  "createdAt": 1766994038000
  },
  {
   "id": "tg286",
   "url": "https://letta.com/",
   "title": "Letta",
+  "description": "Making machines that learn. Create stateful agents that remember everything, learn continuously, and improve themselves over time.",
   "type": "sites",
   "tags": [
    "ai"
   ],
-  "createdAt": 1767543854000,
-  "description": "Making machines that learn. Create stateful agents that remember everything, learn continuously, and improve themselves over time.",
-  "image": "https://www.letta.com/assets/images/meta-card.png"
+  "image": "https://www.letta.com/assets/images/meta-card.png",
+  "createdAt": 1767543854000
  },
  {
   "id": "tg288",
   "url": "https://behance.net/gallery/230687699/Nebula-Music-App-UIUX-Design",
   "title": "Nebula Music App UIUX Design",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1768853063000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/230687699/Nebula-Music-App-UIUX-Design"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/230687699/Nebula-Music-App-UIUX-Design",
+  "createdAt": 1768853063000
  },
  {
   "id": "tg289",
   "url": "https://freepik.com/",
   "title": "That request didn't go through. Our security filter flagged something. You don't have permission to access this page.",
   "type": "other",
-  "tags": [],
-  "createdAt": 1768891291000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://freepik.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://freepik.com/",
+  "createdAt": 1768891291000
  },
  {
   "id": "tg290",
@@ -2500,459 +2385,427 @@
   "tags": [
    "mobile"
   ],
-  "createdAt": 1768891822000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/206512053/Mooun-Mobile-App-Concept"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/206512053/Mooun-Mobile-App-Concept",
+  "createdAt": 1768891822000
  },
  {
   "id": "tg291",
   "url": "https://magicpath.ai/",
   "title": "MagicPath",
   "type": "tools",
-  "tags": [],
-  "createdAt": 1769183233000,
   "note": "🔗 magicpath.ai",
-  "image": "https://www.magicpath.ai/og-image.png"
+  "image": "https://www.magicpath.ai/og-image.png",
+  "createdAt": 1769183233000
  },
  {
   "id": "tg292",
   "url": "https://bravepeople.co/",
   "title": "Brave People",
+  "description": "An AI-native studio in Tampa and Nashville for founder-led companies: product and web design, workflow automation and fractional executives, since 2009.",
   "type": "agencies",
   "tags": [
    "case study",
    "branding"
   ],
-  "createdAt": 1769761687000,
-  "description": "An AI-native studio in Tampa and Nashville for founder-led companies: product and web design, workflow automation and fractional executives, since 2009.",
-  "image": "https://bravepeople.co/assets/og/home.jpg"
+  "image": "https://bravepeople.co/assets/og/home.jpg",
+  "createdAt": 1769761687000
  },
  {
   "id": "tg293",
   "url": "https://quatrecentquatre.com/",
   "title": "Agence web à Montréal",
+  "description": "Agence web connue pour son ingéniosité, QuatreCentQuatre est experte en développement, stratégie, SEO, design, UX/UI, e-commerce, Craft CMS, Magento et…",
   "type": "agencies",
   "tags": [
    "ecommerce"
   ],
-  "createdAt": 1770281625000,
-  "description": "Agence web connue pour son ingéniosité, QuatreCentQuatre est experte en développement, stratégie, SEO, design, UX/UI, e-commerce, Craft CMS, Magento et…",
-  "image": "https://s3.ca-central-1.amazonaws.com/quatrecentquatre-website-cdn/production/_1200x630_crop_center-center_82_none_ns/4C4-SEO-img.jpg?mtime=1724361827"
+  "image": "https://s3.ca-central-1.amazonaws.com/quatrecentquatre-website-cdn/production/_1200x630_crop_center-center_82_none_ns/4C4-SEO-img.jpg?mtime=1724361827",
+  "createdAt": 1770281625000
  },
  {
   "id": "tg294",
   "url": "https://fonder.studio/",
   "title": "Fonder Studio",
+  "description": "A design and digital studio based in Salt Lake City, UT delivering branding, packaging, websites, and content for growth-stage and mid-market consumer brands.",
   "type": "agencies",
   "tags": [
    "web",
    "branding",
    "print"
   ],
-  "createdAt": 1771326108000,
-  "description": "A design and digital studio based in Salt Lake City, UT delivering branding, packaging, websites, and content for growth-stage and mid-market consumer brands.",
-  "image": "https://cdn.sanity.io/images/zob55qdr/production/f11544a5a0716847e728ce685e0b363518942024-2105x1312.png?rect=0,104,2105,1105&w=1200&h=630&fit=crop&auto=format"
+  "image": "https://cdn.sanity.io/images/zob55qdr/production/f11544a5a0716847e728ce685e0b363518942024-2105x1312.png?rect=0,104,2105,1105&w=1200&h=630&fit=crop&auto=format",
+  "createdAt": 1771326108000
  },
  {
   "id": "tg295",
   "url": "https://counter-print.co.uk/",
   "title": "COUNTER-PRINT",
-  "type": "other",
-  "tags": [],
-  "createdAt": 1775043490000,
   "description": "Counter-Print is an online book and stationery store, selling new and vintage art, design, illustration, kids, lifestyle books and office supplies.",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://counter-print.co.uk/"
+  "type": "other",
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://counter-print.co.uk/",
+  "createdAt": 1775043490000
  },
  {
   "id": "tg296",
   "url": "https://youtube.com/live/GFCCJFKGGoc",
   "title": "Как заставить AI работать по твоей дизайн-системе",
+  "description": "В этом эфире показываю на живом продукте, как работает связка Figma MCP + Claude Code — и как за счёт неё ты можешь собирать и деплоить рабочие прототипы сам, не дожидаясь разработку неделями. Агент подключается напрямую к твоему Figma-файлу, видит Variables, компоненты и токены — и собирает новые э",
   "type": "youtube",
   "tags": [
    "ai",
    "figma"
   ],
-  "createdAt": 1776863405000,
-  "description": "В этом эфире показываю на живом продукте, как работает связка Figma MCP + Claude Code — и как за счёт неё ты можешь собирать и деплоить рабочие прототипы сам, не дожидаясь разработку неделями. Агент подключается напрямую к твоему Figma-файлу, видит Variables, компоненты и токены — и собирает новые э"
+  "createdAt": 1776863405000
  },
  {
   "id": "tg298",
   "url": "https://creativeapes.design/",
   "title": "Creative Apes",
+  "description": "People-led UI/UX and website design studio in Bangalore & Pune. Since 2018 we",
   "type": "code",
   "tags": [
    "3d",
    "components"
   ],
-  "createdAt": 1777122045000,
-  "description": "People-led UI/UX and website design studio in Bangalore & Pune. Since 2018 we",
-  "image": "https://framerusercontent.com/assets/X1rnOBVVc6416f79iV92HLBtT60.png"
+  "image": "https://framerusercontent.com/assets/X1rnOBVVc6416f79iV92HLBtT60.png",
+  "createdAt": 1777122045000
  },
  {
   "id": "tg300",
   "url": "https://cuberto.com/",
   "title": "Digital Design & Development Agency",
+  "description": "Cuberto is a UI/UX design agency based in USA. We specialise in UI/UX design, branding, web, and mobile development.",
   "type": "agencies",
   "tags": [
    "mobile",
    "branding"
   ],
-  "createdAt": 1777467683000,
-  "description": "Cuberto is a UI/UX design agency based in USA. We specialise in UI/UX design, branding, web, and mobile development.",
-  "image": "https://cuberto.com/cover.png"
+  "image": "https://cuberto.com/cover.png",
+  "createdAt": 1777467683000
  },
  {
   "id": "tg301",
   "url": "https://papertiger.com/",
   "title": "Paper Tiger",
+  "description": "Partner-led B2B web design and Webflow agency in NYC and NJ. Webflow Enterprise Premium Partner. Brand strategy, design, and builds. 600+ projects since 2008.",
   "type": "agencies",
   "tags": [
    "branding"
   ],
-  "createdAt": 1778074503000,
-  "description": "Partner-led B2B web design and Webflow agency in NYC and NJ. Webflow Enterprise Premium Partner. Brand strategy, design, and builds. 600+ projects since 2008.",
-  "image": "https://cdn.prod.website-files.com/68c9282d38c8df82b6d5f656/6aa3f9b099cc5e9f54266a70_b2d1c7c4aee02038cd1679034fe2f1af_open-graph-pt.jpg"
+  "image": "https://cdn.prod.website-files.com/68c9282d38c8df82b6d5f656/6aa3f9b099cc5e9f54266a70_b2d1c7c4aee02038cd1679034fe2f1af_open-graph-pt.jpg",
+  "createdAt": 1778074503000
  },
  {
   "id": "tg302",
   "url": "https://rylanphillips.com/",
   "title": "Rylan Phillips",
+  "description": "Independent brand designer & Webflow developer in Vienna. I help founders create distinctive brands that stand out and drive meaningful growth.",
   "type": "portfolios",
   "tags": [
    "branding"
   ],
-  "createdAt": 1778243175000,
-  "description": "Independent brand designer & Webflow developer in Vienna. I help founders create distinctive brands that stand out and drive meaningful growth.",
-  "image": "https://www.rylanphillips.com/og-image.png"
+  "image": "https://www.rylanphillips.com/og-image.png",
+  "createdAt": 1778243175000
  },
  {
   "id": "tg303",
   "url": "https://foliobin.com/",
   "title": "Foliobin: 1,200+ designer portfolios and an AI case study helper",
-  "type": "galleries",
-  "tags": [],
-  "createdAt": 1779107916000,
   "description": "Designers at Apple, OpenAI, Figma and 39 other companies. Connect the gallery to Claude, Codex or Cursor to write a case study and plan a portfolio from theirs",
-  "image": "https://foliobin.com/en/opengraph-image?54314ae21384284e"
+  "type": "galleries",
+  "image": "https://foliobin.com/en/opengraph-image?54314ae21384284e",
+  "createdAt": 1779107916000
  },
  {
   "id": "tg304",
   "url": "https://reformcollective.com/",
   "title": "Reform Collective",
+  "description": "Reform Collective | Building Brands, Sites, and Digital Products",
   "type": "agencies",
   "tags": [
    "case study",
    "web",
    "branding"
   ],
-  "createdAt": 1779181447000,
-  "description": "Reform Collective | Building Brands, Sites, and Digital Products",
-  "image": "https://cdn.sanity.io/images/92bwk9y2/production/d6df146164c619ed9304ff5e54d3aef5a0255d45-2400x1260.png?rect=0,3,2400,1254&w=1200&h=627&fit=crop&auto=format"
+  "image": "https://cdn.sanity.io/images/92bwk9y2/production/d6df146164c619ed9304ff5e54d3aef5a0255d45-2400x1260.png?rect=0,3,2400,1254&w=1200&h=627&fit=crop&auto=format",
+  "createdAt": 1779181447000
  },
  {
   "id": "tg305",
   "url": "https://only.digital/",
   "title": "Only",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://only.digital/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://only.digital/",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg306",
   "url": "https://atwinta.ru/",
   "title": "Atwinta",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://atwinta.ru/mockup/images/social-media-preview.png?v=4"
+  "image": "https://atwinta.ru/mockup/images/social-media-preview.png?v=4",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg307",
   "url": "https://oxem.ru/",
   "title": "Oxem",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://oxem.ru/images/og.png"
+  "image": "https://oxem.ru/images/og.png",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg308",
   "url": "https://digital-lab.ru/",
   "title": "Digital Lab",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://digital-lab.ru/og-img2.jpg"
+  "image": "https://digital-lab.ru/og-img2.jpg",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg309",
   "url": "https://ipos.digital/",
   "title": "ipos.digital",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://ipos.digital/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://ipos.digital/",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg310",
   "url": "https://alt-it.solutions/",
   "title": "ALT IT",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://alt-it.solutions/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://alt-it.solutions/",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg311",
   "url": "https://mish.design/",
   "title": "Mish Product Lab",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1782383495000,
-  "image": "https://mish.design/sharing.png"
+  "image": "https://mish.design/sharing.png",
+  "createdAt": 1782383495000
  },
  {
   "id": "tg312",
   "url": "https://mobileup.ru/",
   "title": "MobileUp",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://mobileup.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://mobileup.ru/",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg313",
   "url": "https://beta.ru/",
   "title": "Beta Disrupt",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://beta.ru/assets/3161mNiik9IMqXLgJE0DrTf1is.jpg"
+  "image": "https://beta.ru/assets/3161mNiik9IMqXLgJE0DrTf1is.jpg",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg314",
   "url": "https://loo.ch/",
   "title": "Студия Луч",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://cdn.prod.website-files.com/606edf3d58b0d336d03f743d/62e8f6f84af4432da78193a9_OG%20image.jpg"
+  "image": "https://cdn.prod.website-files.com/606edf3d58b0d336d03f743d/62e8f6f84af4432da78193a9_OG%20image.jpg",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg315",
   "url": "https://affarts.ru/",
   "title": "Affarts",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://affarts.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://affarts.ru/",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg316",
   "url": "https://magwai.ru/",
   "title": "Магвай",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://magwai.ru/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://magwai.ru/",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg317",
   "url": "https://everest.cx/",
   "title": "Everest",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://everest.cx/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://everest.cx/",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg318",
   "url": "https://kolibri.studio/",
   "title": "KLBR Studio",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1780064932000,
-  "image": "https://kolibri.studio/image/main-badge.jpg"
+  "image": "https://kolibri.studio/image/main-badge.jpg",
+  "createdAt": 1780064932000
  },
  {
   "id": "tg319",
   "url": "https://uxrock.ru/",
   "title": "UXROCK :: Платформа для продуктовых дизайнеров",
-  "type": "galleries",
-  "tags": [],
-  "createdAt": 1781599508000,
   "description": "Ваш быстрый доступ к вдохновению и инсайтам в продуктовом дизайне. Скриншоты лучших интерфейсов, интерактивные прототипы и статьи. Экономьте часы на исследованиях и находите новые идеи для своих проектов.",
-  "image": "https://www.uxrock.ru/_wf/cdn.prod.website-files.com/66ea93c147e48a7f4a7c7ff8/68e617a819432fa9b21f5182_opengraph.jpg"
+  "type": "galleries",
+  "image": "https://www.uxrock.ru/_wf/cdn.prod.website-files.com/66ea93c147e48a7f4a7c7ff8/68e617a819432fa9b21f5182_opengraph.jpg",
+  "createdAt": 1781599508000
  },
  {
   "id": "tg321",
   "url": "https://linii.ru/",
   "title": "LINII",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1782383495000,
-  "image": "https://linii.ru/media/__sized__/og/b7ebdcf2f-7ad0-4f49-b106-9f66f079dc03-crop-c0-5__0-5-1200x630-70.jpg"
+  "image": "https://linii.ru/media/__sized__/og/b7ebdcf2f-7ad0-4f49-b106-9f66f079dc03-crop-c0-5__0-5-1200x630-70.jpg",
+  "createdAt": 1782383495000
  },
  {
   "id": "tg322",
   "url": "https://pw.agency/",
   "title": "PW Agency",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1782383495000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pw.agency/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pw.agency/",
+  "createdAt": 1782383495000
  },
  {
   "id": "tg323",
   "url": "https://sloy.design/",
   "title": "SLOY",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1782383495000,
-  "image": "https://static.tildacdn.com/tild3034-3161-4533-a430-656634616338/Frame_1462985311.png"
+  "image": "https://static.tildacdn.com/tild3034-3161-4533-a430-656634616338/Frame_1462985311.png",
+  "createdAt": 1782383495000
  },
  {
   "id": "tg325",
   "url": "https://sikorsky.design/",
   "title": "Paul Sikorsky",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1784550454000,
   "description": "Product designer and design manager",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://sikorsky.design/"
+  "type": "portfolios",
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://sikorsky.design/",
+  "createdAt": 1784550454000
  },
  {
   "id": "tg326",
   "url": "https://bestdesignsonx.com/",
   "title": "Best Designs on X",
   "type": "galleries",
-  "tags": [],
-  "createdAt": 1785750650000,
   "note": "bestdesignsonx.com",
-  "image": "https://bestdesignsonx.com/og-image.png"
+  "image": "https://bestdesignsonx.com/og-image.png",
+  "createdAt": 1785750650000
  },
  {
   "id": "tg328",
   "url": "https://lovart.ai/",
   "title": "Lovart",
+  "description": "Describe your brand, get everything—logos, packaging, social content, video ads. No design skills needed.",
   "type": "tools",
   "tags": [
    "branding",
    "print"
   ],
-  "createdAt": 1787764917000,
-  "description": "Describe your brand, get everything—logos, packaging, social content, video ads. No design skills needed.",
-  "image": "https://assets-persist.lovart.ai/img/0ec3ec8352e24750bddb7764c24e81e1/d161b5ccddb06a2eb84f154ee56b0d95d75703e5.png"
+  "image": "https://assets-persist.lovart.ai/img/0ec3ec8352e24750bddb7764c24e81e1/d161b5ccddb06a2eb84f154ee56b0d95d75703e5.png",
+  "createdAt": 1787764917000
  },
  {
   "id": "tg329",
   "url": "https://oddfellows.tv/",
   "title": "Oddfellows",
   "type": "agencies",
-  "tags": [],
-  "createdAt": 1787816794000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://oddfellows.tv/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://oddfellows.tv/",
+  "createdAt": 1787816794000
  },
  {
   "id": "tg330",
   "url": "https://ophelias.ai/",
   "title": "Ophelia",
+  "description": "Make images and videos with Ophelia. Bring a photo or an idea to your canvas, then make something for your brand, your next post, or just for fun.",
   "type": "tools",
   "tags": [
    "free"
   ],
-  "createdAt": 1788767728000,
-  "description": "Make images and videos with Ophelia. Bring a photo or an idea to your canvas, then make something for your brand, your next post, or just for fun.",
-  "image": "https://www.ophelias.ai/opengraph-image?0116efebe0ccb287"
+  "image": "https://www.ophelias.ai/opengraph-image?0116efebe0ccb287",
+  "createdAt": 1788767728000
  },
  {
   "id": "tg331",
   "url": "https://yaroslav.rassadin.com/",
   "title": "Yaroslav Rassadin",
   "type": "portfolios",
-  "tags": [],
-  "createdAt": 1790702816000,
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://yaroslav.rassadin.com/"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://yaroslav.rassadin.com/",
+  "createdAt": 1790702816000
  },
  {
   "id": "tg332",
   "url": "https://shadcndesign.com/",
   "title": "shadcn/ui Design System Manager",
   "type": "systems",
-  "tags": [],
-  "createdAt": 1793259643000,
-  "image": "https://www.shadcndesign.com/opengraph-image.png?opengraph-image.0la51ac1zjahf.png?dpl=dpl_69YYXhAqVkvFRSXJWovyYKG6HTBw"
+  "image": "https://www.shadcndesign.com/opengraph-image.png?opengraph-image.0la51ac1zjahf.png?dpl=dpl_69YYXhAqVkvFRSXJWovyYKG6HTBw",
+  "createdAt": 1793259643000
  },
  {
   "id": "tg333",
   "url": "https://alignui.com/",
   "title": "AlignUI Design System",
-  "type": "systems",
-  "tags": [],
-  "createdAt": 1793259643000,
   "description": "Design and development perfectly aligned",
-  "image": "https://www.alignui.com/og-image.jpg"
+  "type": "systems",
+  "image": "https://www.alignui.com/og-image.jpg",
+  "createdAt": 1793259643000
  },
  {
   "id": "tg335",
   "url": "https://glowui.com/",
   "title": "Glow UI",
   "type": "systems",
-  "tags": [],
-  "createdAt": 1793259643000,
-  "image": "https://glowuipullzone.b-cdn.net/G%20Site%20Media/OG_glowui.png"
+  "image": "https://glowuipullzone.b-cdn.net/G%20Site%20Media/OG_glowui.png",
+  "createdAt": 1793259643000
  },
  {
   "id": "tg336",
   "url": "https://preline.co/",
   "title": "Preline UI",
   "type": "systems",
-  "tags": [],
-  "createdAt": 1793259643000,
-  "image": "https://preline.co/assets/img/og-image.png"
+  "image": "https://preline.co/assets/img/og-image.png",
+  "createdAt": 1793259643000
  },
  {
   "id": "tg337",
   "url": "https://boardui.com/",
   "title": "BoardUI",
   "type": "systems",
-  "tags": [],
-  "createdAt": 1793259643000,
-  "image": "https://www.boardui.com/og_image.png"
+  "image": "https://www.boardui.com/og_image.png",
+  "createdAt": 1793259643000
  },
  {
   "id": "tg338",
   "url": "https://atomizedesign.com/",
   "title": "Atomize Design System",
   "type": "systems",
-  "tags": [],
-  "createdAt": 1793259643000,
-  "image": "https://framerusercontent.com/images/hIoe6tRFqqdHarv8z3EeAU9VkE.jpg"
+  "image": "https://framerusercontent.com/images/hIoe6tRFqqdHarv8z3EeAU9VkE.jpg",
+  "createdAt": 1793259643000
  },
  {
   "id": "tg339",
   "url": "https://gradientdeck.com/",
   "title": "GradientDeck",
+  "description": "Free tools for web developers. Create gradients, color palettes, shadows, patterns, and animations, preview your changes, and copy the code.",
   "type": "systems",
   "tags": [
    "ai",
    "web",
    "typography"
   ],
-  "createdAt": 1793863155000,
-  "description": "Free tools for web developers. Create gradients, color palettes, shadows, patterns, and animations, preview your changes, and copy the code.",
-  "image": "https://gradientdeck.com/_next/static/media/main_og.3kw6wlkgh6-ow.png"
+  "image": "https://gradientdeck.com/_next/static/media/main_og.3kw6wlkgh6-ow.png",
+  "createdAt": 1793863155000
  },
  {
   "id": "tg340",
   "url": "https://quiver.ai/",
   "title": "QuiverAI",
-  "type": "tools",
-  "tags": [],
-  "createdAt": 1794045976000,
-  "note": "Идеальный способ преобразования растрового изображения в вектор При традиционной векторизации часто создаются сложные контуры, перегруженные лишними узлами. Здесь же используется более продуманный подход: программа генерирует «чистые» SVG файлы с выверенной геометрией, меньшим ко",
   "description": "Generate, edit, and animate editable SVG with Arrow 2. Text to SVG, image to SVG vectorization, and SVG animation, ready for your design tools.",
-  "image": "https://quiver.ai/og.png"
+  "type": "tools",
+  "note": "Идеальный способ преобразования растрового изображения в вектор При традиционной векторизации часто создаются сложные контуры, перегруженные лишними узлами. Здесь же используется более продуманный подход: программа генерирует «чистые» SVG файлы с выверенной геометрией, меньшим ко",
+  "image": "https://quiver.ai/og.png",
+  "createdAt": 1794045976000
  },
  {
   "id": "tg341",
@@ -2962,75 +2815,70 @@
   "tags": [
    "animation"
   ],
-  "createdAt": 1794238654000,
   "note": "Продолжаю собирать коллекцию библиотек с готовыми дизайнами и элементами Просто копируете понравившийся вариант и отдаете агенту, дальше дорабатываете как захотите. Сохраняйте себе тоже. Библиотека тут .",
-  "image": "https://storage.googleapis.com/gpt-engineer-file-uploads/OzagiQ9ZfuQNatpgQBgKibiYrtm2/social-images/social-1772948036264-1social.webp"
+  "image": "https://storage.googleapis.com/gpt-engineer-file-uploads/OzagiQ9ZfuQNatpgQBgKibiYrtm2/social-images/social-1772948036264-1social.webp",
+  "createdAt": 1794238654000
  },
  {
   "id": "tg342",
   "url": "https://eliaskouv.xyz/",
   "title": "Ilia Kovalev",
-  "type": "portfolios",
-  "tags": [],
-  "createdAt": 1794652663000,
   "description": "Product Design Leader based in Milan. I bring together product strategy, systems thinking, and visual design.",
-  "image": "https://eliaskouv.xyz/og/portfolio-20261030.png"
+  "type": "portfolios",
+  "image": "https://eliaskouv.xyz/og/portfolio-20261030.png",
+  "createdAt": 1794652663000
  },
  {
   "id": "tg343",
   "url": "https://interfere.com/",
   "title": "Production visibility for teams that ship fast › Interfere",
-  "type": "sites",
-  "tags": [],
-  "createdAt": 1795275238000,
   "description": "Interfere empowers engineers, product managers and designers with real-time understanding of previously unseen bugs and issues.",
-  "image": "https://interfere.com/og/opengraph-image.png"
+  "type": "sites",
+  "image": "https://interfere.com/og/opengraph-image.png",
+  "createdAt": 1795275238000
  },
  {
   "id": "tg344",
   "url": "https://libraries.dev/",
   "title": "Libraries.dev: Libraries and models for next-gen UI",
+  "description": "UI effect libraries and on-device ML models, ready to use with your agents: animated borders, thinking indicators, voice visualizers, liquid metal, magnet tracking and more, for React, SwiftUI and React Native.",
   "type": "code",
+  "stack": "React",
   "tags": [
    "react",
    "animation",
    "free"
   ],
-  "createdAt": 1795356887000,
-  "stack": "React",
   "note": "Красота! Я брала открытую, вот эту",
-  "description": "UI effect libraries and on-device ML models, ready to use with your agents: animated borders, thinking indicators, voice visualizers, liquid metal, magnet tracking and more, for React, SwiftUI and React Native.",
-  "image": "https://libraries.dev/assets/og-image.jpg?v=2"
+  "image": "https://libraries.dev/assets/og-image.jpg?v=2",
+  "createdAt": 1795356887000
  },
  {
   "id": "tg346",
   "url": "https://runeicons.com/",
   "title": "Rune Icons",
   "type": "icons",
-  "tags": [],
-  "createdAt": 1795948831000,
   "note": "Забираем сайт с огромным набором иконок для любых проектов в сети хайпит сервис Rune Icons, который разрабы к тому же недавно обновили и заполнили новым материалом. Внутри почти 1000 иконок в пяти стилях: контурные, двуцветные, закрашенные, прозрачные и пиксельные. Иконки можно р",
-  "image": "https://www.runeicons.com/og-image.png"
+  "image": "https://www.runeicons.com/og-image.png",
+  "createdAt": 1795948831000
  },
  {
   "id": "tg347",
   "url": "https://github.com/Runeicons/runeicons",
   "title": "Github",
   "type": "icons",
-  "tags": [],
-  "createdAt": 1795948831000,
   "note": "Забираем сайт с огромным набором иконок для любых проектов в сети хайпит сервис Rune Icons, который разрабы к тому же недавно обновили и заполнили новым материалом. Внутри почти 1000 иконок в пяти стилях: контурные, двуцветные, закрашенные, прозрачные и пиксельные. Иконки можно р",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://github.com/Runeicons/runeicons"
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://github.com/Runeicons/runeicons",
+  "createdAt": 1795948831000
  },
  {
   "id": "tg349",
   "url": "https://mateca.agency/",
   "title": "Mateca",
-  "type": "decks",
-  "tags": [],
-  "createdAt": 1796134733000,
   "description": "Создаём передовые цифровые продукты, чтобы помочь быстрорастущим компаниям стать лидерами и обеспечить лучший опыт для своих клиентов и пользователей.",
-  "image": "https://static.tildacdn.com/tild6666-6139-4532-a665-303433353763/OG_IMG_MATECA.png"
+  "type": "decks",
+  "image": "https://static.tildacdn.com/tild6666-6139-4532-a665-303433353763/OG_IMG_MATECA.png",
+  "createdAt": 1796134733000
  },
  {
   "id": "yt435",
