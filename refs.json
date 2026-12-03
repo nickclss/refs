@@ -773,14 +773,17 @@
  },
  {
   "id": "tg085",
-  "url": "https://godly.website/",
+  "url": "https://godly.design/",
   "title": "Godly",
   "type": "galleries",
   "tags": [
-   "web"
+   "web",
+   "ui",
+   "inspiration"
   ],
-  "image": "https://recent.design/og.png",
-  "createdAt": 1728642999000
+  "image": "https://godly.design/homepage-og.webp",
+  "createdAt": 1796299414726,
+  "description": "Curated gallery of the best web, app, UI and visual design work on the internet."
  },
  {
   "id": "tg087",
