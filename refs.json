@@ -1,5 +1,290 @@
 [
  {
+  "id": "rd00",
+  "url": "https://displace.agency/",
+  "title": "Displace",
+  "description": "Agency site that turns the homepage into an interactive Mac-style desktop with apps, notes and terminal demos.",
+  "type": "agencies",
+  "tags": [
+   "interactive",
+   "web",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://displace.agency/",
+  "createdAt": 1796299881556
+ },
+ {
+  "id": "rd01",
+  "url": "https://podium.global/",
+  "title": "Podium",
+  "description": "Sports-focused agency with kinetic project showcases, bold type and a stark black-and-white layout.",
+  "type": "agencies",
+  "tags": [
+   "typography",
+   "sport",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://podium.global/",
+  "createdAt": 1796299880556
+ },
+ {
+  "id": "rd02",
+  "url": "https://dirtverse.co/",
+  "title": "Dirt",
+  "description": "Studio site with large typography, animated 3D visuals and a portfolio of brand work.",
+  "type": "agencies",
+  "tags": [
+   "3d",
+   "typography",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dirtverse.co/",
+  "createdAt": 1796299879556
+ },
+ {
+  "id": "rd03",
+  "url": "https://www.area.tech/",
+  "title": "Area Technology",
+  "description": "Design studio showing identity work and vivid experimental imagery.",
+  "type": "agencies",
+  "tags": [
+   "branding",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://www.area.tech/",
+  "createdAt": 1796299878556
+ },
+ {
+  "id": "rd04",
+  "url": "https://raggededge.com/",
+  "title": "Ragged Edge",
+  "description": "Branding agency with animated spectrum visuals, polished case studies and an editorial layout.",
+  "type": "agencies",
+  "tags": [
+   "branding",
+   "case study",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://raggededge.com/",
+  "createdAt": 1796299877556
+ },
+ {
+  "id": "rd05",
+  "url": "https://www.bpco.kr/",
+  "title": "Bigpicture Company",
+  "description": "Seoul creative agency: oversized type, marquee text and editorial photography.",
+  "type": "agencies",
+  "tags": [
+   "typography",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://www.bpco.kr/",
+  "createdAt": 1796299876556
+ },
+ {
+  "id": "rd06",
+  "url": "https://reboot.studio/",
+  "title": "Reboot",
+  "description": "Barcelona studio making marketing sites for software startups: design, engineering, branding and 3D.",
+  "type": "agencies",
+  "tags": [
+   "web",
+   "3d",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://reboot.studio/",
+  "createdAt": 1796299875556
+ },
+ {
+  "id": "rd07",
+  "url": "https://springsummer.dk/",
+  "title": "Spring/Summer",
+  "description": "Copenhagen design agency, red-and-cream portfolio of luxury fashion and finance work.",
+  "type": "agencies",
+  "tags": [
+   "branding",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://springsummer.dk/",
+  "createdAt": 1796299874556
+ },
+ {
+  "id": "rd08",
+  "url": "https://www.fora-concept.com/",
+  "title": "Fora",
+  "description": "Vienna/Berlin strategy agency: bold serif type, muted colour blocks and portraits.",
+  "type": "agencies",
+  "tags": [
+   "typography",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://www.fora-concept.com/",
+  "createdAt": 1796299873556
+ },
+ {
+  "id": "rd09",
+  "url": "https://atlason.com/",
+  "title": "Atlason",
+  "description": "New York industrial, furniture and packaging design studio with cycling bold typography.",
+  "type": "agencies",
+  "tags": [
+   "industrial",
+   "typography",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://atlason.com/",
+  "createdAt": 1796299872556
+ },
+ {
+  "id": "rd10",
+  "url": "https://unknown-untitled.com/en",
+  "title": "Unknown, Untitled",
+  "description": "Paris product and industrial design studio with a spare typographic homepage.",
+  "type": "agencies",
+  "tags": [
+   "industrial",
+   "minimal",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://unknown-untitled.com/en",
+  "createdAt": 1796299871556
+ },
+ {
+  "id": "rd11",
+  "url": "https://www.portorocha.com/",
+  "title": "Porto Rocha",
+  "description": "Strategy and design agency in New York and London; live timestamp and scrollable project index.",
+  "type": "agencies",
+  "tags": [
+   "branding",
+   "case study",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://www.portorocha.com/",
+  "createdAt": 1796299870556
+ },
+ {
+  "id": "rd12",
+  "url": "https://www.twomuch.studio/",
+  "title": "TWOMUCH",
+  "description": "Digital design studio: tumbling 3D objects and chrome lettering that recompose on every visit.",
+  "type": "agencies",
+  "tags": [
+   "3d",
+   "interactive",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://www.twomuch.studio/",
+  "createdAt": 1796299869556
+ },
+ {
+  "id": "rd13",
+  "url": "https://artworld.agency/",
+  "title": "ARTWORLD",
+  "description": "Talent agency roster of photographers, directors and casting artists in elegant serif type.",
+  "type": "agencies",
+  "tags": [
+   "typography",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://artworld.agency/",
+  "createdAt": 1796299868556
+ },
+ {
+  "id": "rd14",
+  "url": "https://littletroop.com/",
+  "title": "Little Troop",
+  "description": "Portfolio of client work on a spinning 3D cube.",
+  "type": "agencies",
+  "tags": [
+   "3d",
+   "interactive",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://littletroop.com/",
+  "createdAt": 1796299867556
+ },
+ {
+  "id": "rd15",
+  "url": "https://alt-studios.com/",
+  "title": "ALT Studios",
+  "description": "Coming-soon page with a scrolling manifesto of opposites.",
+  "type": "agencies",
+  "tags": [
+   "typography",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://alt-studios.com/",
+  "createdAt": 1796299866556
+ },
+ {
+  "id": "rd16",
+  "url": "https://opx.studio/",
+  "title": "OPX Studio",
+  "description": "Design studio portfolio: bold typography and full-screen project imagery.",
+  "type": "agencies",
+  "tags": [
+   "branding",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://opx.studio/",
+  "createdAt": 1796299865556
+ },
+ {
+  "id": "rd17",
+  "url": "https://mad.ac/",
+  "title": "MAD",
+  "description": "Agency site on a warm gradient canvas mixing logos, team notes and case previews.",
+  "type": "agencies",
+  "tags": [
+   "playful",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://mad.ac/",
+  "createdAt": 1796299864556
+ },
+ {
+  "id": "rd18",
+  "url": "https://www.newtab-studio.com/",
+  "title": "NewTab Studio",
+  "description": "Bright pink portfolio with an oversized wordmark and tilted project thumbnails.",
+  "type": "agencies",
+  "tags": [
+   "typography",
+   "playful",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://www.newtab-studio.com/",
+  "createdAt": 1796299863556
+ },
+ {
+  "id": "rd19",
+  "url": "https://brunoarizio.com/",
+  "title": "Studio—BA",
+  "description": "Bruno Arizio's multidisciplinary practice: stark black page, white circle over a fine grid.",
+  "type": "agencies",
+  "tags": [
+   "minimal",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://brunoarizio.com/",
+  "createdAt": 1796299862556
+ },
+ {
+  "id": "rd20",
+  "url": "https://studiolathe.com/",
+  "title": "Studio Lathe",
+  "description": "Typographic list of clients with pill-shaped service tags on off-white.",
+  "type": "agencies",
+  "tags": [
+   "minimal",
+   "typography",
+   "agency"
+  ],
+  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://studiolathe.com/",
+  "createdAt": 1796299861556
+ },
+ {
   "id": "s1",
   "url": "https://60fps.design/",
   "title": "60fps",
