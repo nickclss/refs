@@ -6,12 +6,12 @@
 .gate-field{position:absolute;inset:0;z-index:1;touch-action:none}
 .gate-field{cursor:grab}
 .gate-field.held{cursor:grabbing}
-.gi{position:absolute;left:0;top:0;width:64px;height:64px;will-change:transform}
-.gi-in{width:100%;height:100%;border-radius:18px;background:#fff;display:grid;place-items:center;
+.gi{position:absolute;left:0;top:0;width:84px;height:84px;will-change:transform}
+.gi-in{width:100%;height:100%;border-radius:22px;background:#fff;overflow:hidden;display:grid;place-items:center;
   box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -6px rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.05);
   transform:rotate(var(--rot)) scale(var(--z));opacity:var(--op);filter:blur(var(--blur)) saturate(.75);
   transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s,filter .3s,box-shadow .3s;user-select:none;-webkit-user-select:none}
-.gi-in img{width:38px;height:38px;border-radius:9px;pointer-events:none}
+.gi-in img{width:60px;height:60px;border-radius:14px;object-fit:contain;pointer-events:none}
 .gate-field:not(.held) .gi:hover{z-index:5}
 .gate-field:not(.held) .gi:hover .gi-in{transform:rotate(0deg) scale(calc(var(--z) * 1.32));opacity:1;filter:none;box-shadow:0 2px 4px rgba(0,0,0,.08),0 18px 40px -8px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.05)}
 .gate-card{position:relative;z-index:3;display:grid;justify-items:center;gap:12px;width:min(420px,calc(100% - 32px));text-align:center;pointer-events:none}
@@ -26,5 +26,5 @@
 [data-theme=dark] .gi-in{background:#232327;box-shadow:0 8px 24px -6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
 [data-theme=dark] .gate-btn{background:#18181b}
 [data-theme=dark] .gate-btn:hover{background:#222226;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-@media(max-width:700px){.gate{height:560px}.gi{width:52px;height:52px}.gi-in{border-radius:14px}.gi-in img{width:30px;height:30px}}
+@media(max-width:700px){.gate{height:560px}.gi{width:68px;height:68px}.gi-in{border-radius:18px}.gi-in img{width:48px;height:48px;border-radius:11px}}
 .gate-card::before{content:"";position:absolute;inset:-70px -110px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--bg) 55%,color-mix(in srgb,var(--bg) 70%,transparent) 75%,transparent)}

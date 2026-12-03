@@ -35,7 +35,7 @@
   /* ---------- one canvas of icons: drifts as a whole, hover lifts an icon, grab anywhere pans everything ---------- */
   const field = (() => {
     const box = gate.querySelector('.gate-field'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const CELL = 132, SPEED = 24, TURN = Math.PI * 2 / 80;         // the whole sheet drifts at 24 px/s, its heading turns clockwise once every 80 s
+    const CELL = 176, SPEED = 8, TURN = Math.PI * 2 / 80;         // the whole sheet drifts at 24 px/s, its heading turns clockwise once every 80 s
     let ang = Math.PI * 1.15; const DRIFT = { x: Math.cos(ang) * SPEED, y: Math.sin(ang) * SPEED };
     let items = [], W = 0, H = 0, SW = 0, SH = 0, ox = 0, oy = 0, vx = DRIFT.x, vy = DRIFT.y;
     let raf = 0, last = 0, built = false, visible = true, drag = null;
@@ -54,15 +54,15 @@
       let n = 0;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const k = r * cols + c;
-        if (rnd(k, 1) < .38) continue;                                   // leave gaps so it reads as scattered, not a grid
-        const h = HOSTS[n++ % HOSTS.length], z = [.72, .88, 1, 1.12][Math.floor(rnd(k, 2) * 4)];
+        if (rnd(k, 1) < .3) continue;                                   // leave gaps so it reads as scattered, not a grid
+        const h = HOSTS[n++ % HOSTS.length], z = [.82, .92, 1, 1.08][Math.floor(rnd(k, 2) * 4)];
         const el = document.createElement('div');
         el.className = 'gi';
         el.style.setProperty('--z', z); el.style.setProperty('--rot', ((rnd(k, 3) - .5) * 22).toFixed(1) + 'deg');
-        el.style.setProperty('--op', z < .8 ? .4 : z < .95 ? .55 : .7); el.style.setProperty('--blur', z < .8 ? '1.4px' : z < .95 ? '.5px' : '0px');
-        el.innerHTML = `<div class="gi-in"><img src="${api.fav(h)}" data-fb="${api.fav2(h)}" alt="" draggable="false"></div>`;
+        el.style.setProperty('--op', z < .9 ? .5 : z < .97 ? .62 : .75); el.style.setProperty('--blur', z < .9 ? '1px' : '0px');
+        el.innerHTML = `<div class="gi-in"><img src="${'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + encodeURIComponent('https://' + h)}" data-fb="${api.fav2(h)}" alt="" draggable="false"></div>`;
         box.appendChild(el);
-        items.push({ el, bx: c * CELL + rnd(k, 4) * (CELL - 64), by: r * CELL + rnd(k, 5) * (CELL - 64), z });
+        items.push({ el, bx: c * CELL + rnd(k, 4) * (CELL - 84), by: r * CELL + rnd(k, 5) * (CELL - 84), z });
       }
       paint();
     }
