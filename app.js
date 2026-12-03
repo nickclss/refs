@@ -148,7 +148,7 @@ function renderBar() {
   const c = { all: refs.length, fav: refs.filter(r => favs.has(r.id)).length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
   const keep = ['all'];
   $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ['fav', 'Favorites'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
-    .map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>`).join('');
+    .map(([k, l], i, arr) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>${(k === 'all' || k === 'fav') && arr[i + 1] && !['fav'].includes(arr[i + 1][0]) ? '<i class="tsep" aria-hidden="true"></i>' : ''}`).join('');
   placeInd(lastTab !== tab); lastTab = tab;
   const months = [...new Set(refs.map(r => mkey(r.createdAt)))].sort().reverse();
   monthOpts = [['', 'All time'], ...months.map(m => { const [y, mo] = m.split('-'); return [m, new Date(+y, +mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })]; })];

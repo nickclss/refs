@@ -551,3 +551,17 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 [data-theme=dark] .h-ava img{box-shadow:0 0 0 .05em var(--bg),0 0 0 calc(.05em + 1px) var(--line2),0 4px 12px -4px rgba(0,0,0,.5)}
 [data-theme=dark] .tagbox span{background:#26262b}
 [data-theme=dark] .ov{background:rgba(0,0,0,.5)}
+
+/* ===== v10: tabs after deck.gallery — white capsule, grey active pill, hairline separators ===== */
+.tabs{background:var(--bg);box-shadow:0 0 0 1px var(--line),0 2px 10px -2px rgba(0,0,0,.06);padding:5px!important;gap:2px;align-items:center}
+.ind{top:5px;height:36px;background:var(--fill2);box-shadow:none}
+.tab{opacity:1;color:var(--ink2)}
+.tab:hover{opacity:1;color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink)}
+.tsep{flex:none;width:1px;height:18px;margin:0 6px;background:var(--line2)}
+.seg{background:var(--bg);box-shadow:0 0 0 1px var(--line),0 2px 10px -2px rgba(0,0,0,.06)}
+.seg:hover{background:var(--bg);color:var(--ink)}
+.bar{height:72px}
+[data-theme=dark] .tabs,[data-theme=dark] .seg{background:#18181b;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 2px 10px -2px rgba(0,0,0,.5)}
+[data-theme=dark] .ind{background:rgba(255,255,255,.1);box-shadow:none}
+@media(max-width:700px){.bar{height:60px}}
