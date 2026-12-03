@@ -686,6 +686,18 @@ document.addEventListener('paste', e => {
   setTimeout(tick, 900);
 }
 
+/* ---------- theme ---------- */
+function setTheme(t, save) {
+  const h = document.documentElement; h.classList.add('theming'); h.dataset.theme = t;
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0f0f11' : '#ffffff';
+  if (save) LS.set('refs.theme', t);
+  setTimeout(() => h.classList.remove('theming'), 350);
+  window.dispatchEvent(new Event('themechange'));
+}
+document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme === 'dark' ? '#0f0f11' : '#ffffff';
+$('#themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!LS.get('refs.theme')) setTheme(e.matches ? 'dark' : 'light'); });
+
 /* ---------- hero ---------- */
 const HERO_AVA = ['godly.design', 'refero.design', 'lucide.dev'];
 $('#heroAva').innerHTML = HERO_AVA.map(h => `<img src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="">`).join('');
@@ -708,6 +720,9 @@ $('#browse').addEventListener('click', () => {
   const cv = $('#heroFx'), x = cv.getContext('2d'), hero = $('#hero');
   const RAMP = ' ..··::-+=*', WORD = 'REFS.', CW = 9, CH = 15;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let INK = '17,17,20', AK = 1;
+  const syncInk = () => { const d = document.documentElement.dataset.theme === 'dark'; INK = d ? '255,255,255' : '17,17,20'; AK = d ? .72 : 1; };
+  syncInk(); addEventListener('themechange', () => { syncInk(); if (still) draw(4000); });
   let W = 0, H = 0, cols = 0, rows = 0, dpr = 1, on = true, raf = 0, last = 0, mx = -1e4, my = -1e4;
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight;
@@ -732,7 +747,7 @@ $('#browse').addEventListener('click', () => {
       const n = field(c, r, t); if (n < .18) continue;
       const ch = n > .86 ? WORD[(c + r * 3) % WORD.length] : RAMP[Math.min(RAMP.length - 1, Math.floor(n * RAMP.length))];
       if (ch === ' ') continue;
-      x.fillStyle = `rgba(17,17,20,${(.06 + n * .3).toFixed(3)})`; x.fillText(ch, c * CW, r * CH);
+      x.fillStyle = `rgba(${INK},${((.06 + n * .3) * AK).toFixed(3)})`; x.fillText(ch, c * CW, r * CH);
     }
   }
   function loop(ts) { raf = 0; if (!on) return; if (ts - last > 50) { last = ts; draw(ts); } raf = requestAnimationFrame(loop); }
