@@ -32,75 +32,74 @@
   document.addEventListener('feedrender', apply);
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(apply, 120); });
 
-  /* ---------- floating icons: slow drift with depth, grab and throw ---------- */
+  /* ---------- one canvas of icons: drifts as a whole, hover lifts an icon, grab anywhere pans everything ---------- */
   const field = (() => {
     const box = gate.querySelector('.gate-field'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let items = [], W = 0, H = 0, raf = 0, last = 0, built = false, visible = true, drag = null;
+    const CELL = 132, SPEED = 24, TURN = Math.PI * 2 / 80;         // the whole sheet drifts at 24 px/s, its heading turns clockwise once every 80 s
+    let ang = Math.PI * 1.15; const DRIFT = { x: Math.cos(ang) * SPEED, y: Math.sin(ang) * SPEED };
+    let items = [], W = 0, H = 0, SW = 0, SH = 0, ox = 0, oy = 0, vx = DRIFT.x, vy = DRIFT.y;
+    let raf = 0, last = 0, built = false, visible = true, drag = null;
+    const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
     function build() {
-      built = true;
-      const api = window.RefsAPI;
-      HOSTS.forEach((h, i) => {
-        const el = document.createElement('div');
-        const z = [.62, .8, 1, 1.18][i % 4];                       // depth: far ones are smaller, blurrier, fainter
-        el.className = 'gi'; el.style.setProperty('--z', z);
-        el.style.setProperty('--blur', z < .7 ? '1.6px' : z < .9 ? '.6px' : '0px');
-        el.style.setProperty('--op', z < .7 ? .38 : z < .9 ? .55 : .72);
-        el.innerHTML = `<img src="${api.fav(h)}" data-fb="${api.fav2(h)}" alt="" draggable="false">`;
-        box.appendChild(el);
-        const a = Math.random() * Math.PI * 2, sp = (6 + Math.random() * 10) * z;
-        items.push({ el, z, x: 0, y: 0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, bvx: Math.cos(a) * sp, bvy: Math.sin(a) * sp,
-          r: (Math.random() - .5) * 24, vr: (Math.random() - .5) * 6, ph: Math.random() * 6.28 });
-      });
-      size(true);
-      items.sort((a, b) => a.z - b.z).forEach((it, i) => it.el.style.zIndex = i);
+      built = true; layout();
       box.addEventListener('pointerdown', down);
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(gate);
-      new ResizeObserver(() => size(false)).observe(gate);
+      new ResizeObserver(() => { const w = gate.clientWidth, h = gate.clientHeight; if (Math.abs(w - W) > 40 || Math.abs(h - H) > 40) layout(); }).observe(gate);
     }
-    function size(scatter) {
+    function layout() {
+      const api = window.RefsAPI; box.innerHTML = ''; items = [];
       W = gate.clientWidth; H = gate.clientHeight;
-      if (scatter) items.forEach(it => {                            // keep the middle clear for the card at start
-        do { it.x = Math.random() * W; it.y = Math.random() * H; } while (Math.abs(it.x - W / 2) < 230 && Math.abs(it.y - H / 2) < 170);
-      });
+      const cols = Math.ceil(W / CELL) + 2, rows = Math.ceil(H / CELL) + 2;
+      SW = cols * CELL; SH = rows * CELL;
+      let n = 0;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const k = r * cols + c;
+        if (rnd(k, 1) < .38) continue;                                   // leave gaps so it reads as scattered, not a grid
+        const h = HOSTS[n++ % HOSTS.length], z = [.72, .88, 1, 1.12][Math.floor(rnd(k, 2) * 4)];
+        const el = document.createElement('div');
+        el.className = 'gi';
+        el.style.setProperty('--z', z); el.style.setProperty('--rot', ((rnd(k, 3) - .5) * 22).toFixed(1) + 'deg');
+        el.style.setProperty('--op', z < .8 ? .4 : z < .95 ? .55 : .7); el.style.setProperty('--blur', z < .8 ? '1.4px' : z < .95 ? '.5px' : '0px');
+        el.innerHTML = `<div class="gi-in"><img src="${api.fav(h)}" data-fb="${api.fav2(h)}" alt="" draggable="false"></div>`;
+        box.appendChild(el);
+        items.push({ el, bx: c * CELL + rnd(k, 4) * (CELL - 64), by: r * CELL + rnd(k, 5) * (CELL - 64), z });
+      }
       paint();
     }
-    function paint() { items.forEach(it => { it.el.style.transform = `translate3d(${it.x - 32}px,${it.y - 32}px,0) rotate(${it.r}deg) scale(${it.z})`; }); }
+    const wrap = (v, m) => ((v % m) + m) % m;
+    function paint() {
+      for (const it of items) {
+        const x = wrap(it.bx + ox, SW) - CELL, y = wrap(it.by + oy, SH) - CELL;
+        it.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      }
+    }
     function step(ts) {
       raf = 0; if (!visible || document.hidden) return;
       const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
-      const m = 48;
-      for (const it of items) {
-        if (it === drag?.it) continue;
-        it.vx += (it.bvx - it.vx) * Math.min(1, dt * 1.6);          // thrown icons ease back to their drift
-        it.vy += (it.bvy - it.vy) * Math.min(1, dt * 1.6);
-        it.ph += dt * .8;
-        it.x += it.vx * dt; it.y += (it.vy + Math.sin(it.ph) * 4) * dt;
-        it.r += it.vr * dt; it.vr += (Math.sin(it.ph * .7) * 3 - it.vr) * dt * .5;
-        if (it.x < -m) it.x = W + m; else if (it.x > W + m) it.x = -m;
-        if (it.y < -m) it.y = H + m; else if (it.y > H + m) it.y = -m;
-      }
+      ang += TURN * dt; DRIFT.x = Math.cos(ang) * SPEED; DRIFT.y = Math.sin(ang) * SPEED;   // y points down, so a growing angle turns clockwise
+      if (!drag) { const k = Math.min(1, dt * 1.8); vx += (DRIFT.x - vx) * k; vy += (DRIFT.y - vy) * k; ox += vx * dt; oy += vy * dt; }
       paint();
       raf = requestAnimationFrame(step);
     }
     function start() { if (!built) build(); if (still) { paint(); return; } if (!raf) { last = 0; raf = requestAnimationFrame(step); } }
     function down(e) {
-      const el = e.target.closest('.gi'); if (!el) return;
-      const it = items.find(x => x.el === el), b = box.getBoundingClientRect();
-      e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('held');
-      drag = { it, ox: e.clientX - b.left - it.x, oy: e.clientY - b.top - it.y, px: e.clientX, py: e.clientY, t: performance.now(), vx: 0, vy: 0 };
+      if (e.button !== 0) return;
+      e.preventDefault(); box.setPointerCapture(e.pointerId); box.classList.add('held');
+      drag = { px: e.clientX, py: e.clientY, t: performance.now(), vx: 0, vy: 0 };
       const move = ev => {
-        const now = performance.now(), k = Math.max(1, now - drag.t);
-        drag.vx = (ev.clientX - drag.px) / k * 1000; drag.vy = (ev.clientY - drag.py) / k * 1000;
+        const now = performance.now(), dx = ev.clientX - drag.px, dy = ev.clientY - drag.py, k = Math.max(8, now - drag.t);
+        ox += dx; oy += dy;
+        drag.vx = drag.vx * .5 + dx / k * 1000 * .5; drag.vy = drag.vy * .5 + dy / k * 1000 * .5;
         drag.px = ev.clientX; drag.py = ev.clientY; drag.t = now;
-        it.x = ev.clientX - b.left - drag.ox; it.y = ev.clientY - b.top - drag.oy; if (still) paint();
+        if (still) paint();
       };
       const up = () => {
-        el.releasePointerCapture?.(e.pointerId); el.classList.remove('held');
-        const cap = 900, v = Math.hypot(drag.vx, drag.vy), s = v > cap ? cap / v : 1;
-        it.vx = drag.vx * s; it.vy = drag.vy * s; it.vr = (drag.vx / 60) || it.vr;
-        drag = null; el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        const cap = 1400, v = Math.hypot(drag.vx, drag.vy), s = v > cap ? cap / v : 1, idle = performance.now() - drag.t > 90;
+        vx = idle ? 0 : drag.vx * s; vy = idle ? 0 : drag.vy * s;   // a flick keeps going, then settles back into the drift
+        drag = null; box.classList.remove('held');
+        box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up);
       };
-      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+      box.addEventListener('pointermove', move); box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden && built) start(); });
     return { start };
