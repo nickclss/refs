@@ -695,7 +695,14 @@ function renderHero(c) {
   $('#heroStats').innerHTML = `<b>${refs.length}</b> hand-picked references across <b>${cats}</b> categories, <b>${fresh}</b> added this month.`;
 }
 $('#getPro').addEventListener('click', () => toast('Pro is coming soon'));
-$('#browse').addEventListener('click', () => { const y = $('#hdr2').getBoundingClientRect().top + scrollY - $('#hdr').offsetHeight; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+$('#browse').addEventListener('click', () => {
+  const to = $('#hdr2').getBoundingClientRect().top + scrollY - $('#hdr').offsetHeight, from = scrollY, d = to - from;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(d) < 2) { window.scrollTo(0, to); return; }
+  const dur = 1100, t0 = performance.now(), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // easeInOutCubic
+  let stop = false; const cancel = () => { stop = true; }; addEventListener('wheel', cancel, { once: true, passive: true }); addEventListener('touchstart', cancel, { once: true, passive: true });
+  const step = now => { if (stop) return; const p = Math.min(1, (now - t0) / dur); window.scrollTo(0, from + d * ease(p)); if (p < 1) requestAnimationFrame(step); else { removeEventListener('wheel', cancel); removeEventListener('touchstart', cancel); } };
+  requestAnimationFrame(step);
+});
 // ASCII field behind the hero: drifting noise drawn as glyphs, quiet in the middle where the text sits
 (() => {
   const cv = $('#heroFx'), x = cv.getContext('2d'), hero = $('#hero');
