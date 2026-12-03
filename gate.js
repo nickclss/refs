@@ -35,7 +35,7 @@
   /* ---------- one canvas of icons: drifts as a whole, hover lifts an icon, grab anywhere pans everything ---------- */
   const field = (() => {
     const box = gate.querySelector('.gate-field'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const CELL = 176, SPEED = 8, TURN = Math.PI * 2 / 80;         // the whole sheet drifts at 24 px/s, its heading turns clockwise once every 80 s
+    const SPEED = 8, TURN = Math.PI * 2 / 80;         // the whole sheet drifts at 24 px/s, its heading turns clockwise once every 80 s
     let ang = Math.PI * 1.15; const DRIFT = { x: Math.cos(ang) * SPEED, y: Math.sin(ang) * SPEED };
     let items = [], W = 0, H = 0, SW = 0, SH = 0, ox = 0, oy = 0, vx = DRIFT.x, vy = DRIFT.y;
     let raf = 0, last = 0, built = false, visible = true, drag = null;
@@ -46,30 +46,32 @@
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(gate);
       new ResizeObserver(() => { const w = gate.clientWidth, h = gate.clientHeight; if (Math.abs(w - W) > 40 || Math.abs(h - H) > 40) layout(); }).observe(gate);
     }
+    let T = 112;                                                      // tile size, scales with the viewport like the reference (~6.6% of width)
     function layout() {
       const api = window.RefsAPI; box.innerHTML = ''; items = [];
       W = gate.clientWidth; H = gate.clientHeight;
-      const cols = Math.ceil(W / CELL) + 2, rows = Math.ceil(H / CELL) + 2;
-      SW = cols * CELL; SH = rows * CELL;
+      T = Math.round(Math.min(132, Math.max(76, W * .066)));
+      const SX = Math.round(T * 3.5), SY = Math.round(T * 1.75);      // staggered grid: every other row shifted by half a step
+      const cols = Math.ceil(W / SX) + 2, rows = (Math.ceil(H / SY) + 2) + ((Math.ceil(H / SY) + 2) % 2);
+      SW = cols * SX; SH = rows * SY;
+      box.style.setProperty('--t', T + 'px');
       let n = 0;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        const k = r * cols + c;
-        if (rnd(k, 1) < .3) continue;                                   // leave gaps so it reads as scattered, not a grid
-        const h = HOSTS[n++ % HOSTS.length], z = [.82, .92, 1, 1.08][Math.floor(rnd(k, 2) * 4)];
+        const k = r * cols + c, h = HOSTS[(n++ * 7) % HOSTS.length];
         const el = document.createElement('div');
         el.className = 'gi';
-        el.style.setProperty('--z', z); el.style.setProperty('--rot', ((rnd(k, 3) - .5) * 22).toFixed(1) + 'deg');
-        el.style.setProperty('--op', z < .9 ? .5 : z < .97 ? .62 : .75); el.style.setProperty('--blur', z < .9 ? '1px' : '0px');
+        const op = [.55, .7, .85][Math.floor(rnd(k, 2) * 3)];
+        el.style.setProperty('--op', op); el.style.setProperty('--z', 1); el.style.setProperty('--rot', '0deg'); el.style.setProperty('--blur', '0px');
         el.innerHTML = `<div class="gi-in"><img src="${'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + encodeURIComponent('https://' + h)}" data-fb="${api.fav2(h)}" alt="" draggable="false"></div>`;
         box.appendChild(el);
-        items.push({ el, bx: c * CELL + rnd(k, 4) * (CELL - 84), by: r * CELL + rnd(k, 5) * (CELL - 84), z });
+        items.push({ el, bx: c * SX + (r % 2 ? SX / 2 : 0), by: r * SY });
       }
       paint();
     }
     const wrap = (v, m) => ((v % m) + m) % m;
     function paint() {
       for (const it of items) {
-        const x = wrap(it.bx + ox, SW) - CELL, y = wrap(it.by + oy, SH) - CELL;
+        const x = wrap(it.bx + ox, SW) - T * 2, y = wrap(it.by + oy, SH) - T * 2;
         it.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
       }
     }
