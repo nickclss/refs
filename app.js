@@ -18,8 +18,8 @@ let token = LS.get('refs.token') || '';
 let refs = [], fileSha = null, loaded = false, owner = false;
 let tab = 'all', stack = '', q = '', sort = 'desc', month = '';
 const localThumbs = new Map();
-let favs = new Set((() => { try { return JSON.parse(LS.get('refs.favs') || '[]'); } catch (e) { return []; } })());
-const saveFavs = () => LS.set('refs.favs', favs.size ? JSON.stringify([...favs]) : null);
+// favorites are a placeholder until personal accounts exist: hearts live for this visit only, nothing is stored
+const favs = new Set(); LS.set('refs.favs', null); let favHinted = false;
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -134,7 +134,7 @@ async function uploadThumb(id, blob) {
 /* ---------- render ---------- */
 function visible() {
   const s = q.trim().toLowerCase();
-  let v = refs.filter(r => (tab === 'all' || (tab === 'fav' ? favs.has(r.id) : r.type === tab)) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
+  let v = refs.filter(r => (tab === 'all' || r.type === tab) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
   if (s) v = v.filter(r => [r.title, r.url, r.description, r.note, r.stack, r.tags.join(' '), TL[r.type]].join(' ').toLowerCase().includes(s));
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
@@ -145,10 +145,10 @@ function thumbSrc(r) {
 function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span></span>`; }
 
 function renderBar() {
-  const c = { all: refs.length, fav: refs.filter(r => favs.has(r.id)).length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
+  const c = { all: refs.length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
   const keep = ['all'];
-  $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ['fav', 'Favorites'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
-    .map(([k, l], i, arr) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>${(k === 'all' || k === 'fav') && arr[i + 1] && !['fav'].includes(arr[i + 1][0]) ? '<i class="tsep" aria-hidden="true"></i>' : ''}`).join('');
+  $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
+    .map(([k, l], i, arr) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>${k === 'all' && arr[i + 1] ? '<i class="tsep" aria-hidden="true"></i>' : ''}`).join('');
   placeInd(lastTab !== tab); lastTab = tab;
   const months = [...new Set(refs.map(r => mkey(r.createdAt)))].sort().reverse();
   monthOpts = [['', 'All time'], ...months.map(m => { const [y, mo] = m.split('-'); return [m, new Date(+y, +mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })]; })];
@@ -200,8 +200,7 @@ function render() {
   if (!loaded) { feed.innerHTML = `<div class="grid" style="margin-top:56px">${'<div class="skel"><i></i><i></i></div>'.repeat(8)}</div>`; return; }
   const v = visible();
   if (!v.length) {
-    feed.innerHTML = tab === 'fav' && !q && !month ? `<div class="empty"><b>No favorites yet</b>Tap the heart on any reference to keep it here.</div>`
-      : refs.length ? `<div class="empty"><b>Nothing found</b>Try another tab, month or search.</div>`
+    feed.innerHTML = refs.length ? `<div class="empty"><b>Nothing found</b>Try another tab, month or search.</div>`
       : `<div class="empty"><b>No references yet</b>${owner ? 'Paste a link anywhere on the page, or press N.' : 'Check back soon.'}</div>`;
     return;
   }
@@ -621,17 +620,21 @@ $('#feed').addEventListener('click', async e => {
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
 function toggleFav(id) {
-  const on = !favs.has(id); on ? favs.add(id) : favs.delete(id); saveFavs();
-  if (tab === 'fav') { render(); return; }
-  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); b.title = b.getAttribute('aria-label'); b.parentElement.classList.toggle('has-fav', on); });
-  renderBar();
+  const on = !favs.has(id); on ? favs.add(id) : favs.delete(id);
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => {
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); b.title = b.getAttribute('aria-label');
+    b.parentElement.classList.toggle('has-fav', on);
+    b.classList.remove('lk-pop', 'lk-unpop'); void b.offsetWidth; b.classList.add(on ? 'lk-pop' : 'lk-unpop');
+  });
+  if (on && !favHinted) { favHinted = true; setTimeout(() => toast('Personal favorites arrive with accounts — soon'), 450); }
 }
 $('#feed').addEventListener('contextmenu', e => {
   const c = e.target.closest('.card'); if (!c) return;
   const r = refs.find(x => x.id === c.dataset.id); if (!r) return;
   e.preventDefault(); cardMenu(r, e.clientX, e.clientY);
 });
-const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] || h === 'fav' ? h : 'all'; stack = ''; render(); };
+const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] ? h : 'all'; stack = ''; render(); };
 window.addEventListener('hashchange', fromHash);
 window.addEventListener('resize', () => placeInd(false));
 { const setH = () => { const a = $('#hdr').offsetHeight, b = $('#hdr2').offsetHeight; document.documentElement.style.setProperty('--th', a + 'px'); document.documentElement.style.setProperty('--hh', a + b + 'px'); };
