@@ -2164,18 +2164,6 @@
   "createdAt": 1764763918000
  },
  {
-  "id": "tg265",
-  "url": "https://autoexportkorea.ru/",
-  "title": "Авто из Кореи под ключ по всей России",
-  "description": "Подбор, проверка и доставка автомобилей из Южной Кореи по всей России. Выкуп у дилеров и на аукционах, логистика и растаможка под ключ. Прозрачные условия и договор.",
-  "type": "sites",
-  "tags": [
-   "how it works"
-  ],
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://autoexportkorea.ru/",
-  "createdAt": 1764764006000
- },
- {
   "id": "tg266",
   "url": "https://pinks.agency/",
   "title": "Креативное бренд-ателье Пинк",
@@ -2372,7 +2360,7 @@
  {
   "id": "tg289",
   "url": "https://freepik.com/",
-  "title": "That request didn't go through. Our security filter flagged something. You don't have permission to access this page.",
+  "title": "Freepik",
   "type": "other",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://freepik.com/",
   "createdAt": 1768891291000

@@ -296,6 +296,7 @@ $('#pClose').addEventListener('click', closePanel);
 // click on empty space outside the panel closes it (cards keep switching its content)
 document.addEventListener('click', e => {
   if ($('#panel').hidden || e.button !== 0) return;
+  if (!e.target.isConnected || e.composedPath().some(n => n.id === 'panel')) return;   // panel content was re-rendered by this click
   if (e.target.closest('#panel, .card, #pop, .ov, #ovConfirm, #toast, #monthSel, #menuBtn, .hdr')) return;
   closePanel();
 });
