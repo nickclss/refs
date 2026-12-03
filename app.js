@@ -210,6 +210,7 @@ function render() {
   let n = 0;
   if (openId && !refs.some(x => x.id === openId)) closePanel();
   feed.innerHTML = groups.map(g => `<section><div class="day"><span>${g.k}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
+  document.dispatchEvent(new CustomEvent('feedrender'));
 }
 // images: fade in on load, fall back to raw.githubusercontent, then to the cover
 const toneCanvas = document.createElement('canvas'); toneCanvas.width = toneCanvas.height = 8;
@@ -702,6 +703,7 @@ $('#themeBtn').addEventListener('click', () => setTheme(document.documentElement
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!LS.get('refs.theme')) setTheme(e.matches ? 'dark' : 'light'); });
 
 /* ---------- hero ---------- */
+window.RefsAPI = { get refs() { return refs; }, fav, fav2, host, toast };
 const HERO_AVA = ['godly.design', 'refero.design', 'lucide.dev'];
 $('#heroAva').innerHTML = HERO_AVA.map(h => `<img src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="">`).join('');
 function renderHero(c) {
