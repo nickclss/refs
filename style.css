@@ -600,3 +600,5 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 [data-theme=dark] .ind{background:rgba(255,255,255,.08)}
 [data-theme=dark] .seg:hover{background:rgba(255,255,255,.04)}
 [data-theme=dark] .tsep{background:rgba(255,255,255,.1)}
+.tab{padding:0 18px;line-height:1;transition:color .2s cubic-bezier(.22,1,.36,1)}
+.ind{background:rgba(43,43,43,.06)}
