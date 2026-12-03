@@ -343,3 +343,132 @@ textarea.inp{resize:vertical}
 .btn.danger:hover{background:#bd2722}
 #ovConfirm{z-index:80;place-items:center;padding-top:16px}
 .t-youtube{--tb:#fdeceb;--tc:#c4302b}
+
+/* ===== v7: everything one step larger; feed cards after Design 30 Club ===== */
+:root{--r-card:22px;--r-ctl:14px;--hh:132px}
+body{font-size:16px;line-height:24px}
+kbd{font-size:12px;line-height:18px;border-radius:6px;min-width:20px}
+/* header */
+.top{height:68px;gap:20px}
+.logo{font-size:19px;gap:10px}
+.mark{width:28px;height:28px;border-radius:9px}
+.mark::after{width:7px;height:7px;right:5px;bottom:5px}
+.search{max-width:520px}
+.search svg{left:15px;width:18px;height:18px}
+.search input{height:44px;font-size:16px;padding:0 44px 0 42px}
+.search kbd{right:12px}
+.ph{left:42px;font-size:16px}
+.ph-pre{font-size:12px;line-height:18px}
+.caret{height:18px}
+.btn{height:44px;padding:0 18px;font-size:15px;gap:8px}
+.btn svg{width:16px;height:16px}
+.icon-btn{width:44px;height:44px}
+.menu{top:52px;border-radius:16px;padding:6px}
+.menu button{font-size:15px;padding:9px 12px;border-radius:10px}
+.bar{height:64px}
+.tabs{padding:4px!important}
+.ind{top:4px;height:36px}
+.tab{height:36px;padding:0 16px;font-size:15px}
+.tab sup{font-size:12px;margin-left:5px}
+.tools select,.seg{height:44px;padding:0 16px;font-size:15px;gap:8px}
+.seg svg:first-child{width:16px;height:16px}
+.sel-list{top:52px;border-radius:16px;padding:6px;min-width:220px}
+.sel-list button{font-size:15px;line-height:20px;padding:9px 12px;border-radius:10px}
+.sel-hl{border-radius:10px}
+.stacks{gap:8px;padding-bottom:14px}
+.sc{height:34px;padding:0 14px;font-size:14px}
+/* feed */
+.day{top:calc(var(--hh) + 14px);margin:32px 0 20px;height:32px}
+.day span{font-size:14px;padding:5px 14px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:36px 24px}
+.card{background:none;box-shadow:none;padding:0;border-radius:0}
+.card:hover{box-shadow:none;transform:none}
+.card.sel{box-shadow:none}
+.card.sel .thumb{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #111}
+.thumb{border-radius:var(--r-card);transition:box-shadow .2s}
+.thumb::after{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.card:hover .thumb>img{transform:scale(1.025)}
+.cov{padding:20px}
+.cv{gap:10px}
+.cov img{width:32px;height:32px;border-radius:8px}
+.cov b{font-size:24px;line-height:28px}
+.chip{left:12px;top:12px;font-size:13px;line-height:20px;padding:4px 12px;font-weight:500;background:rgba(255,255,255,.9)}
+.acts{right:12px;top:12px;gap:8px}
+.acts a,.acts button,.card.dark .acts a,.card.dark .acts button{width:44px;height:44px;background:rgba(255,255,255,.9);color:#111;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.acts a:hover,.acts button:hover,.card.dark .acts a:hover,.card.dark .acts button:hover{background:#fff}
+.acts button svg{width:18px;height:18px}
+.acts .fv svg{width:20px;height:20px}
+.acts.has-fav{opacity:1;transform:none}
+.acts.has-fav [data-edit]{opacity:0;transition:opacity .18s}
+.card:hover .acts.has-fav [data-edit],.acts.has-fav:focus-within [data-edit]{opacity:1}
+.fv.on{color:#e5484d}
+.fv.on svg{fill:currentColor;animation:okpop .4s cubic-bezier(.3,1.6,.5,1)}
+.meta{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;padding:14px 4px 0}
+.fi{width:36px;height:36px;border-radius:10px;background:#fff;object-fit:contain;padding:6px;box-shadow:inset 0 0 0 1px var(--line2),0 1px 2px rgba(0,0,0,.04)}
+.mt{display:grid;gap:1px}
+.ttl{font-size:17px;line-height:24px;font-weight:500;letter-spacing:-.011em}
+.desc{font-size:14px;line-height:20px;-webkit-line-clamp:1;color:var(--ink3)}
+.go{width:44px;height:44px;border-radius:99px;background:var(--fill);color:var(--ink2);display:grid;place-items:center;flex:none;transition:background .15s,color .15s,transform .15s var(--ease)}
+.go:hover{background:var(--fill2);color:var(--ink)}
+.go:active{transform:scale(.94)}
+.skel{box-shadow:none;padding:0}
+.skel i{border-radius:var(--r-card)}
+.skel i+i{height:14px;margin:18px 4px 0;width:55%;border-radius:7px}
+.empty{font-size:16px}
+.empty b{font-size:24px;line-height:32px}
+.foot{font-size:14px;padding-block:24px 32px}
+.link{font-size:14px}
+/* modal, panel, popovers, toast */
+.modal{width:min(620px,100%);border-radius:24px;padding:20px;gap:14px}
+.modal.sm{width:min(460px,100%)}
+.mh h2{font-size:18px;line-height:26px}
+.hint{font-size:15px;line-height:22px}
+.urlf input{height:52px;border-radius:14px;font-size:17px}
+.pv{grid-template-columns:220px 1fr;border-radius:16px}
+.pv-title{font-size:17px;line-height:24px}
+.pv-desc{font-size:14px;line-height:20px}
+.pv-host{font-size:13px}
+.lab{font-size:13px;line-height:18px}
+.inp{padding:10px 14px}
+.types button{height:36px;padding:0 14px;font-size:14px}
+.tagbox{min-height:46px;padding:6px 8px}
+.tagbox span{font-size:14px;line-height:24px}
+.more summary{font-size:14px}
+.err{font-size:14px}
+.panel{width:400px;border-radius:24px}
+.p-body{padding:14px 20px 24px}
+.p-img{border-radius:16px}
+.p-head{gap:10px;margin:20px 0 6px}
+.p-head img{width:24px;height:24px;border-radius:6px}
+.p-head h2{font-size:20px;line-height:28px}
+.p-desc{font-size:15px;line-height:23px}
+.p-cta{gap:8px;margin:20px 0}
+.btn.wide{height:44px;font-size:15px}
+.sq{width:44px;height:44px}
+.p-note{font-size:14px;line-height:21px;border-radius:12px;padding:10px 12px}
+.p-rows div{grid-template-columns:84px 1fr;font-size:14px;line-height:21px}
+.p-sec>p{font-size:13px}
+.p-sim a{font-size:14px;line-height:21px;grid-template-columns:20px 1fr auto;padding:8px}
+.p-sim img{width:20px;height:20px}
+.p-sim i{font-size:13px}
+.tags button{font-size:13px;line-height:24px;padding:0 10px}
+.pop{border-radius:16px;padding:6px;min-width:240px}
+.pop button{font-size:15px;line-height:20px;padding:9px 12px;border-radius:10px}
+.pop-t{font-size:13px}
+.pop-hl{border-radius:10px}
+.toast{font-size:15px;padding:10px 10px 10px 16px}
+.toast:not(:has(.ta)){padding-right:18px}
+.ta{height:30px;font-size:14px}
+.del-hold,.p-del{height:40px;font-size:14px}
+.cf h2{font-size:19px;line-height:26px}
+.cf p{font-size:15px;line-height:22px}
+.cf-btns .btn{height:44px;font-size:15px}
+@media(max-width:700px){
+  :root{--hh:120px}
+  .top{height:60px;gap:10px}
+  .btn.primary{width:44px}
+  .bar{height:56px}
+  .grid{grid-template-columns:1fr;gap:28px}
+  .desc{display:-webkit-box}
+  .seg{padding:0 14px}
+}

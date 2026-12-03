@@ -18,6 +18,8 @@ let token = LS.get('refs.token') || '';
 let refs = [], fileSha = null, loaded = false, owner = false;
 let tab = 'all', stack = '', q = '', sort = 'desc', month = '';
 const localThumbs = new Map();
+let favs = new Set((() => { try { return JSON.parse(LS.get('refs.favs') || '[]'); } catch (e) { return []; } })());
+const saveFavs = () => LS.set('refs.favs', favs.size ? JSON.stringify([...favs]) : null);
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -131,7 +133,7 @@ async function uploadThumb(id, blob) {
 /* ---------- render ---------- */
 function visible() {
   const s = q.trim().toLowerCase();
-  let v = refs.filter(r => (tab === 'all' || r.type === tab) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
+  let v = refs.filter(r => (tab === 'all' || (tab === 'fav' ? favs.has(r.id) : r.type === tab)) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
   if (s) v = v.filter(r => [r.title, r.url, r.description, r.note, r.stack, r.tags.join(' '), TL[r.type]].join(' ').toLowerCase().includes(s));
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
@@ -142,9 +144,9 @@ function thumbSrc(r) {
 function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span></span>`; }
 
 function renderBar() {
-  const c = { all: refs.length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
+  const c = { all: refs.length, fav: refs.filter(r => favs.has(r.id)).length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
   const keep = ['all'];
-  $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
+  $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ['fav', 'Favorites'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
     .map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>`).join('');
   placeInd(lastTab !== tab); lastTab = tab;
   const months = [...new Set(refs.map(r => mkey(r.createdAt)))].sort().reverse();
@@ -173,17 +175,20 @@ function placeInd(animate) {
 function card(r, i) {
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
   const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" crossorigin="anonymous" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : r.image)}">` : '';
+  const f = favs.has(r.id);
   return `<article class="card${r.id === openId ? ' sel' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(i, 14)}">
-    <a class="thumb t-${r.type}" href="?r=${esc(r.id)}" data-open="${esc(r.id)}" aria-label="${esc(t)} — details">${cover(r, h)}${img}${tab === 'all' ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
-    <div class="acts">
-      <a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(t)}" title="Open site">${ICON.ext}</a>
+    <a class="thumb t-${r.type}" href="?r=${esc(r.id)}" data-open="${esc(r.id)}" aria-label="${esc(t)} — details">${cover(r, h)}${img}${tab !== r.type ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
+    <div class="acts${f ? ' has-fav' : ''}">
       ${owner ? `<button data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
+      <button class="fv${f ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${f}" aria-label="${f ? 'Remove from favorites' : 'Add to favorites'}" title="${f ? 'Remove from favorites' : 'Add to favorites'}">${ICON.heart}</button>
     </div>
     <div class="meta">
-      <a class="ttl" href="?r=${esc(r.id)}" data-open="${esc(r.id)}">${esc(t)}</a>
-      ${r.note || r.description ? `<p class="desc">${esc(r.note || r.description)}</p>` : ''}
-      <div class="sub"><img src="${esc(fav(h))}" alt="" loading="lazy"><span class="h">${esc(h)}${r.stack ? ' · ' + esc(r.stack) : ''}</span></div>
-      ${r.tags.length ? `<div class="tags">${r.tags.slice(0, 4).map(x => `<button data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+      <img class="fi" src="${esc(fav(h))}" alt="" loading="lazy">
+      <div class="mt">
+        <a class="ttl" href="?r=${esc(r.id)}" data-open="${esc(r.id)}">${esc(t)}</a>
+        <p class="desc">${esc(r.note || r.description || h)}</p>
+      </div>
+      <a class="go" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(t)}" title="Open site">${ICON.arrow}</a>
     </div>
   </article>`;
 }
@@ -193,7 +198,8 @@ function render() {
   if (!loaded) { feed.innerHTML = `<div class="grid" style="margin-top:56px">${'<div class="skel"><i></i><i></i></div>'.repeat(8)}</div>`; return; }
   const v = visible();
   if (!v.length) {
-    feed.innerHTML = refs.length ? `<div class="empty"><b>Nothing found</b>Try another tab, month or search.</div>`
+    feed.innerHTML = tab === 'fav' && !q && !month ? `<div class="empty"><b>No favorites yet</b>Tap the heart on any reference to keep it here.</div>`
+      : refs.length ? `<div class="empty"><b>Nothing found</b>Try another tab, month or search.</div>`
       : `<div class="empty"><b>No references yet</b>${owner ? 'Paste a link anywhere on the page, or press N.' : 'Check back soon.'}</div>`;
     return;
   }
@@ -231,6 +237,8 @@ document.addEventListener('error', e => {
 /* ---------- details panel (DesignBookmark-style) ---------- */
 const ICON = {
   check: CHECK,
+  heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>',
+  arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',
   copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/></svg>'
@@ -600,20 +608,27 @@ $('#menu').addEventListener('click', e => {
   if (a.dataset.act === 'signout') { LS.set('refs.token', null); token = ''; owner = false; applyOwnerUI(); toast('Signed out'); load(); }
 });
 $('#feed').addEventListener('click', async e => {
-  const op = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-copy]'), tg = e.target.closest('[data-tag]');
+  const op = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-copy]'), tg = e.target.closest('[data-tag]'), fv = e.target.closest('[data-fav]');
+  if (fv) { e.preventDefault(); toggleFav(fv.dataset.fav); return; }
   if (op && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(op.dataset.open); return; }
   const cardEl = e.target.closest('.card');
-  if (cardEl && !e.target.closest('.acts, [data-tag], [data-edit], [data-copy], a[target]')) { openPanel(cardEl.dataset.id); return; }
+  if (cardEl && !e.target.closest('.acts, .go, [data-tag], [data-edit], [data-copy], a[target]')) { openPanel(cardEl.dataset.id); return; }
   if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
   if (cp) { const r = refs.find(x => x.id === cp.dataset.copy); try { await navigator.clipboard.writeText(r.url); toast('Link copied'); } catch (err) { toast(r.url, 4000); } }
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
+function toggleFav(id) {
+  const on = !favs.has(id); on ? favs.add(id) : favs.delete(id); saveFavs();
+  if (tab === 'fav') { render(); return; }
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); b.title = b.getAttribute('aria-label'); b.parentElement.classList.toggle('has-fav', on); });
+  renderBar();
+}
 $('#feed').addEventListener('contextmenu', e => {
   const c = e.target.closest('.card'); if (!c) return;
   const r = refs.find(x => x.id === c.dataset.id); if (!r) return;
   e.preventDefault(); cardMenu(r, e.clientX, e.clientY);
 });
-const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] ? h : 'all'; stack = ''; render(); };
+const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] || h === 'fav' ? h : 'all'; stack = ''; render(); };
 window.addEventListener('hashchange', fromHash);
 window.addEventListener('resize', () => placeInd(false));
 new ResizeObserver(() => document.documentElement.style.setProperty('--hh', $('#hdr').offsetHeight + 'px')).observe($('#hdr'));
