@@ -30,7 +30,8 @@ const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.
 const mkey = t => dkey(t).slice(0, 7);
 const dayLabel = t => { const now = new Date(), k = dkey(t); if (k === dkey(now)) return 'Today'; if (k === dkey(now - 864e5)) return 'Yesterday'; const d = new Date(t); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(d.getFullYear() !== now.getFullYear() ? { year: 'numeric' } : {}) }); };
 const timeLabel = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-const fav = h => 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(h) + '&sz=64';
+const fav = h => 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=64&url=' + encodeURIComponent('https://' + h);
+const fav2 = h => 'https://icons.duckduckgo.com/ip3/' + encodeURIComponent(h) + '.ico';
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, '')), c => c.charCodeAt(0)));
@@ -183,7 +184,7 @@ function card(r, i) {
       <button class="fv${f ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${f}" aria-label="${f ? 'Remove from favorites' : 'Add to favorites'}" title="${f ? 'Remove from favorites' : 'Add to favorites'}">${ICON.heart}</button>
     </div>
     <div class="meta">
-      <img class="fi" src="${esc(fav(h))}" alt="" loading="lazy">
+      <img class="fi" src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="" loading="lazy">
       <div class="mt">
         <a class="ttl" href="?r=${esc(r.id)}" data-open="${esc(r.id)}">${esc(t)}</a>
         <p class="desc">${esc(r.note || r.description || h)}</p>
