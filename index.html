@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111'/%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -30,6 +30,22 @@
       </div>
     </div>
   </div>
+</header>
+
+<section class="hero" id="hero">
+  <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="eyebrow">refs. — a curated design library by Nikita Yukhnovich</p>
+    <h1 class="h-title">Design references <span class="h-ava" id="heroAva" aria-hidden="true"></span> worth coming back&nbsp;to.</h1>
+    <p class="h-stats" id="heroStats">&nbsp;</p>
+    <div class="h-cta">
+      <button class="btn primary lg" id="getPro" type="button">Get Pro</button>
+      <button class="btn lg" id="browse" type="button">Browse refs <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<div class="hdr2" id="hdr2">
   <div class="wrap bar">
     <nav class="tabs" id="tabs" role="tablist" aria-label="Types"><span class="ind" id="ind"></span></nav>
     <div class="tools">
@@ -40,10 +56,9 @@
     </div>
   </div>
   <div class="wrap stacks" id="stacks" hidden></div>
-</header>
+</div>
 
 <main class="wrap" id="main">
-  <h1 class="sr">Design references</h1>
   <div id="feed"></div>
 </main>
 
@@ -119,7 +134,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <datalist id="stackList"><option>React</option><option>CSS</option><option>GSAP</option><option>Framer Motion</option><option>Three.js</option><option>WebGL</option><option>Vue</option><option>Svelte</option><option>SwiftUI</option><option>Tailwind</option><option>Rive</option><option>Lottie</option><option>JS</option></datalist>
-<script src="classify.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="classify.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

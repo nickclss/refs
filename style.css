@@ -472,3 +472,31 @@ kbd{font-size:12px;line-height:18px;border-radius:6px;min-width:20px}
   .desc{display:-webkit-box}
   .seg{padding:0 14px}
 }
+
+/* ===== v8: hero + split sticky header ===== */
+.hdr{border-bottom:0}
+.hdr2{position:sticky;top:var(--th,68px);z-index:29;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.hero-fx{position:absolute;inset:0;pointer-events:none}
+.hero-in{position:relative;display:grid;justify-items:center;text-align:center;padding-block:96px 88px}
+.eyebrow{margin:0 0 20px;font-size:14px;line-height:20px;color:var(--ink3);background:rgba(255,255,255,.7);border-radius:99px;padding:2px 10px}
+.h-title{margin:0;max-width:980px;font-size:clamp(40px,6.2vw,80px);line-height:1.04;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+.h-ava{display:inline-flex;vertical-align:middle;margin:-.12em .08em 0;height:.86em}
+.h-ava img{width:.86em;height:.86em;border-radius:50%;background:#fff;object-fit:contain;padding:.13em;box-shadow:0 0 0 .05em #fff,0 0 0 calc(.05em + 1px) var(--line2),0 4px 12px -4px rgba(0,0,0,.18)}
+.h-ava img+img{margin-left:-.26em}
+.h-ava img:nth-child(1){transform:rotate(-6deg)}.h-ava img:nth-child(3){transform:rotate(6deg)}
+.h-stats{margin:28px 0 0;max-width:620px;font-size:19px;line-height:28px;color:var(--ink3);text-wrap:balance}
+.h-stats b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.h-cta{display:flex;gap:10px;margin-top:36px}
+.btn.lg{height:52px;padding:0 24px;font-size:16px}
+.btn.lg:not(.primary){background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--line2);backdrop-filter:blur(8px)}
+.btn.lg:not(.primary):hover{background:#fff}
+.day:first-child{margin-top:28px}
+@media(max-width:700px){
+  .hero-in{padding-block:56px 52px}
+  .eyebrow{font-size:13px;margin-bottom:16px}
+  .h-stats{font-size:16px;line-height:24px;margin-top:20px}
+  .h-cta{margin-top:28px}
+  .btn.lg{height:48px;padding:0 20px;font-size:15px}
+  .btn.primary.lg{width:auto}
+}

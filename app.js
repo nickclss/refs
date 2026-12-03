@@ -157,6 +157,7 @@ function renderBar() {
   const st = $('#stacks'); st.hidden = tab !== 'code' || !stacks.length;
   st.innerHTML = ['', ...stacks].map(s => `<button class="sc" data-stack="${esc(s)}" aria-pressed="${s === stack}">${esc(s || 'All stacks')}</button>`).join('');
   $('#missN').textContent = refs.filter(r => !r.thumb).length || '';
+  renderHero(c);
 }
 // Segmented-control thumb (after Bluma Segmented): the leading edge stretches to the new tab, then the trailing edge catches up
 let indPos = null, lastTab = null;
@@ -633,7 +634,8 @@ $('#feed').addEventListener('contextmenu', e => {
 const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] || h === 'fav' ? h : 'all'; stack = ''; render(); };
 window.addEventListener('hashchange', fromHash);
 window.addEventListener('resize', () => placeInd(false));
-new ResizeObserver(() => document.documentElement.style.setProperty('--hh', $('#hdr').offsetHeight + 'px')).observe($('#hdr'));
+{ const setH = () => { const a = $('#hdr').offsetHeight, b = $('#hdr2').offsetHeight; document.documentElement.style.setProperty('--th', a + 'px'); document.documentElement.style.setProperty('--hh', a + b + 'px'); };
+  const ro = new ResizeObserver(setH); ro.observe($('#hdr')); ro.observe($('#hdr2')); }
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
 document.addEventListener('keydown', e => {
   const open = !$('#ov').hidden;
@@ -683,6 +685,58 @@ document.addEventListener('paste', e => {
   inp.addEventListener('keydown', e => { if (e.key === 'Tab' && !inp.value && out.textContent) { e.preventDefault(); inp.value = phrases()[i % phrases().length]; q = inp.value; render(); sync(); } });
   setTimeout(tick, 900);
 }
+
+/* ---------- hero ---------- */
+const HERO_AVA = ['godly.design', 'refero.design', 'lucide.dev'];
+$('#heroAva').innerHTML = HERO_AVA.map(h => `<img src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="">`).join('');
+function renderHero(c) {
+  if (!loaded) return;
+  const cats = TYPES.filter(([k]) => c[k]).length, mk = mkey(Date.now()), fresh = refs.filter(r => mkey(r.createdAt) === mk).length;
+  $('#heroStats').innerHTML = `<b>${refs.length}</b> hand-picked references across <b>${cats}</b> categories, <b>${fresh}</b> added this month.`;
+}
+$('#getPro').addEventListener('click', () => toast('Pro is coming soon'));
+$('#browse').addEventListener('click', () => { const y = $('#hdr2').getBoundingClientRect().top + scrollY - $('#hdr').offsetHeight; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+// ASCII field behind the hero: drifting noise drawn as glyphs, quiet in the middle where the text sits
+(() => {
+  const cv = $('#heroFx'), x = cv.getContext('2d'), hero = $('#hero');
+  const RAMP = ' ..··::-+=*', WORD = 'REFS.', CW = 9, CH = 15;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, cols = 0, rows = 0, dpr = 1, on = true, raf = 0, last = 0, mx = -1e4, my = -1e4;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cols = Math.ceil(W / CW); rows = Math.ceil(H / CH);
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.font = '500 11px ui-monospace, SFMono-Regular, Menlo, monospace'; x.textBaseline = 'top';
+  }
+  function field(c, r, t) {
+    const u = c / cols, v = r / rows;
+    let n = Math.sin(u * 7.1 + t * .35) * .5 + Math.sin(v * 5.3 - t * .28 + u * 3.2) * .5 + Math.sin((u + v) * 9.7 + t * .5) * .35;
+    n = n * .38 + .5;
+    const sweep = (u - .1) + (1 - v) * .55 - .55;                       // denser towards the bottom-right, like a dune
+    n += Math.max(0, sweep) * .7 - Math.max(0, -sweep) * .55;
+    const dx = (u - .5) / .36, dy = (v - .42) / .34, core = Math.exp(-(dx * dx + dy * dy) * 1.4);   // calm zone behind the copy
+    n *= 1 - core * .92;
+    const px = c * CW - mx, py = r * CH - my; n += Math.exp(-(px * px + py * py) / 9000) * .55;  // pointer glow
+    return Math.min(1, Math.max(0, n));
+  }
+  function draw(ts) {
+    const t = ts / 1000; x.clearRect(0, 0, W, H);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const n = field(c, r, t); if (n < .18) continue;
+      const ch = n > .86 ? WORD[(c + r * 3) % WORD.length] : RAMP[Math.min(RAMP.length - 1, Math.floor(n * RAMP.length))];
+      if (ch === ' ') continue;
+      x.fillStyle = `rgba(17,17,20,${(.06 + n * .3).toFixed(3)})`; x.fillText(ch, c * CW, r * CH);
+    }
+  }
+  function loop(ts) { raf = 0; if (!on) return; if (ts - last > 50) { last = ts; draw(ts); } raf = requestAnimationFrame(loop); }
+  const start = () => { if (still) { draw(4000); return; } if (!raf) raf = requestAnimationFrame(loop); };
+  size(); start();
+  new ResizeObserver(() => { size(); if (still) draw(4000); }).observe(hero);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) start(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on) start(); });
+  hero.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; });
+  hero.addEventListener('pointerleave', () => { mx = my = -1e4; });
+})();
 
 /* ---------- start ---------- */
 fromHash();
