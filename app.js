@@ -18,9 +18,17 @@ let token = LS.get('refs.token') || '';
 let refs = [], fileSha = null, loaded = false, owner = false;
 let tab = 'all', stack = '', q = '', sort = 'desc', month = '';
 const localThumbs = new Map();
-// guests see the first GUEST_LIMIT cards, then the sign-up gate. Signed-in visitors see everything until Pro exists.
-const GUEST_LIMIT = 12, Account = window.Account;
+// guests see about GUEST_LIMIT cards (rounded up to a full row), then the sign-up gate. Signed-in visitors see everything until Pro exists.
+const GUEST_LIMIT = 50, Account = window.Account;
 let view = '';                                                     // '' library, 'favorites' or 'mine' (the personal account)
+// Library order: links added after the curation date (newest first), hand-picked niche finds (refs.json "rank"), the rest by date, household names last
+const FRESH_SINCE = Date.UTC(2026, 11, 15);
+const KNOWN = ['behance.net', 'dribbble.com', 'awwwards.com', 'land-book.com', 'lapa.ninja', 'mobbin.com', 'refero.design', 'godly.design', 'pinterest.com', 'figma.com', 'framer.com', 'webflow.com', 'freepik.com',
+  'are.na', 'savee.it', 'savee.com', 'siteinspire.com', 'onepagelove.com', 'landingfolio.com', 'saaslandingpage.com', 'saaspo.com', 'pageflows.com', 'screenlane.com', 'httpster.net', 'thefwa.com', 'reallygoodemails.com',
+  'abduzeedo.com', 'readymag.com', 'lucide.dev', 'iconscout.com', 'simpleicons.org', 'storyset.com', 'unblast.com', 'ls.graphics', 'untitledui.com', 'gsap.com', 'github.com', 'uxdesign.cc', 'uxcel.com', 'klingai.com',
+  'recraft.ai', 'ideogram.ai', 'pentagram.com', 'artlebedev.ru', 'artlebedev.com', 'yandex.ru', 'base.org', 'youtube.com', 'youtu.be', 'drive.google.com'];
+const known = u => { const h = host(u); return KNOWN.some(d => h === d || h.endsWith('.' + d)); };
+const place = r => known(r.url) ? 1e6 : r.rank || (r.createdAt >= FRESH_SINCE ? 0 : 1e5);
 const gated = () => !owner && !Account.user;
 const isFav = id => Account.user ? Account.favs.has(id) : visitFavs.has(id);
 const visitFavs = new Set(); let favHinted = false;                // until accounts are switched on, hearts live for this visit only
@@ -74,10 +82,10 @@ function clean(r) {
     url: norm(r.url), title: String(r.title || '').slice(0, 200), description: String(r.description || '').slice(0, 400),
     type: TL[r.type] ? r.type : 'other', stack: String(r.stack || '').slice(0, 40),
     tags: Array.isArray(r.tags) ? r.tags.map(x => String(x).slice(0, 32)).filter(Boolean).slice(0, 12) : [],
-    note: String(r.note || '').slice(0, 1000), thumb, image, createdAt: Number(r.createdAt) || Date.now()
+    note: String(r.note || '').slice(0, 1000), thumb, image, rank: Math.max(0, Math.floor(Number(r.rank)) || 0), createdAt: Number(r.createdAt) || Date.now()
   };
 }
-const store = r => { const o = { ...r }; for (const k of ['description', 'stack', 'note', 'thumb', 'image']) if (!o[k]) delete o[k]; if (!o.tags.length) delete o.tags; return o; };
+const store = r => { const o = { ...r }; for (const k of ['description', 'stack', 'note', 'thumb', 'image', 'rank']) if (!o[k]) delete o[k]; if (!o.tags.length) delete o.tags; return o; };
 
 /* ---------- GitHub ---------- */
 async function gh(path, opt = {}) {
@@ -144,9 +152,12 @@ function visible() {
   let v = source().filter(r => (tab === 'all' || r.type === tab) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
   if (s) v = v.filter(r => [r.title, r.url, r.description, r.note, r.stack, r.tags.join(' '), TL[r.type]].join(' ').toLowerCase().includes(s));
   if (view === 'favorites') return v.sort((a, b) => Account.favs.get(b.id) - Account.favs.get(a.id));
+  if (!view) { const at = new Map(v.map(r => [r, place(r)])); return v.sort((a, b) => at.get(a) - at.get(b) || b.createdAt - a.createdAt); }
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
-const shown = () => { const v = visible(); return gated() ? v.slice(0, GUEST_LIMIT) : v; };
+const shown = () => { const v = visible(); return gated() ? v.slice(0, guestCount()) : v; };
+const gridCols = () => innerWidth <= 700 ? 1 : Math.max(1, Math.floor(($('#feed').clientWidth + 24) / 364));   // mirrors .grid in style.css
+const guestCount = () => Math.ceil(GUEST_LIMIT / gridCols()) * gridCols();
 const prox = (u, w = 800) => 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&h=' + Math.round(w * .525) + '&fit=cover&a=top&output=webp&q=82';
 const ytId = u => { const m = String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ''; };
 function thumbSrc(r) {
@@ -225,9 +236,9 @@ function render() {
     document.dispatchEvent(new CustomEvent('feedrender', { detail: { more: all.length > v.length } }));
     return;
   }
-  const groups = []; let cur = null;
+  const groups = [];
   const today = dkey(Date.now());
-  v.forEach(r => { const k = dkey(r.createdAt) === today ? 'Today' : 'Earlier'; if (!cur || cur.k !== k) { cur = { k, items: [] }; groups.push(cur); } cur.items.push(r); });
+  for (const k of ['Today', 'Earlier']) { const items = v.filter(r => (dkey(r.createdAt) === today) === (k === 'Today')); if (items.length) groups.push({ k, items }); }
   let n = 0;
   feed.innerHTML = groups.map(g => `<section><div class="day"><span>${g.k}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
   document.dispatchEvent(new CustomEvent('feedrender', { detail: { more: false } }));
@@ -726,7 +737,8 @@ const fromHash = () => {
   render();
 };
 window.addEventListener('hashchange', fromHash);
-window.addEventListener('resize', () => placeInd(false));
+let lastCols = 0;
+window.addEventListener('resize', () => { placeInd(false); const c = gridCols(); if (c !== lastCols) { lastCols = c; if (loaded && gated()) render(); } });
 { const setH = () => { const a = $('#hdr').offsetHeight, b = $('#hdr2').offsetHeight; document.documentElement.style.setProperty('--th', a + 'px'); document.documentElement.style.setProperty('--hh', a + b + 'px'); };
   const ro = new ResizeObserver(setH); ro.observe($('#hdr')); ro.observe($('#hdr2')); }
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
