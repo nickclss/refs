@@ -52,9 +52,10 @@ def one(host):
     if not best or best[1] < MIN: return host, best[1] if best else 0
     best[0].resize((OUT, OUT), Image.LANCZOS).save(f'icons/{host}.webp', quality=90, method=6)
     return host, best[1]
+SKIP = {'youtube.com'}                  # white glyph on transparent: looks empty
 def host(u): return re.sub(r'^www\.', '', up.urlparse(u).hostname or '')
 os.makedirs('icons', exist_ok=True)
-hosts = sorted({host(r['url']) for r in json.load(open('refs.json'))} - {''})
+hosts = sorted({host(r['url']) for r in json.load(open('refs.json'))} - {''} - SKIP)
 todo = [h for h in hosts if not os.path.exists(f'icons/{h}.webp')]
 with cf.ThreadPoolExecutor(16) as ex: res = dict(ex.map(one, todo))
 have = [h for h in hosts if os.path.exists(f'icons/{h}.webp')]

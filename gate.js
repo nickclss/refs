@@ -1,8 +1,7 @@
 /* refs. — sign-up gate after the guest cards, with drifting, draggable service icons behind it */
 (() => {
-  const HOSTS = ['godly.design', 'refero.design', 'mobbin.com', 'lucide.dev', 'dribbble.com', 'behance.net', 'figma.com', 'framer.com',
-    'webflow.com', 'awwwards.com', 'land-book.com', 'lapa.ninja', 'httpster.net', 'siteinspire.com', 'cosmos.so', 'are.na',
-    'pinterest.com', 'savee.it', 'pentagram.com', 'cuberto.com', 'unsplash.com', 'fonts.google.com', 'spline.design', 'rive.app'];
+  // niche finds from the library, all with a crisp icon in icons/ (keep the count not divisible by 7, see layout)
+  const HOSTS = ['liquidglass.onemorethink.dev', 'motionsites.ai', 'hera.video', 'libraries.dev', 'bestdesignsonx.com', '21st.dev', 'florafauna.ai', 'endlesstools.io', 'spottedinprod.com', 'runeicons.com', 'twomuch.studio', 'wonder.so', 'scrn.gallery', 'rayon.design', 'reweb.so', 'littletroop.com', 'kittl.com', 'cpgd.xyz', 'dekks.app', 'quiver.ai', 'sethlukin.com', 'uiuxshowcase.com', 'displace.agency', 'nocodeshader.com', 'coolest.gallery', 'wannathis.one', 'gradientdeck.com'];
 
   const gate = document.createElement('section');
   gate.className = 'gate';
@@ -56,7 +55,7 @@
         el.className = 'gi';
         const op = [.55, .7, .85][Math.floor(rnd(k, 2) * 3)];
         el.style.setProperty('--op', op); el.style.setProperty('--z', 1); el.style.setProperty('--rot', '0deg'); el.style.setProperty('--blur', '0px');
-        el.innerHTML = `<div class="gi-in"><img src="${'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + encodeURIComponent('https://' + h)}" data-fb="${api.fav2(h)}" alt="" draggable="false"></div>`;
+        el.innerHTML = `<div class="gi-in"><img src="${api.fav(h)}" data-fb="${api.fav2(h)}" alt="" draggable="false"></div>`;
         box.appendChild(el);
         items.push({ el, bx: c * SX + (r % 2 ? SX / 2 : 0), by: r * SY });
       }

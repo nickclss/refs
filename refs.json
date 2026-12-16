@@ -390,13 +390,13 @@
   "id": "tg348",
   "url": "https://designbookmark.com/",
   "title": "DesignBookmark",
+  "description": "A tidy directory of 2,900+ design tools, websites and resources, with a section just for motion.",
   "type": "code",
   "tags": [
    "react",
    "animation",
    "components"
   ],
-  "note": "Designbookmark.com motion",
   "image": "https://designbookmark.com/opengraph-image.png?opengraph-image.24xbbcv7nq2a0.png",
   "createdAt": 1796058300000,
   "rank": 35
@@ -477,7 +477,7 @@
   "id": "tg000",
   "url": "https://stryds.com/",
   "title": "Stryds",
-  "description": "The social health app.",
+  "description": "A social health app with an expressive landing page.",
   "type": "sites",
   "image": "https://cdn.prod.website-files.com/664eea9e5a26d00faaa2716e/66abf1a7396e571a87dea156_open_graph.avif",
   "createdAt": 1704978010000
@@ -504,6 +504,7 @@
   "id": "tg003",
   "url": "https://dribbble.com/shots/22922657-Financial-Services-Website",
   "title": "Financial Services Website",
+  "description": "Website concept for a financial services company.",
   "type": "galleries",
   "tags": [
    "web"
@@ -526,7 +527,7 @@
  {
   "id": "tg005",
   "url": "https://astroshock.com/",
-  "title": "Astroshock • You Design, We Build",
+  "title": "Astroshock",
   "description": "From Barcelona to beyond, we’re crafting digital experiences by blending designer creativity with our development expertise",
   "type": "agencies",
   "image": "https://astroshock-site-en.s3.eu-central-1.amazonaws.com/about/w1200/homepage_20240614144652__885e182c.jpeg",
@@ -535,7 +536,7 @@
  {
   "id": "tg007",
   "url": "https://codebydennis.com/",
-  "title": "Dennis Snellenberg • Freelance Designer & Developer",
+  "title": "Dennis Snellenberg",
   "description": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
   "type": "sites",
   "image": "https://dennissnellenberg.com/media/site/89d468b455-1646837228/meta-image-dennis-snellenberg-860x540-crop-q72.jpg",
@@ -554,6 +555,7 @@
   "id": "tg009",
   "url": "https://eurecah.com/",
   "title": "Eurecah",
+  "description": "Creative agency with a bold site about cutting through the noise.",
   "type": "sites",
   "image": "https://cdn.prod.website-files.com/631e3ff2a6a75c84ede77991/65776f7be810b0847a069883_Eurecah-cover.png",
   "createdAt": 1708074631000
@@ -562,6 +564,7 @@
   "id": "tg011",
   "url": "https://uni.agency/",
   "title": "Uni Agency",
+  "description": "AI-powered studio for 3D, UX/UI, digital products and branding.",
   "type": "agencies",
   "image": "https://uni.agency/_site/og-default.jpg",
   "createdAt": 1708074631000
@@ -570,6 +573,7 @@
   "id": "tg012",
   "url": "https://findyourvana.com/",
   "title": "Find Your VANA",
+  "description": "Immersive app that blends breathwork, meditation and music.",
   "type": "sites",
   "image": "https://images.prismic.io/vana/3922366a-a5cc-430c-8516-6cf047ff4eb9_VANA+Main+Website+OG.png?auto=compress,format&rect=0,0,2400,1260&w=2400&h=1260",
   "createdAt": 1708074631000
@@ -578,6 +582,7 @@
   "id": "tg013",
   "url": "https://changers.studio/",
   "title": "Changers",
+  "description": "Award-winning studio making emotionally driven websites and brand identities.",
   "type": "sites",
   "image": "https://changers.studio/assets/404f7c901b14906334e0.png",
   "createdAt": 1708074631000
@@ -586,6 +591,7 @@
   "id": "tg014",
   "url": "https://digitalists.at/",
   "title": "digitalists",
+  "description": "Vienna agency for branding, WordPress sites and online shops.",
   "type": "sites",
   "image": "https://digitalists.at/wp-content/uploads/2026/03/digitalists-sharing-image.jpg",
   "createdAt": 1708074631000
@@ -606,7 +612,7 @@
   "id": "tg016",
   "url": "https://nehahattangdi.com/",
   "title": "Neha Hattangdi",
-  "description": "Work 2026",
+  "description": "Portfolio of Neha Hattangdi, with selected work from 2026.",
   "type": "sites",
   "image": "https://c-p.rmcdn.net/5c316e747cc02d69a1cc7e21/4373343/Screenshot-39f5ec60-d1d7-44da-9cc0-97807fd3d3d4_readyscr_1024.jpg",
   "createdAt": 1708074631000
@@ -615,6 +621,7 @@
   "id": "tg017",
   "url": "https://nn-swinton.world/",
   "title": "NN Swinton type family",
+  "description": "Specimen site for a Swiss-made typeface inspired by early American grotesques.",
   "type": "sites",
   "image": "https://c-p.rmcdn.net/5b05c2abe7b5550072739726/4251741/Screenshot-288d1562-cfb3-4121-a075-a9c9f480020a_readyscr_1024.jpg",
   "createdAt": 1708074631000
@@ -623,6 +630,7 @@
   "id": "tg019",
   "url": "https://jessicamillearchitecte.com/",
   "title": "Jessica Mille",
+  "description": "Site of an architect who puts craftsmanship at the heart of every project.",
   "type": "sites",
   "image": "https://jessicamillearchitecte.com/images/default-share.jpg",
   "createdAt": 1708074631000
@@ -652,6 +660,7 @@
   "id": "tg026",
   "url": "https://driftime.com/",
   "title": "Driftime",
+  "description": "Impact-first strategy and creative partner with a focus on policy-related work.",
   "type": "sites",
   "image": "https://cdn.sanity.io/images/ai4peca6/production/6c578443d4ca36339e6fa10158a9420673a4497c-2400x1260.png?w=1200&h=630&fm=webp&fit=crop",
   "createdAt": 1711370183000
@@ -660,7 +669,7 @@
   "id": "tg027",
   "url": "https://senyafanasyev.com/",
   "title": "Senya Afanasyev",
-  "description": "Portfolio",
+  "description": "Personal portfolio of designer Senya Afanasyev.",
   "type": "portfolios",
   "tags": [
    "portfolio"
@@ -671,7 +680,7 @@
  {
   "id": "tg029",
   "url": "https://resonant-link.com/",
-  "title": "Power Medical Devices, Electric Vehicles, and Phones",
+  "title": "Resonant Link",
   "description": "Breakthrough wireless power with 5x higher performance for faster charging, easier alignment, and higher efficiency.",
   "type": "sites",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://resonant-link.com/",
@@ -698,7 +707,7 @@
  {
   "id": "tg032",
   "url": "https://go-electra.com/",
-  "title": "Fast charging stations and a revolutionary experience",
+  "title": "Electra",
   "description": "Locate our Electra charging stations and charge your electric vehicle in a flash. Easy-to-use, reliable “Superchargers”.",
   "type": "sites",
   "image": "https://a.storyblok.com/f/236077/1920x1080/cb80b74752/thumbnail-rebranding-blog-article.jpg/m/1200x627/smart",
@@ -707,7 +716,7 @@
  {
   "id": "tg033",
   "url": "https://kinetic.auto/",
-  "title": "Effortless modern vehicle repair",
+  "title": "Kinetic",
   "description": "Effortless modern vehicle repair. Service electric and autonomous vehicles at scale with effortless speed and precision using our all-in-one, in-the-box…",
   "type": "sites",
   "image": "https://unruly-galah.transforms.svdcdn.com/production/Kinetic-SEO.jpg?w=1200&h=630&q=82&auto=format&fit=crop&dm=1696520159&s=2b73ea19dd93cfbd0b2b1d38b1de52c5",
@@ -735,6 +744,7 @@
   "id": "tg037",
   "url": "https://brainsave.ai/",
   "title": "Brainsave",
+  "description": "A service for capturing, preserving and revisiting personal memories.",
   "type": "sites",
   "image": "https://brainsave.ai/images/social-share.jpg",
   "createdAt": 1713258030000
@@ -742,7 +752,8 @@
  {
   "id": "tg039",
   "url": "https://integrated-reasoning.com/",
-  "title": "Integrated-reasoning",
+  "title": "Integrated Reasoning",
+  "description": "Deep-tech company building ultra-fast processors for NP-complete problems.",
   "type": "sites",
   "image": "https://cdn.sanity.io/images/vf9pp78d/production/2cb34ec4f2f48670233a58c3404c857155cbc3d2-1200x630.jpg",
   "createdAt": 1713258030000
@@ -751,6 +762,7 @@
   "id": "tg040",
   "url": "https://sturdy.co/",
   "title": "STURDY",
+  "description": "A creative house making visual stories meant to evoke feeling.",
   "type": "sites",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://sturdy.co/",
   "createdAt": 1713258030000
@@ -759,6 +771,7 @@
   "id": "tg041",
   "url": "https://theboncollectif.com/",
   "title": "The Bon Collectif",
+  "description": "A global network of iconic independent publishers.",
   "type": "sites",
   "image": "https://theboncollectif.com/og.png",
   "createdAt": 1713258030000
@@ -766,7 +779,8 @@
  {
   "id": "tg043",
   "url": "https://fabric.vc/",
-  "title": "Fabric.vc",
+  "title": "Fabric Ventures",
+  "description": "Thesis-driven venture firm backing robotics, AI, fintech and Web3 from day one.",
   "type": "sites",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://fabric.vc/",
   "createdAt": 1713258030000
@@ -797,8 +811,8 @@
   "id": "tg049",
   "url": "https://found.byspotify.com/",
   "title": "Made to Be Found — Spotify for Artists",
+  "description": "A Spotify for Artists campaign site about getting your music discovered.",
   "type": "sites",
-  "note": "1) 2)",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://found.byspotify.com/",
   "createdAt": 1715867505000
  },
@@ -818,8 +832,8 @@
  {
   "id": "tg051",
   "url": "https://dekks.app/",
-  "title": "Magic as a Service™",
-  "description": "Magic as a Service™ is a creative-engineering company, delivering digital products and services that equip others to build cutting-edge experiences.",
+  "title": "Dekks",
+  "description": "A creative engineering company that calls its work Magic as a Service™.",
   "type": "agencies",
   "image": "https://maas.nbg1.your-objectstorage.com/251113-maas-brand-maskot-1200x630.jpg",
   "createdAt": 1716408051000,
@@ -875,6 +889,7 @@
   "id": "tg057",
   "url": "https://figma.com/design/EqIlc9pQwSv6fO1TBq2qgJ/Free-Brutalist-icons---Sharp-icon-set-(Community)",
   "title": "Free Brutalist icons",
+  "description": "Free set of sharp, brutalist icons for Figma.",
   "type": "icons",
   "tags": [
    "free"
@@ -886,6 +901,7 @@
   "id": "tg058",
   "url": "https://figma.com/design/4S1HRyU0n5IQl0bzZCw7Ko/Free-Crypto-Blockchain-web3-Glass-Icon-Set-%7C-Glassmorphism-%7C-3D-By-Coral-Lab-%F0%9F%AA%B8-(Community)",
   "title": "Crypto & Web3 Glass Icon Set",
+  "description": "Free 3D glass icons on crypto and web3 themes, for Figma.",
   "type": "icons",
   "image": "https://www.figma.com/file/4S1HRyU0n5IQl0bzZCw7Ko/thumbnail?ver=thumbnails/31668ba2-962b-4cb1-be52-8ff20971b066",
   "createdAt": 1721334787000
@@ -907,6 +923,7 @@
   "id": "tg060",
   "url": "https://untitledui.com/",
   "title": "Untitled UI",
+  "description": "The largest Figma UI kit, with a matching React component library.",
   "type": "systems",
   "tags": [
    "figma"
@@ -918,6 +935,7 @@
   "id": "tg061",
   "url": "https://useblank.design/",
   "title": "Blank",
+  "description": "Open-source React components for shadcn: monochrome by default, branded with one CSS variable.",
   "type": "systems",
   "image": "https://useblank.design/opengraph-image.png?opengraph-image.0cxv1sh8_.rq0.png?dpl=dpl_FAWxdr5pC3vNgSTDCM14UNoRwtwz",
   "createdAt": 1725814605000
@@ -926,6 +944,7 @@
   "id": "tg112",
   "url": "https://nicelydone.club/",
   "title": "Nicelydone",
+  "description": "Real SaaS screens, UI components and user flows, curated for research.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://nicelydone.club/",
   "createdAt": 1728642999000
@@ -934,6 +953,7 @@
   "id": "tg064",
   "url": "https://saaspo.com/",
   "title": "Saaspo",
+  "description": "Curated gallery of SaaS landing pages and page sections.",
   "type": "galleries",
   "image": "https://images.saaspo.com/site/saaspo-og.jpg",
   "createdAt": 1728642999000
@@ -942,6 +962,7 @@
   "id": "tg065",
   "url": "https://landing.gallery/",
   "title": "Landing Gallery",
+  "description": "Nearly 2,000 real landing pages from brands and startups.",
   "type": "galleries",
   "tags": [
    "landing"
@@ -953,6 +974,7 @@
   "id": "tg066",
   "url": "https://maxibestof.one/",
   "title": "Maxibestof",
+  "description": "Curated gallery of standout websites.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://maxibestof.one/",
   "createdAt": 1728642999000
@@ -961,6 +983,7 @@
   "id": "tg067",
   "url": "https://storyset.com/",
   "title": "Storyset",
+  "description": "Free illustrations you can recolor and animate online.",
   "type": "other",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://storyset.com/",
   "createdAt": 1728642999000
@@ -969,6 +992,7 @@
   "id": "tg068",
   "url": "https://iconscout.com/",
   "title": "IconScout",
+  "description": "Huge library of 3D assets, Lottie animations, SVG icons and illustrations.",
   "type": "icons",
   "image": "https://static.iconscout.com/img/homepage.fba9c6a.png",
   "createdAt": 1728642999000
@@ -977,6 +1001,7 @@
   "id": "tg069",
   "url": "https://land-book.com/",
   "title": "Land-book",
+  "description": "Hand-picked website design gallery, updated daily.",
   "type": "galleries",
   "tags": [
    "landing"
@@ -988,6 +1013,7 @@
   "id": "tg070",
   "url": "https://onepagelove.com/",
   "title": "One Page Love",
+  "description": "Hand-picked one-page websites, sections and templates since 2008.",
   "type": "galleries",
   "tags": [
    "landing"
@@ -998,7 +1024,8 @@
  {
   "id": "tg071",
   "url": "https://lapa.ninja/",
-  "title": "lapa.ninja",
+  "title": "Lapa Ninja",
+  "description": "Long-running gallery of landing page inspiration.",
   "type": "galleries",
   "tags": [
    "landing"
@@ -1009,7 +1036,7 @@
  {
   "id": "tg072",
   "url": "https://niceverynice.com/",
-  "title": "Nice, Very Nice: free image, PDF and GIF tools",
+  "title": "Nice, Very Nice",
   "description": "Free image, PDF and GIF tools that run in your browser. Convert images and PDFs, compress an image to an exact size and make GIFs. Files stay on your device.",
   "type": "galleries",
   "tags": [
@@ -1034,6 +1061,7 @@
   "id": "tg074",
   "url": "https://saaslandingpage.com/",
   "title": "SaaS Landing Page",
+  "description": "The best landing pages from top SaaS companies.",
   "type": "galleries",
   "tags": [
    "landing",
@@ -1047,6 +1075,7 @@
   "id": "tg075",
   "url": "https://landingfolio.com/",
   "title": "Landingfolio",
+  "description": "Landing page designs, templates and components in one place.",
   "type": "galleries",
   "tags": [
    "landing"
@@ -1057,7 +1086,8 @@
  {
   "id": "tg076",
   "url": "https://pagecollective.com/",
-  "title": "Pagecollective",
+  "title": "Page Collective",
+  "description": "Curated gallery of web page designs.",
   "type": "galleries",
   "tags": [
    "landing"
@@ -1082,6 +1112,7 @@
   "id": "tg080",
   "url": "https://darkmodedesign.com/",
   "title": "Dark Mode Design",
+  "description": "Beautifully designed dark mode websites, hand-picked.",
   "type": "galleries",
   "tags": [
    "web",
@@ -1094,6 +1125,7 @@
   "id": "tg081",
   "url": "https://siteinspire.com/",
   "title": "Siteinspire",
+  "description": "Long-running showcase of fine web design, easy to filter by style and type.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1105,6 +1137,7 @@
   "id": "tg082",
   "url": "https://httpster.net/",
   "title": "Httpster",
+  "description": "A gallery of websites with character.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1115,7 +1148,8 @@
  {
   "id": "tg083",
   "url": "https://landing.love/",
-  "title": "Landing",
+  "title": "Landing Love",
+  "description": "Landing page gallery with a focus on animation.",
   "type": "galleries",
   "tags": [
    "web",
@@ -1128,7 +1162,7 @@
   "id": "tg084",
   "url": "https://straightline.jp/",
   "title": "Straightline",
-  "description": "straightlineは、インターネット上に安心できる「居場所」をつくることをライフワークとするフリーランスのWebデザイナーです。1998年より、Webコミュニティの企画・開発・運営を個人で行ってきました。企業では難しい表現や構造も、個人だからこそできる形で、人の孤独や不安に寄り添えるWeb体験を探求しています。",
+  "description": "Japanese freelance web designer, building online communities since 1998.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1140,6 +1174,7 @@
   "id": "tg085",
   "url": "https://godly.design/",
   "title": "Godly",
+  "description": "Curated gallery of the best web, app, UI and visual design work on the internet.",
   "type": "galleries",
   "tags": [
    "web",
@@ -1147,13 +1182,13 @@
    "inspiration"
   ],
   "image": "https://godly.design/homepage-og.webp",
-  "createdAt": 1796299414726,
-  "description": "Curated gallery of the best web, app, UI and visual design work on the internet."
+  "createdAt": 1796299414726
  },
  {
   "id": "tg087",
   "url": "https://loadmo.re/",
   "title": "loadmo.re",
+  "description": "Archive of distinctive mobile websites and odd digital experiences, curated by Kim Boutin.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1178,6 +1213,7 @@
   "id": "tg091",
   "url": "https://minimal.gallery/",
   "title": "Minimal Gallery",
+  "description": "Hand-picked minimal design, curated daily.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1189,6 +1225,7 @@
   "id": "tg167",
   "url": "https://framer.com/",
   "title": "Framer",
+  "description": "Free website builder with a design agent that takes you from idea to launch.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1200,6 +1237,7 @@
   "id": "tg093",
   "url": "https://thefwa.com/",
   "title": "The FWA",
+  "description": "Digital design awards since 2000, judged by an independent jury.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1211,6 +1249,7 @@
   "id": "tg094",
   "url": "https://the-responsive.com/",
   "title": "The Responsive",
+  "description": "Gallery of the finest responsive websites.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1222,6 +1261,7 @@
   "id": "tg095",
   "url": "https://awwwards.com/",
   "title": "Awwwards",
+  "description": "The best-known awards for web design and development.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1233,6 +1273,7 @@
   "id": "tg097",
   "url": "https://admiretheweb.com/",
   "title": "Admire The Web",
+  "description": "Daily inspiration with a taste for minimal, clean and responsive sites.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1244,6 +1285,7 @@
   "id": "tg098",
   "url": "https://bestwebsite.gallery/",
   "title": "Best Website Gallery",
+  "description": "Beautiful websites, hand-picked since 2008.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1255,6 +1297,7 @@
   "id": "tg099",
   "url": "https://ecomm.design/",
   "title": "Ecomm.Design",
+  "description": "E-commerce store designs across many different verticals.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1266,6 +1309,7 @@
   "id": "tg100",
   "url": "https://brutalistwebsites.com/",
   "title": "Brutalist Websites",
+  "description": "Raw, rule-breaking websites and the people behind them.",
   "type": "galleries",
   "tags": [
    "web"
@@ -1288,7 +1332,8 @@
  {
   "id": "tg103",
   "url": "https://scrnshts.club/",
-  "title": "Scrnshts (ScreensDesign)",
+  "title": "Scrnshts",
+  "description": "App Store screenshots from top iOS apps, now part of ScreensDesign.",
   "type": "galleries",
   "tags": [
    "mobile"
@@ -1299,7 +1344,7 @@
  {
   "id": "tg104",
   "url": "https://uisources.com/",
-  "title": "ScreensDesign: App Design Library & AI Screen Generator",
+  "title": "ScreensDesign",
   "description": "Research real iOS app screens, onboarding flows, paywalls, and revenue-backed patterns, then generate app screens from proven mobile design examples.",
   "type": "galleries",
   "tags": [
@@ -1312,6 +1357,7 @@
   "id": "tg106",
   "url": "https://screenlane.com/",
   "title": "Screenlane",
+  "description": "Gallery of mobile and web UI screens and flows.",
   "type": "galleries",
   "tags": [
    "mobile"
@@ -1322,7 +1368,8 @@
  {
   "id": "tg107",
   "url": "https://pageflows.com/",
-  "title": "Pageflows",
+  "title": "Page Flows",
+  "description": "Recorded user flows from well-known products.",
   "type": "galleries",
   "tags": [
    "mobile"
@@ -1334,6 +1381,7 @@
   "id": "tg108",
   "url": "https://laudableapps.com/",
   "title": "LaudableApps",
+  "description": "A collection of beautiful iOS apps.",
   "type": "galleries",
   "tags": [
    "mobile"
@@ -1345,6 +1393,7 @@
   "id": "tg109",
   "url": "https://designvault.io/",
   "title": "Design Vault",
+  "description": "Real iOS screens, onboarding flows and paywalls, now part of ScreensDesign.",
   "type": "galleries",
   "tags": [
    "mobile"
@@ -1355,7 +1404,7 @@
  {
   "id": "tg110",
   "url": "https://adapty.io/",
-  "title": "The Best Solution to Grow Mobile In-App Purchases",
+  "title": "Adapty",
   "description": "The all-in-one service for in-app subscriptions. Develop, optimize and grow apps with iOS, Android, React Native, Flutter, Unity and Web support.",
   "type": "galleries",
   "tags": [
@@ -1368,6 +1417,7 @@
   "id": "tg111",
   "url": "https://paywallscreens.com/",
   "title": "Paywall Screens",
+  "description": "12,000+ mobile paywall examples for studying what converts.",
   "type": "galleries",
   "tags": [
    "mobile"
@@ -1393,6 +1443,7 @@
   "id": "tg118",
   "url": "https://worldbranddesign.com/",
   "title": "World Brand Design Society",
+  "description": "Global community for brand identity, packaging and creative work.",
   "type": "galleries",
   "tags": [
    "branding"
@@ -1404,6 +1455,7 @@
   "id": "tg120",
   "url": "https://the-brandidentity.com/",
   "title": "The Brand Identity",
+  "description": "Case studies and interviews from the best of brand and graphic design.",
   "type": "galleries",
   "tags": [
    "branding"
@@ -1415,6 +1467,7 @@
   "id": "tg121",
   "url": "https://visualjournal.it/",
   "title": "Visual Journal",
+  "description": "The best in branding, editorial and graphic design.",
   "type": "galleries",
   "tags": [
    "branding"
@@ -1426,6 +1479,7 @@
   "id": "tg123",
   "url": "https://ogimage.gallery/",
   "title": "OGimage.gallery",
+  "description": "Hand-picked Open Graph images from apps, websites and portfolios, with animated previews.",
   "type": "galleries",
   "tags": [
    "graphics"
@@ -1450,6 +1504,7 @@
   "id": "tg128",
   "url": "https://fuse.kiwi/",
   "title": "Fuse.kiwi",
+  "description": "A guide to the creative web: illustration, art, 3D, type, music and reading.",
   "type": "galleries",
   "tags": [
    "misc"
@@ -1461,6 +1516,7 @@
   "id": "tg129",
   "url": "https://cpgd.xyz/",
   "title": "CPGD",
+  "description": "Curated directory of independent consumer brands, agencies and investors. Great for packaging ideas.",
   "type": "galleries",
   "tags": [
    "misc"
@@ -1473,6 +1529,7 @@
   "id": "tg130",
   "url": "https://dannpetty.com/",
   "title": "Dann Petty",
+  "description": "Founding product designer at QuiverAI, with 25+ years of work for Google, Meta and Airbnb.",
   "type": "portfolios",
   "tags": [
    "misc"
@@ -1484,6 +1541,7 @@
   "id": "tg131",
   "url": "https://reallygoodemails.com/",
   "title": "Really Good Emails",
+  "description": "19,000+ curated emails to learn from before your next campaign.",
   "type": "galleries",
   "tags": [
    "misc"
@@ -1519,6 +1577,7 @@
   "id": "tg138",
   "url": "https://savee.it/",
   "title": "Savee",
+  "description": "Visual inspiration chosen by designers, saved into your own boards.",
   "type": "galleries",
   "tags": [
    "misc"
@@ -1530,6 +1589,7 @@
   "id": "tg139",
   "url": "https://are.na/",
   "title": "Are.na",
+  "description": "A quiet place to connect ideas and build knowledge.",
   "type": "galleries",
   "tags": [
    "misc"
@@ -1541,6 +1601,7 @@
   "id": "tg140",
   "url": "https://why.design/",
   "title": "Why? Design",
+  "description": "Asks the question that separates style from substance: why this font, format or image?",
   "type": "galleries",
   "tags": [
    "misc"
@@ -1552,6 +1613,7 @@
   "id": "tg141",
   "url": "https://ilovecreatives.com/",
   "title": "ilovecreatives",
+  "description": "Digital trade school and community for multi-skilled creatives.",
   "type": "galleries",
   "tags": [
    "misc"
@@ -1563,6 +1625,7 @@
   "id": "tg143",
   "url": "https://simpleicons.org/",
   "title": "Simple Icons",
+  "description": "Free SVG icons for popular brands.",
   "type": "icons",
   "tags": [
    "misc"
@@ -1583,7 +1646,7 @@
   "id": "tg145",
   "url": "https://dzrgo.com/",
   "title": "Dul Zorigoo",
-  "description": "Software Designer",
+  "description": "Portfolio of software designer Dul Zorigoo.",
   "type": "portfolios",
   "image": "https://www.dzrgo.com/opengraph-image?6ca8fd370e879ed6",
   "createdAt": 1728827638000
@@ -1591,8 +1654,8 @@
  {
   "id": "tg146",
   "url": "https://pravosudov.com/",
-  "title": "Матвей Правосудов",
-  "description": "Ведущий дизайнер интерфейсов в KODE. Проектирую мобилки, настраиваю дизайн-процесс",
+  "title": "Matvey Pravosudov",
+  "description": "Lead interface designer at KODE: mobile apps and design processes.",
   "type": "portfolios",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pravosudov.com/",
   "createdAt": 1728932791000
@@ -1661,6 +1724,7 @@
   "id": "tg152",
   "url": "https://dribbble.com/shots/20331484-Rewards-GG-UI-Components",
   "title": "Rewards GG UI Components",
+  "description": "UI components for a rewards platform.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://dribbble.com/shots/20331484-Rewards-GG-UI-Components",
   "createdAt": 1737902438000
@@ -1682,7 +1746,8 @@
  {
   "id": "tg154",
   "url": "https://chrpsh.surge.sh/",
-  "title": "sasha cherepanov",
+  "title": "Sasha Cherepanov",
+  "description": "Product designer in Barcelona, currently at Semrush.",
   "type": "portfolios",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://chrpsh.surge.sh/",
   "createdAt": 1740834387000
@@ -1691,7 +1756,7 @@
   "id": "tg155",
   "url": "https://yarygin.co/",
   "title": "Michael Yarygin",
-  "description": "Selected Work",
+  "description": "Product designer's portfolio: in-app booking, dark mode, truck navigation.",
   "type": "portfolios",
   "image": "https://framerusercontent.com/assets/FFH6Ehf1YRFcXEj8JXFw6jLw.png",
   "createdAt": 1741182286000
@@ -1721,8 +1786,8 @@
   "id": "tg158",
   "url": "https://designsystems.surf/",
   "title": "Design Systems Surf",
+  "description": "Browse real design systems, compare their components and build your own on the same foundations.",
   "type": "systems",
-  "note": "designsystems.surf",
   "image": "https://framerusercontent.com/images/LXqdPaxFqWbO3zHBGgOGKq0.png",
   "createdAt": 1742652675000,
   "rank": 43
@@ -1745,6 +1810,7 @@
   "id": "tg160",
   "url": "https://behance.net/gallery/218867837/Carmelo-Pace-Marathon-Capsule",
   "title": "Carmelo Pace Marathon Capsule",
+  "description": "Marathon capsule project by Stasera Digital.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/218867837/Carmelo-Pace-Marathon-Capsule",
   "createdAt": 1743441225000
@@ -1762,6 +1828,7 @@
   "id": "tg162",
   "url": "https://figma.com/community/file/1155555508252799967",
   "title": "60+ Brands Social Media 3D Logos",
+  "description": "3D logos of 60+ brands and social networks, for Figma.",
   "type": "icons",
   "tags": [
    "3d",
@@ -1774,6 +1841,7 @@
   "id": "tg163",
   "url": "https://figma.com/community/file/1267582337037921700",
   "title": "Social Media Icons",
+  "description": "Set of social media icons for Figma.",
   "type": "icons",
   "image": "https://s3-alpha.figma.com/hub/file/3906358691/0c98cf18-a245-424b-a966-97c8300d5178-cover.png",
   "createdAt": 1746468684000
@@ -1782,6 +1850,7 @@
   "id": "tg164",
   "url": "https://figma.com/community/file/1317179996950532149",
   "title": "Social Media & Apps Icons with Glass Effect",
+  "description": "Social media and app icons with a glass effect, for Figma.",
   "type": "icons",
   "image": "https://s3-alpha.figma.com/hub/file/4814096923/79e19473-3670-455a-88e2-0199ef4a5965-cover.png",
   "createdAt": 1746468684000
@@ -1790,6 +1859,7 @@
   "id": "tg166",
   "url": "https://rayon.design/",
   "title": "Rayon",
+  "description": "Collaborative tool for interiors and architecture: draw plans, build mood boards, present projects.",
   "type": "tools",
   "image": "https://framerusercontent.com/images/XvSJ2Jny0FPvR3TKnja0ZuwL0M.png",
   "createdAt": 1747118934000,
@@ -1799,6 +1869,7 @@
   "id": "tg168",
   "url": "https://reweb.so/",
   "title": "Reweb",
+  "description": "Describe a landing page, edit it on a canvas, export it to React and Tailwind.",
   "type": "tools",
   "image": "https://reweb.so/images/og.png",
   "createdAt": 1747118934000,
@@ -1807,7 +1878,7 @@
  {
   "id": "tg169",
   "url": "https://klingai.com/",
-  "title": "Kling AI: Next-Gen AI Video & Image Generator",
+  "title": "Kling AI",
   "description": "Create high-quality AI videos and images with Kling AI. Turn text, images, and references into multimodal creative content in one studio.",
   "type": "tools",
   "tags": [
@@ -1820,6 +1891,7 @@
   "id": "tg170",
   "url": "https://recraft.ai/",
   "title": "Recraft",
+  "description": "Image and vector generation for designers, with custom styles and mockups.",
   "type": "tools",
   "image": "https://static.recraft.ai/apps/images/home/og.jpg",
   "createdAt": 1747118934000
@@ -1828,6 +1900,7 @@
   "id": "tg171",
   "url": "https://ideogram.ai/",
   "title": "Ideogram",
+  "description": "AI image generator and editor, strong with text inside images.",
   "type": "tools",
   "image": "https://storage.googleapis.com/ideogram-static/website/images/ba16d402d8d0b906.jpeg",
   "createdAt": 1747118934000
@@ -1836,6 +1909,7 @@
   "id": "tg173",
   "url": "https://behance.net/gallery/216487853/Streetwear-Designs",
   "title": "Streetwear Designs",
+  "description": "Streetwear graphics project.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/216487853/Streetwear-Designs",
   "createdAt": 1747586030000
@@ -1857,6 +1931,7 @@
   "id": "tg175",
   "url": "https://behance.net/gallery/227185383/Formula-1",
   "title": "Formula 1",
+  "description": "Formula 1 themed design project.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/227185383/Formula-1",
   "createdAt": 1754503417000
@@ -1865,6 +1940,7 @@
   "id": "tg176",
   "url": "https://screenbook.ru/",
   "title": "ScreenBook",
+  "description": "The largest collection of screenshots from Russian mobile apps: banks, delivery, social.",
   "type": "galleries",
   "image": "https://screenbook.ru/static/img/og/og-main.jpg",
   "createdAt": 1754911332000
@@ -1943,8 +2019,8 @@
  {
   "id": "tg183",
   "url": "https://dribbble.com/Alien_pixels",
-  "title": "Alien pixels",
-  "description": "Alien pixels | UI/UX Designer ⚡️Illustrator | Connect with them on Dribbble; the global community for designers and creative professionals.",
+  "title": "Alien Pixels",
+  "description": "UI/UX and illustration work on Dribbble.",
   "type": "portfolios",
   "tags": [
    "illustration"
@@ -1956,7 +2032,7 @@
   "id": "tg184",
   "url": "https://dribbble.com/slabpixel",
   "title": "SlabPixel",
-  "description": "SlabPixel | We are SlabPixel, a creative agency based in Yogyakarta, Indonesia. Our forte lies in offering unlimited design services through a highly efficient and high-performing team, specializing in three core services: branding, digital experience, and development. Get in touch! | Connect with t",
+  "description": "Creative agency from Yogyakarta, Indonesia, on Dribbble.",
   "type": "portfolios",
   "tags": [
    "branding"
@@ -1968,7 +2044,7 @@
   "id": "tg210",
   "url": "https://wemakefab.ru/",
   "title": "Wemakefab",
-  "description": "Исследуем задачи бизнеса, проектируем сервисы, создаём дизайн и разрабатываем решения для компаний-лидеров и тех, кто ими становится.",
+  "description": "Product studio that researches, designs and builds services for market leaders.",
   "type": "agencies",
   "image": "https://wemakefab.ru/d/oblozhka.png",
   "createdAt": 1759779138000
@@ -1976,8 +2052,8 @@
  {
   "id": "tg186",
   "url": "https://interfaceanimation.ru/",
-  "title": "Курс Анимация интерфейсов с нуля",
-  "description": "Делать живой эмоциональный UI с микровзаимодействиями, презентовать решения заказчикам, разработчикам и пользователям, усилить своё портфолио: сильно выделить кейсы среди других дизайнеров.",
+  "title": "Interface Animation Course",
+  "description": "Course on UI animation from scratch: lively microinteractions and how to present them (in Russian).",
   "type": "other",
   "image": "https://interfaceanimation.ru/preview.jpg",
   "createdAt": 1758533961000
@@ -2021,7 +2097,7 @@
  {
   "id": "tg190",
   "url": "https://artlebedev.com/",
-  "title": "Multidisciplinary Design Studio",
+  "title": "Art. Lebedev Studio",
   "description": "Art. Lebedev Studio is a global multidisciplinary design company. We bring a deep tech approach to design for advertising, apps, architecture, books, cities, environments, fonts, graphics, identities, interfaces, patterns, packaging, products, wayfinding, and websites.",
   "type": "agencies",
   "image": "https://img.artlebedev.ru/svalka/als-og-2018.png",
@@ -2030,8 +2106,8 @@
  {
   "id": "tg221",
   "url": "https://artlebedev.ru/",
-  "title": "Студия Артемия Лебедева",
-  "description": "Студия Артемия Лебедева основана в 1995 году. Основные направления — автоматизация дизайна, графический дизайн, создание сайтов, городской дизайн, архитектура, дизайн среды, системы навигации, промышленный дизайн, проектирование интерфейсов, создание шрифтов и паттернов, книгоиздание.",
+  "title": "Art. Lebedev Studio (RU)",
+  "description": "Russia's best-known design studio, founded in 1995.",
   "type": "agencies",
   "image": "https://img.artlebedev.ru/svalka/als-og-2018.png",
   "createdAt": 1760037063000
@@ -2071,6 +2147,7 @@
   "id": "tg197",
   "url": "https://behance.net/gallery/218703091/Toppen-White-Label-App",
   "title": "Toppen White Label App",
+  "description": "Case study of a white-label mobile app.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/218703091/Toppen-White-Label-App",
   "createdAt": 1759385277000
@@ -2088,6 +2165,7 @@
   "id": "tg199",
   "url": "https://behance.net/gallery/220726507/Ticker-Your-AI-Companion-for-macOS",
   "title": "Ticker Your AI Companion for macOS",
+  "description": "Concept of an AI companion that lives on your Mac.",
   "type": "galleries",
   "tags": [
    "ai"
@@ -2099,6 +2177,7 @@
   "id": "tg200",
   "url": "https://collectiveee.com/",
   "title": "Collectiveee",
+  "description": "Design practice with workshops on B2B products.",
   "type": "sites",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://collectiveee.com/",
   "createdAt": 1759485967000
@@ -2107,6 +2186,7 @@
   "id": "tg201",
   "url": "https://dribbble.com/shots/25990452-Portfolio-Card-Reveal-on-Scroll",
   "title": "Portfolio Card Reveal on Scroll",
+  "description": "Portfolio cards that reveal as you scroll.",
   "type": "galleries",
   "tags": [
    "scroll",
@@ -2119,6 +2199,7 @@
   "id": "tg277",
   "url": "https://purrweb.com/",
   "title": "Purrweb",
+  "description": "Product design and development with premium UI/UX and 550+ projects.",
   "type": "agencies",
   "tags": [
    "agency"
@@ -2130,6 +2211,7 @@
   "id": "tg203",
   "url": "https://design-nikitin.ru/",
   "title": "Nikitin Design",
+  "description": "Studio making creative websites and online shops, with some 3D.",
   "type": "agencies",
   "image": "https://static.tildacdn.com/tild3834-3066-4361-a538-656531313664/Frame_2.png",
   "createdAt": 1759665625000
@@ -2137,7 +2219,8 @@
  {
   "id": "tg204",
   "url": "https://lmigroupintl.com/",
-  "title": "LMI Group: data science in service of the arts & cultural heritage",
+  "title": "LMI Group",
+  "description": "Data science for art and heritage: authenticating lost artworks.",
   "type": "sites",
   "image": "https://cdn.sanity.io/images/v6jgs74n/production/f971b83d19efe565581dd2e0528acea4edb7e33c-1600x900.svg?w=1200&h=630&q=80&fm=webp&fit=crop&dpr=1",
   "createdAt": 1759673074000
@@ -2159,6 +2242,7 @@
   "id": "tg206",
   "url": "https://seccosquared.com/",
   "title": "Secco Squared",
+  "description": "Full-service performance marketing company.",
   "type": "sites",
   "image": "https://seccosquared.com/opengraph-image.png",
   "createdAt": 1759683102000
@@ -2191,6 +2275,7 @@
   "id": "tg211",
   "url": "https://cpeople.ru/",
   "title": "CreativePeople",
+  "description": "Creative digital agency from Moscow: sites, interfaces, branding and ads.",
   "type": "agencies",
   "tags": [
    "checkout"
@@ -2202,6 +2287,7 @@
   "id": "tg324",
   "url": "https://pragmatica.design/",
   "title": "Pragmatica",
+  "description": "Strategy, UX/UI and branding for digital products and corporations.",
   "type": "agencies",
   "image": "https://cdn.prod.website-files.com/63197e85e0dfff428e7d62cb/6a1f024d25cd306090035308_main-og.webp",
   "createdAt": 1782383495000
@@ -2254,7 +2340,7 @@
  {
   "id": "tg218",
   "url": "https://deptagency.com/",
-  "title": "The Growth Invention Company",
+  "title": "DEPT",
   "description": "DEPT® invents new opportunities for customer growth, then brings together the right combination of marketing, technology, and AI to make them real.",
   "type": "agencies",
   "image": "https://www.dept.global/wp-content/uploads/2025/10/DEPT-Growth-Invention-Company.webp",
@@ -2273,6 +2359,7 @@
   "id": "tg220",
   "url": "https://chulakov.ru/",
   "title": "Chulakov",
+  "description": "Digital studio designing and building web products.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://chulakov.ru/",
   "createdAt": 1759993553000
@@ -2280,7 +2367,8 @@
  {
   "id": "tg231",
   "url": "https://uxdesign.cc/",
-  "title": "Uxdesign",
+  "title": "UX Collective",
+  "description": "Popular publication with articles on UX and product design.",
   "type": "other",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://uxdesign.cc/",
   "createdAt": 1761065285000
@@ -2302,7 +2390,7 @@
   "id": "tg234",
   "url": "https://scrn.gallery/",
   "title": "Screen Gallery",
-  "description": "Библиотека с тысячами скриншотов мобильных приложений, размеченных по сценариям (user flows), UX-паттернам и UI-элементам. Исследуйте дизайн интерфейсов, находите вдохновение и лучшие практики.",
+  "description": "Thousands of mobile app screenshots, sorted by user flow, UX pattern and UI element.",
   "type": "galleries",
   "image": "https://scrn.gallery/SocialPreview.webp",
   "createdAt": 1761997855000,
@@ -2311,8 +2399,8 @@
  {
   "id": "tg235",
   "url": "https://woopicx.com/",
-  "title": "AI Stock Photos, 3D Icons & Mockups",
-  "description": "AI-generated stock photos, 3D icons & mockups. Choose from a large library and edit with AI. Free to browse and download.",
+  "title": "Woopicx",
+  "description": "AI-generated stock photos, 3D icons and mockups you can edit with AI.",
   "type": "mockups",
   "tags": [
    "3d",
@@ -2326,8 +2414,8 @@
  {
   "id": "tg236",
   "url": "https://dribbble.com/glebich",
-  "title": "Gleb Kuznetsov ✈",
-  "description": "Gleb Kuznetsov ✈ | Gleb Kuznetsov designs interfaces for technology that doesn't have one yet. He has worked through every major platform shift, from operating systems and consumer electronics to spatial computing and now AI. Companies bring him in before the next experience is obvious, to turn new ",
+  "title": "Gleb Kuznetsov",
+  "description": "Interfaces for technology that doesn't have one yet.",
   "type": "portfolios",
   "tags": [
    "ai"
@@ -2351,19 +2439,18 @@
  {
   "id": "tg238",
   "url": "https://dsgners.ru/",
-  "title": "дизайнерс",
-  "description": "На платформе свободные дизайнеры и бизнес пишут статьи, дайджесты и уроки, делятся профессиональными кейсами и обсуждают актуальные новости индустрии.",
+  "title": "Dsgners",
+  "description": "Platform where designers publish articles, digests and case studies (in Russian).",
   "type": "systems",
-  "note": "🤖 Дизайн система Wildberries и как AI меняет подход к проектированию Влад из Wildberries рассказал об архитектуре дизайн системы «Ритм», которая состоит из трёх уровней: примитивы (токены), абстракции (рецепты) и экспорт (готовые компоненты). Дизайнеры работают только с экспортны",
   "image": "https://dsgners.ru/assets/img/og-default.jpg",
   "createdAt": 1763451254000
  },
  {
   "id": "tg239",
   "url": "https://youtube.com/watch?v=3tJCuq_lpI0",
-  "title": "Youtube",
+  "title": "Wildberries Design System and AI",
+  "description": "Talk on the Wildberries design system, Ritm, and how AI changes design work (in Russian).",
   "type": "youtube",
-  "note": "🤖 Дизайн система Wildberries и как AI меняет подход к проектированию Влад из Wildberries рассказал об архитектуре дизайн системы «Ритм», которая состоит из трёх уровней: примитивы (токены), абстракции (рецепты) и экспорт (готовые компоненты). Дизайнеры работают только с экспортны",
   "createdAt": 1763451254000
  },
  {
@@ -2383,8 +2470,8 @@
  {
   "id": "tg243",
   "url": "https://madarplatform.com/",
-  "title": "مدار",
-  "description": "منصة وسوق لوجستي من الجيل الجديد — رؤية لحظية، وأتمتة ذكية، وتكامل سلس مع الخدمات الحكومية، ومدفوعات رقمية. حقق أقصى استفادة من عملياتك اللوجستية.",
+  "title": "Madar",
+  "description": "Next-generation logistics platform from the Middle East.",
   "type": "sites",
   "image": "https://madarplatform.com/assets/manifest/og.png",
   "createdAt": 1763660906000
@@ -2392,7 +2479,8 @@
  {
   "id": "tg244",
   "url": "https://videinfra.ru/",
-  "title": "Videinfra",
+  "title": "Vide Infra",
+  "description": "Award-winning agency for digital products, e-commerce and brand communication.",
   "type": "agencies",
   "tags": [
    "ai"
@@ -2403,7 +2491,8 @@
  {
   "id": "tg249",
   "url": "https://fin.ai/",
-  "title": "fin.ai",
+  "title": "Fin",
+  "description": "AI customer service agent by Intercom.",
   "type": "sites",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://fin.ai/",
   "createdAt": 1764140622000
@@ -2412,6 +2501,7 @@
   "id": "tg250",
   "url": "https://toptier.relats.com/",
   "title": "Relats Top Tier",
+  "description": "Product site for protective sleeves used in electric vehicles.",
   "type": "sites",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://toptier.relats.com/",
   "createdAt": 1764182219000
@@ -2420,6 +2510,7 @@
   "id": "tg251",
   "url": "https://mount-media.com/",
   "title": "Mount Media",
+  "description": "Malta-based performance marketing team with a sleek site.",
   "type": "sites",
   "image": "https://www.mount-media.com/wp-content/uploads/mm_omg_image.jpg",
   "createdAt": 1764186104000
@@ -2524,8 +2615,8 @@
  {
   "id": "tg262",
   "url": "https://ancora.agency/",
-  "title": "Ancora.Agency: Создаем сайты, приложения и сервисы",
-  "description": "Помогаем хорошим брендам стать уникальными. Превращаем идеи в цифровые эмоции и улучшаем показатели бизнеса заказчиков.",
+  "title": "Ancora.Agency",
+  "description": "Agency turning brand ideas into websites, apps and services.",
   "type": "agencies",
   "tags": [
    "case study",
@@ -2552,6 +2643,7 @@
   "id": "tg264",
   "url": "https://drive.google.com/file/d/1B0MIongYCHlL8xnRfdEYwT8OLtaJd685/view",
   "title": "Murukae",
+  "description": "Short studio presentation in PDF.",
   "type": "decks",
   "tags": [
    "presentation"
@@ -2561,8 +2653,8 @@
  {
   "id": "tg266",
   "url": "https://pinks.agency/",
-  "title": "Креативное бренд-ателье Пинк",
-  "description": "Комплексный брендинг: исследования, бренд-платформа, нейминг, айдентика, логотип, брендбук и упаковка. Кейсы с метриками, понятные сроки и фикс-бюджет.",
+  "title": "Pink",
+  "description": "Full-scale branding: research, naming, identity, logo and packaging.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pinks.agency/",
   "createdAt": 1765046226000
@@ -2570,8 +2662,8 @@
  {
   "id": "tg267",
   "url": "https://pinkman.ru/",
-  "title": "Студия Пинкман",
-  "description": "Делаем продуктовый дизайн для корпораций с 2015 года. Обновляем сайт и коммуникации банка ВТБ, создаем внутренние продукты X5. Работаем с банками, ритейлом, страхованием, логистикой.",
+  "title": "Pinkman Studio",
+  "description": "Product design for corporations since 2015, including work for VTB and X5.",
   "type": "agencies",
   "image": "https://pinkman.ru/images/6717d958e16fdfb6e86dc87d_og.jpg",
   "createdAt": 1765102400000
@@ -2579,8 +2671,8 @@
  {
   "id": "tg269",
   "url": "https://dprofile.ru/",
-  "title": "Дипрофайл",
-  "description": "Дипрофайл — международный онлайн-сервис для дизайнеров и заказчиков | Все талантливые специалисты и их работы здесь!",
+  "title": "Dprofile",
+  "description": "Portfolio network that connects designers with clients.",
   "type": "agencies",
   "tags": [
    "web"
@@ -2591,7 +2683,7 @@
  {
   "id": "tg270",
   "url": "https://wannathis.one/",
-  "title": "Wannathis: Premium Mockups for Designers and Studios",
+  "title": "Wannathis",
   "description": "Wannathis is a library of premium mockups for designers, studios and brands, with Figma and PSD files, an online mockup editor and free mockups.",
   "type": "mockups",
   "tags": [
@@ -2618,7 +2710,7 @@
  {
   "id": "tg272",
   "url": "https://twelvelabs.io/",
-  "title": "TwelveLabs: Video Intelligence Platform & API",
+  "title": "TwelveLabs",
   "description": "TwelveLabs delivers enterprise video AI powered by multimodal intelligence. Search, analyze, and understand video across vision, audio, and language.",
   "type": "sites",
   "tags": [
@@ -2631,6 +2723,7 @@
   "id": "tg273",
   "url": "https://monikersf.com/",
   "title": "Moniker",
+  "description": "Brand design studio from San Francisco.",
   "type": "agencies",
   "tags": [
    "case study"
@@ -2654,7 +2747,8 @@
  {
   "id": "tg275",
   "url": "https://aic.ru/",
-  "title": "aic — сервис дизайн и консалтинг",
+  "title": "AIC",
+  "description": "Design and development for people, business and government.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://aic.ru/",
   "createdAt": 1765960182000
@@ -2663,6 +2757,7 @@
   "id": "tg276",
   "url": "https://uplab.ru/",
   "title": "Uplab",
+  "description": "Digital services with a focus on design.",
   "type": "agencies",
   "tags": [
    "agency"
@@ -2704,6 +2799,7 @@
   "id": "tg281",
   "url": "https://yandex.ru/",
   "title": "Yandex",
+  "description": "Russia's largest tech company.",
   "type": "agencies",
   "tags": [
    "agency"
@@ -2714,7 +2810,8 @@
  {
   "id": "tg282",
   "url": "https://ony.ru/",
-  "title": "Агентство ONY",
+  "title": "ONY",
+  "description": "Strategy, branding and digital for companies ready to change.",
   "type": "agencies",
   "tags": [
    "agency"
@@ -2725,7 +2822,8 @@
  {
   "id": "tg283",
   "url": "https://themagma.ru/",
-  "title": "Themagma",
+  "title": "Magma",
+  "description": "CG studio by the ONY agency, where beauty works for the brand.",
   "type": "agencies",
   "tags": [
    "agency"
@@ -2749,6 +2847,7 @@
   "id": "tg288",
   "url": "https://behance.net/gallery/230687699/Nebula-Music-App-UIUX-Design",
   "title": "Nebula Music App UIUX Design",
+  "description": "UI/UX concept of a music app.",
   "type": "galleries",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://behance.net/gallery/230687699/Nebula-Music-App-UIUX-Design",
   "createdAt": 1768853063000
@@ -2757,6 +2856,7 @@
   "id": "tg289",
   "url": "https://freepik.com/",
   "title": "Freepik",
+  "description": "Stock vectors, photos and AI tools for everyday design work.",
   "type": "other",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://freepik.com/",
   "createdAt": 1768891291000
@@ -2765,6 +2865,7 @@
   "id": "tg290",
   "url": "https://behance.net/gallery/206512053/Mooun-Mobile-App-Concept",
   "title": "Mooun Mobile App Concept",
+  "description": "Music app concept with a full UX/UI case.",
   "type": "galleries",
   "tags": [
    "mobile"
@@ -2776,8 +2877,8 @@
   "id": "tg291",
   "url": "https://magicpath.ai/",
   "title": "MagicPath",
+  "description": "A canvas where you design interfaces together with AI agents.",
   "type": "tools",
-  "note": "🔗 magicpath.ai",
   "image": "https://www.magicpath.ai/og-image.png",
   "createdAt": 1769183233000,
   "rank": 13
@@ -2798,8 +2899,8 @@
  {
   "id": "tg293",
   "url": "https://quatrecentquatre.com/",
-  "title": "Agence web à Montréal",
-  "description": "Agence web connue pour son ingéniosité, QuatreCentQuatre est experte en développement, stratégie, SEO, design, UX/UI, e-commerce, Craft CMS, Magento et…",
+  "title": "QuatreCentQuatre",
+  "description": "Inventive web agency from Montréal.",
   "type": "agencies",
   "tags": [
    "ecommerce"
@@ -2833,8 +2934,8 @@
  {
   "id": "tg296",
   "url": "https://youtube.com/live/GFCCJFKGGoc",
-  "title": "Как заставить AI работать по твоей дизайн-системе",
-  "description": "В этом эфире показываю на живом продукте, как работает связка Figma MCP + Claude Code — и как за счёт неё ты можешь собирать и деплоить рабочие прототипы сам, не дожидаясь разработку неделями. Агент подключается напрямую к твоему Figma-файлу, видит Variables, компоненты и токены — и собирает новые э",
+  "title": "Figma MCP + Claude Code, Live",
+  "description": "Live demo on a real product: making AI follow your design system (in Russian).",
   "type": "youtube",
   "tags": [
    "ai",
@@ -2858,7 +2959,7 @@
  {
   "id": "tg300",
   "url": "https://cuberto.com/",
-  "title": "Digital Design & Development Agency",
+  "title": "Cuberto",
   "description": "Cuberto is a UI/UX design agency based in USA. We specialise in UI/UX design, branding, web, and mobile development.",
   "type": "agencies",
   "tags": [
@@ -2895,8 +2996,8 @@
  {
   "id": "tg303",
   "url": "https://foliobin.com/",
-  "title": "Foliobin: 1,200+ designer portfolios and an AI case study helper",
-  "description": "Designers at Apple, OpenAI, Figma and 39 other companies. Connect the gallery to Claude, Codex or Cursor to write a case study and plan a portfolio from theirs",
+  "title": "Foliobin",
+  "description": "1,200+ designer portfolios, from people at Apple, OpenAI and Figma, plus an AI case study helper.",
   "type": "galleries",
   "image": "https://foliobin.com/en/opengraph-image?54314ae21384284e",
   "createdAt": 1779107916000,
@@ -2920,6 +3021,7 @@
   "id": "tg305",
   "url": "https://only.digital/",
   "title": "Only",
+  "description": "Digital agency designing and building websites for B2B.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://only.digital/",
   "createdAt": 1780064932000
@@ -2928,6 +3030,7 @@
   "id": "tg306",
   "url": "https://atwinta.ru/",
   "title": "Atwinta",
+  "description": "Design and development of web services, portals and platforms.",
   "type": "agencies",
   "image": "https://atwinta.ru/mockup/images/social-media-preview.png?v=4",
   "createdAt": 1780064932000
@@ -2936,6 +3039,7 @@
   "id": "tg307",
   "url": "https://oxem.ru/",
   "title": "Oxem",
+  "description": "Full-cycle web studio with 300+ projects since 2014.",
   "type": "agencies",
   "image": "https://oxem.ru/images/og.png",
   "createdAt": 1780064932000
@@ -2944,6 +3048,7 @@
   "id": "tg308",
   "url": "https://digital-lab.ru/",
   "title": "Digital Lab",
+  "description": "Group of companies making games, video and digital projects.",
   "type": "agencies",
   "image": "https://digital-lab.ru/og-img2.jpg",
   "createdAt": 1780064932000
@@ -2952,6 +3057,7 @@
   "id": "tg309",
   "url": "https://ipos.digital/",
   "title": "ipos.digital",
+  "description": "SEO agency from Yekaterinburg.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://ipos.digital/",
   "createdAt": 1780064932000
@@ -2960,6 +3066,7 @@
   "id": "tg310",
   "url": "https://alt-it.solutions/",
   "title": "ALT IT",
+  "description": "Full-cycle agency: website development, support and marketing.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://alt-it.solutions/",
   "createdAt": 1780064932000
@@ -2968,6 +3075,7 @@
   "id": "tg311",
   "url": "https://mish.design/",
   "title": "Mish Product Lab",
+  "description": "Product lab for bold design experiments, branding and development.",
   "type": "agencies",
   "image": "https://mish.design/sharing.png",
   "createdAt": 1782383495000
@@ -2976,6 +3084,7 @@
   "id": "tg312",
   "url": "https://mobileup.ru/",
   "title": "MobileUp",
+  "description": "Mobile app studio with 15 years of experience and 300+ projects.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://mobileup.ru/",
   "createdAt": 1780064932000
@@ -2984,6 +3093,7 @@
   "id": "tg313",
   "url": "https://beta.ru/",
   "title": "Beta Disrupt",
+  "description": "Product design, future vision, sites, apps and identity for digital products.",
   "type": "agencies",
   "image": "https://beta.ru/assets/3161mNiik9IMqXLgJE0DrTf1is.jpg",
   "createdAt": 1780064932000
@@ -2991,7 +3101,8 @@
  {
   "id": "tg314",
   "url": "https://loo.ch/",
-  "title": "Студия Луч",
+  "title": "Luch Studio",
+  "description": "Mobile apps, online shops and interfaces for complex services.",
   "type": "agencies",
   "image": "https://cdn.prod.website-files.com/606edf3d58b0d336d03f743d/62e8f6f84af4432da78193a9_OG%20image.jpg",
   "createdAt": 1780064932000
@@ -3000,6 +3111,7 @@
   "id": "tg315",
   "url": "https://affarts.ru/",
   "title": "Affarts",
+  "description": "Design-centric agency for digital products and branding.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://affarts.ru/",
   "createdAt": 1780064932000
@@ -3007,7 +3119,8 @@
  {
   "id": "tg316",
   "url": "https://magwai.ru/",
-  "title": "Магвай",
+  "title": "Magwai",
+  "description": "Creative production for big business: branding, web and mobile.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://magwai.ru/",
   "createdAt": 1780064932000
@@ -3016,6 +3129,7 @@
   "id": "tg317",
   "url": "https://everest.cx/",
   "title": "Everest",
+  "description": "Web services from research to development, with 100+ projects.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://everest.cx/",
   "createdAt": 1780064932000
@@ -3024,6 +3138,7 @@
   "id": "tg318",
   "url": "https://kolibri.studio/",
   "title": "KLBR Studio",
+  "description": "Interfaces, front end and back end, supported at every stage.",
   "type": "agencies",
   "image": "https://kolibri.studio/image/main-badge.jpg",
   "createdAt": 1780064932000
@@ -3031,8 +3146,8 @@
  {
   "id": "tg319",
   "url": "https://uxrock.ru/",
-  "title": "UXROCK :: Платформа для продуктовых дизайнеров",
-  "description": "Ваш быстрый доступ к вдохновению и инсайтам в продуктовом дизайне. Скриншоты лучших интерфейсов, интерактивные прототипы и статьи. Экономьте часы на исследованиях и находите новые идеи для своих проектов.",
+  "title": "UXROCK",
+  "description": "Interface screenshots, interactive prototypes and articles for product designers.",
   "type": "galleries",
   "image": "https://www.uxrock.ru/_wf/cdn.prod.website-files.com/66ea93c147e48a7f4a7c7ff8/68e617a819432fa9b21f5182_opengraph.jpg",
   "createdAt": 1781599508000
@@ -3041,6 +3156,7 @@
   "id": "tg321",
   "url": "https://linii.ru/",
   "title": "LINII",
+  "description": "Award-winning agency for retail branding.",
   "type": "agencies",
   "image": "https://linii.ru/media/__sized__/og/b7ebdcf2f-7ad0-4f49-b106-9f66f079dc03-crop-c0-5__0-5-1200x630-70.jpg",
   "createdAt": 1782383495000
@@ -3049,6 +3165,7 @@
   "id": "tg322",
   "url": "https://pw.agency/",
   "title": "PW Agency",
+  "description": "Digital agency.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://pw.agency/",
   "createdAt": 1782383495000
@@ -3057,6 +3174,7 @@
   "id": "tg323",
   "url": "https://sloy.design/",
   "title": "SLOY",
+  "description": "Mindful design: branding, graphics and UX/UI.",
   "type": "agencies",
   "image": "https://static.tildacdn.com/tild3034-3161-4533-a430-656634616338/Frame_1462985311.png",
   "createdAt": 1782383495000
@@ -3074,8 +3192,8 @@
   "id": "tg326",
   "url": "https://bestdesignsonx.com/",
   "title": "Best Designs on X",
+  "description": "Hand-picked logos, UI and branding from top creatives on X, updated hourly.",
   "type": "galleries",
-  "note": "bestdesignsonx.com",
   "image": "https://bestdesignsonx.com/og-image.png",
   "createdAt": 1785750650000,
   "rank": 8
@@ -3098,6 +3216,7 @@
   "id": "tg329",
   "url": "https://oddfellows.tv/",
   "title": "Oddfellows",
+  "description": "Motion studio from Portland, builders of moving experiences.",
   "type": "agencies",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://oddfellows.tv/",
   "createdAt": 1787816794000
@@ -3119,6 +3238,7 @@
   "id": "tg331",
   "url": "https://yaroslav.rassadin.com/",
   "title": "Yaroslav Rassadin",
+  "description": "Industrial designer and art director: transport, electronics and furniture.",
   "type": "portfolios",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://yaroslav.rassadin.com/",
   "createdAt": 1790702816000
@@ -3126,7 +3246,8 @@
  {
   "id": "tg332",
   "url": "https://shadcndesign.com/",
-  "title": "shadcn/ui Design System Manager",
+  "title": "shadcn Design",
+  "description": "Visual theme editor for shadcn/ui: edit tokens and components on a canvas, sync over MCP.",
   "type": "systems",
   "image": "https://www.shadcndesign.com/opengraph-image.png?opengraph-image.0la51ac1zjahf.png?dpl=dpl_69YYXhAqVkvFRSXJWovyYKG6HTBw",
   "createdAt": 1793259643000
@@ -3144,6 +3265,7 @@
   "id": "tg335",
   "url": "https://glowui.com/",
   "title": "Glow UI",
+  "description": "A Figma UI kit for SaaS products with polished, ready-made components.",
   "type": "systems",
   "image": "https://glowuipullzone.b-cdn.net/G%20Site%20Media/OG_glowui.png",
   "createdAt": 1793259643000,
@@ -3153,6 +3275,7 @@
   "id": "tg336",
   "url": "https://preline.co/",
   "title": "Preline UI",
+  "description": "Free, open-source Tailwind CSS components with blocks and templates.",
   "type": "systems",
   "image": "https://preline.co/assets/img/og-image.png",
   "createdAt": 1793259643000
@@ -3161,6 +3284,7 @@
   "id": "tg337",
   "url": "https://boardui.com/",
   "title": "BoardUI",
+  "description": "105 React components and 19 chart cards for data-rich dashboards and agentic products.",
   "type": "systems",
   "image": "https://www.boardui.com/og_image.png",
   "createdAt": 1793259643000,
@@ -3169,7 +3293,8 @@
  {
   "id": "tg338",
   "url": "https://atomizedesign.com/",
-  "title": "Atomize Design System",
+  "title": "Atomize",
+  "description": "Advanced UI framework for Figma that keeps interfaces consistent.",
   "type": "systems",
   "image": "https://framerusercontent.com/images/hIoe6tRFqqdHarv8z3EeAU9VkE.jpg",
   "createdAt": 1793259643000
@@ -3193,9 +3318,8 @@
   "id": "tg340",
   "url": "https://quiver.ai/",
   "title": "QuiverAI",
-  "description": "Generate, edit, and animate editable SVG with Arrow 2. Text to SVG, image to SVG vectorization, and SVG animation, ready for your design tools.",
+  "description": "Text or image to clean, editable SVG, with animation built in.",
   "type": "tools",
-  "note": "Идеальный способ преобразования растрового изображения в вектор При традиционной векторизации часто создаются сложные контуры, перегруженные лишними узлами. Здесь же используется более продуманный подход: программа генерирует «чистые» SVG файлы с выверенной геометрией, меньшим ко",
   "image": "https://quiver.ai/og.png",
   "createdAt": 1794045976000,
   "rank": 2
@@ -3204,11 +3328,11 @@
   "id": "tg341",
   "url": "https://motionsites.ai/",
   "title": "MotionSites",
+  "description": "1,000+ site templates, 3D scenes and video backgrounds, packed as prompts for AI coding tools.",
   "type": "code",
   "tags": [
    "animation"
   ],
-  "note": "Продолжаю собирать коллекцию библиотек с готовыми дизайнами и элементами Просто копируете понравившийся вариант и отдаете агенту, дальше дорабатываете как захотите. Сохраняйте себе тоже. Библиотека тут .",
   "image": "https://storage.googleapis.com/gpt-engineer-file-uploads/OzagiQ9ZfuQNatpgQBgKibiYrtm2/social-images/social-1772948036264-1social.webp",
   "createdAt": 1794238654000,
   "rank": 7
@@ -3225,7 +3349,7 @@
  {
   "id": "tg343",
   "url": "https://interfere.com/",
-  "title": "Production visibility for teams that ship fast › Interfere",
+  "title": "Interfere",
   "description": "Interfere empowers engineers, product managers and designers with real-time understanding of previously unseen bugs and issues.",
   "type": "sites",
   "image": "https://interfere.com/og/opengraph-image.png",
@@ -3234,8 +3358,8 @@
  {
   "id": "tg344",
   "url": "https://libraries.dev/",
-  "title": "Libraries.dev: Libraries and models for next-gen UI",
-  "description": "UI effect libraries and on-device ML models, ready to use with your agents: animated borders, thinking indicators, voice visualizers, liquid metal, magnet tracking and more, for React, SwiftUI and React Native.",
+  "title": "Libraries.dev",
+  "description": "UI effect libraries and on-device ML models for your agents: animated borders, liquid metal, voice visualizers.",
   "type": "code",
   "stack": "React",
   "tags": [
@@ -3243,7 +3367,6 @@
    "animation",
    "free"
   ],
-  "note": "Красота! Я брала открытую, вот эту",
   "image": "https://libraries.dev/assets/og-image.jpg?v=2",
   "createdAt": 1795356887000,
   "rank": 1
@@ -3252,8 +3375,8 @@
   "id": "tg346",
   "url": "https://runeicons.com/",
   "title": "Rune Icons",
+  "description": "Open-source icons where every glyph comes in five styles: outline, duotone, fill, pixelated and glass.",
   "type": "icons",
-  "note": "Забираем сайт с огромным набором иконок для любых проектов в сети хайпит сервис Rune Icons, который разрабы к тому же недавно обновили и заполнили новым материалом. Внутри почти 1000 иконок в пяти стилях: контурные, двуцветные, закрашенные, прозрачные и пиксельные. Иконки можно р",
   "image": "https://www.runeicons.com/og-image.png",
   "createdAt": 1795948831000,
   "rank": 5
@@ -3261,9 +3384,9 @@
  {
   "id": "tg347",
   "url": "https://github.com/Runeicons/runeicons",
-  "title": "Github",
+  "title": "Rune Icons on GitHub",
+  "description": "Source and npm packages for Rune Icons: 900+ icons in five styles and 1,100+ brand logos.",
   "type": "icons",
-  "note": "Забираем сайт с огромным набором иконок для любых проектов в сети хайпит сервис Rune Icons, который разрабы к тому же недавно обновили и заполнили новым материалом. Внутри почти 1000 иконок в пяти стилях: контурные, двуцветные, закрашенные, прозрачные и пиксельные. Иконки можно р",
   "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://github.com/Runeicons/runeicons",
   "createdAt": 1795948831000
  },
@@ -3271,7 +3394,7 @@
   "id": "tg349",
   "url": "https://mateca.agency/",
   "title": "Mateca",
-  "description": "Создаём передовые цифровые продукты, чтобы помочь быстрорастущим компаниям стать лидерами и обеспечить лучший опыт для своих клиентов и пользователей.",
+  "description": "Digital products for fast-growing companies.",
   "type": "decks",
   "image": "https://static.tildacdn.com/tild6666-6139-4532-a665-303433353763/OG_IMG_MATECA.png",
   "createdAt": 1796134733000
@@ -3279,7 +3402,8 @@
  {
   "id": "yt435",
   "url": "https://www.youtube.com/watch?v=OiULPvTJ-0E",
-  "title": "How To Save AI Credits With Higgsfield + Blender",
+  "title": "Saving AI Credits with Higgsfield + Blender",
+  "description": "Video on spending fewer AI credits by pairing Higgsfield with Blender.",
   "type": "youtube",
   "tags": [
    "ai",

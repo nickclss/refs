@@ -45,7 +45,8 @@ const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.
 const mkey = t => dkey(t).slice(0, 7);
 const dayLabel = t => { const now = new Date(), k = dkey(t); if (k === dkey(now)) return 'Today'; if (k === dkey(now - 864e5)) return 'Yesterday'; const d = new Date(t); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(d.getFullYear() !== now.getFullYear() ? { year: 'numeric' } : {}) }); };
 const timeLabel = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-const fav = h => 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=64&url=' + encodeURIComponent('https://' + h);
+const ICONS = new Set(window.REFS_ICONS || []);                   // sites with a crisp icon of their own in icons/, collected by tools/icons.py
+const fav = h => ICONS.has(h) ? 'icons/' + h + '.webp' : 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + encodeURIComponent('https://' + h);
 const fav2 = h => 'https://icons.duckduckgo.com/ip3/' + encodeURIComponent(h) + '.ico';
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
@@ -805,7 +806,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if 
 
 /* ---------- hero ---------- */
 window.RefsAPI = { get refs() { return refs; }, signIn, fav, fav2, host, toast };
-const HERO_AVA = ['godly.design', 'refero.design', 'lucide.dev'];
+const HERO_AVA = ['twomuch.studio', 'hera.video', 'motionsites.ai'];
 $('#heroAva').innerHTML = HERO_AVA.map(h => `<img src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="">`).join('');
 function renderHero(c) {
   if (!loaded) return;
