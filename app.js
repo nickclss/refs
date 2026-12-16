@@ -19,7 +19,7 @@ let refs = [], fileSha = null, loaded = false, owner = false;
 let tab = 'all', stack = '', q = '', sort = 'desc', month = '';
 const localThumbs = new Map();
 // guests see about GUEST_LIMIT cards (rounded up to a full row), then the sign-up gate. Signed-in visitors see everything until Pro exists.
-const GUEST_LIMIT = 39, Account = window.Account;
+const GUEST_LIMIT = 30, Account = window.Account;
 let view = '';                                                     // '' library, 'favorites' or 'mine' (the personal account)
 // Library order: links added after the curation date (newest first), hand-picked niche finds (refs.json "rank"), the rest by date, household names last
 const FRESH_SINCE = Date.UTC(2026, 11, 15);
