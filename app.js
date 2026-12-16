@@ -18,8 +18,15 @@ let token = LS.get('refs.token') || '';
 let refs = [], fileSha = null, loaded = false, owner = false;
 let tab = 'all', stack = '', q = '', sort = 'desc', month = '';
 const localThumbs = new Map();
-// favorites are a placeholder until personal accounts exist: hearts live for this visit only, nothing is stored
-const favs = new Set(); LS.set('refs.favs', null); let favHinted = false;
+// guests see the first GUEST_LIMIT cards, then the sign-up gate. Signed-in visitors see everything until Pro exists.
+const GUEST_LIMIT = 12, Account = window.Account;
+let view = '';                                                     // '' library, 'favorites' or 'mine' (the personal account)
+const gated = () => !owner && !Account.user;
+const isFav = id => Account.user ? Account.favs.has(id) : visitFavs.has(id);
+const visitFavs = new Set(); let favHinted = false;                // until accounts are switched on, hearts live for this visit only
+const mine = () => Account.mine.map(r => Object.assign(clean(r), { mine: true }));
+const source = () => view === 'mine' ? mine() : view === 'favorites' ? refs.filter(r => isFav(r.id)) : refs;
+const byId = id => refs.find(x => x.id === id) || mine().find(x => x.id === id);
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -134,10 +141,12 @@ async function uploadThumb(id, blob) {
 /* ---------- render ---------- */
 function visible() {
   const s = q.trim().toLowerCase();
-  let v = refs.filter(r => (tab === 'all' || r.type === tab) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
+  let v = source().filter(r => (tab === 'all' || r.type === tab) && (!stack || r.stack.toLowerCase() === stack.toLowerCase()) && (!month || mkey(r.createdAt) === month));
   if (s) v = v.filter(r => [r.title, r.url, r.description, r.note, r.stack, r.tags.join(' '), TL[r.type]].join(' ').toLowerCase().includes(s));
+  if (view === 'favorites') return v.sort((a, b) => Account.favs.get(b.id) - Account.favs.get(a.id));
   return v.sort((a, b) => sort === 'desc' ? b.createdAt - a.createdAt : a.createdAt - b.createdAt);
 }
+const shown = () => { const v = visible(); return gated() ? v.slice(0, GUEST_LIMIT) : v; };
 const prox = (u, w = 800) => 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&h=' + Math.round(w * .525) + '&fit=cover&a=top&output=webp&q=82';
 const ytId = u => { const m = String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ''; };
 function thumbSrc(r) {
@@ -145,19 +154,20 @@ function thumbSrc(r) {
 function cover(r, h) { return `<span class="cov"><span class="cv"><img src="${esc(fav(h))}" alt="" loading="lazy"><b>${esc(h)}</b></span></span>`; }
 
 function renderBar() {
-  const c = { all: refs.length }; refs.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
+  const src = source(), c = { all: src.length }; src.forEach(r => c[r.type] = (c[r.type] || 0) + 1);
   const keep = ['all'];
   $('#tabs').innerHTML = '<span class="ind" id="ind"></span>' + [['all', 'All'], ...TYPES].filter(([k]) => keep.includes(k) || c[k] || k === tab)
     .map(([k, l], i, arr) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}${c[k] ? `<sup>${c[k]}</sup>` : ''}</button>${k === 'all' && arr[i + 1] ? '<i class="tsep" aria-hidden="true"></i>' : ''}`).join('');
   placeInd(lastTab !== tab); lastTab = tab;
-  const months = [...new Set(refs.map(r => mkey(r.createdAt)))].sort().reverse();
+  const months = [...new Set(src.map(r => mkey(r.createdAt)))].sort().reverse();
   monthOpts = [['', 'All time'], ...months.map(m => { const [y, mo] = m.split('-'); return [m, new Date(+y, +mo - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })]; })];
   $('#monthBtn span').textContent = (monthOpts.find(o => o[0] === month) || monthOpts[0])[1];
-  const stacks = [...new Set(refs.filter(r => r.type === 'code' && r.stack).map(r => r.stack))].sort();
+  const stacks = [...new Set(src.filter(r => r.type === 'code' && r.stack).map(r => r.stack))].sort();
   const st = $('#stacks'); st.hidden = tab !== 'code' || !stacks.length;
   st.innerHTML = ['', ...stacks].map(s => `<button class="sc" data-stack="${esc(s)}" aria-pressed="${s === stack}">${esc(s || 'All stacks')}</button>`).join('');
   $('#missN').textContent = refs.filter(r => !r.thumb).length || '';
-  renderHero(c);
+  if (!view) renderHero(c);
+  renderAccount();
 }
 // Segmented-control thumb (after Bluma Segmented): the leading edge stretches to the new tab, then the trailing edge catches up
 let indPos = null, lastTab = null;
@@ -177,12 +187,12 @@ function placeInd(animate) {
 function card(r, i) {
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
   const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" crossorigin="anonymous" data-fb="${esc(r.thumb ? 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + r.thumb : r.image)}">` : '';
-  const f = favs.has(r.id);
+  const f = isFav(r.id);
   return `<article class="card${r.id === openId ? ' sel' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(i, 14)}">
     <a class="thumb t-${r.type}" href="?r=${esc(r.id)}" data-open="${esc(r.id)}" aria-label="${esc(t)} — details">${cover(r, h)}${img}${tab !== r.type ? `<span class="chip">${esc(TL[r.type])}</span>` : ''}</a>
     <div class="acts${f ? ' has-fav' : ''}">
-      ${owner ? `<button data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
-      <button class="fv${f ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${f}" aria-label="${f ? 'Remove from favorites' : 'Add to favorites'}" title="${f ? 'Remove from favorites' : 'Add to favorites'}">${ICON.heart}</button>
+      ${owner || r.mine ? `<button data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
+      ${r.mine ? '' : `<button class="fv${f ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${f}" aria-label="${f ? 'Remove from favorites' : 'Add to favorites'}" title="${f ? 'Remove from favorites' : 'Add to favorites'}">${ICON.heart}</button>`}
     </div>
     <div class="meta">
       <img class="fi" src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="" loading="lazy">
@@ -198,19 +208,29 @@ function render() {
   renderBar();
   const feed = $('#feed');
   if (!loaded) { feed.innerHTML = `<div class="grid" style="margin-top:56px">${'<div class="skel"><i></i><i></i></div>'.repeat(8)}</div>`; return; }
-  const v = visible();
+  const all = visible(), v = shown();
+  if (!v.length && view && !source().length) {
+    feed.innerHTML = view === 'mine' ? '<div class="empty"><b>Keep your own links here</b>Only you can see them.<br><button class="btn primary" type="button" data-me="add">Add a link</button></div>'
+      : '<div class="empty"><b>No favorites yet</b>Tap the heart on any reference to keep it here.<br><a class="btn primary" href="#all">Browse refs</a></div>';
+    return;
+  }
   if (!v.length) {
     feed.innerHTML = refs.length ? `<div class="empty"><b>Nothing found</b>Try another tab, month or search.</div>`
       : `<div class="empty"><b>No references yet</b>${owner ? 'Paste a link anywhere on the page, or press N.' : 'Check back soon.'}</div>`;
+    return;
+  }
+  if (openId && !byId(openId)) closePanel();
+  if (gated() || view) {                               // one even grid, no day labels
+    feed.innerHTML = `<section class="flat"><div class="grid">${v.map(card).join('')}</div></section>`;
+    document.dispatchEvent(new CustomEvent('feedrender', { detail: { more: all.length > v.length } }));
     return;
   }
   const groups = []; let cur = null;
   const today = dkey(Date.now());
   v.forEach(r => { const k = dkey(r.createdAt) === today ? 'Today' : 'Earlier'; if (!cur || cur.k !== k) { cur = { k, items: [] }; groups.push(cur); } cur.items.push(r); });
   let n = 0;
-  if (openId && !refs.some(x => x.id === openId)) closePanel();
   feed.innerHTML = groups.map(g => `<section><div class="day"><span>${g.k}</span></div><div class="grid">${g.items.map(r => card(r, n++)).join('')}</div></section>`).join('');
-  document.dispatchEvent(new CustomEvent('feedrender'));
+  document.dispatchEvent(new CustomEvent('feedrender', { detail: { more: false } }));
 }
 // images: fade in on load, fall back to raw.githubusercontent, then to the cover
 const toneCanvas = document.createElement('canvas'); toneCanvas.width = toneCanvas.height = 8;
@@ -252,10 +272,10 @@ function setRefParam(id) {
   history.replaceState(null, '', u.pathname + u.search + u.hash);
 }
 function openPanel(id) {
-  const r = refs.find(x => x.id === id); if (!r) return;
+  const r = byId(id); if (!r) return;
   openId = id; setRefParam(id);
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
-  const similar = refs.filter(x => x.id !== r.id && (x.type === r.type || x.tags.some(g => r.tags.includes(g))))
+  const similar = (gated() ? shown() : refs).filter(x => x.id !== r.id && (x.type === r.type || x.tags.some(g => r.tags.includes(g))))
     .sort((a, b) => (b.type === r.type) - (a.type === r.type) || b.createdAt - a.createdAt).slice(0, 6);
   const d = new Date(r.createdAt);
   const rows = [['Type', TL[r.type]], r.stack && ['Stack', r.stack], ['Source', h], ['Added', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + timeLabel(r.createdAt)]].filter(Boolean);
@@ -266,12 +286,12 @@ function openPanel(id) {
     <div class="p-cta">
       <a class="btn primary wide" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website ${ICON.ext}</a>
       <button class="sq cp" data-pcopy aria-label="Copy link" title="Copy link"><span class="ia">${ICON.copy}</span><span class="ib">${ICON.check}</span></button>
-      ${owner ? `<button class="sq" data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
+      ${owner || r.mine ? `<button class="sq" data-edit="${esc(r.id)}" aria-label="Edit" title="Edit">${ICON.edit}</button>` : ''}
     </div>
     ${r.note ? `<div class="p-note">${esc(r.note)}</div>` : ''}
     <dl class="p-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${r.tags.length ? `<div class="p-sec"><p>Tags</p><div class="tags">${r.tags.map(x => `<button data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
-    ${owner ? `<div class="p-foot"><button class="p-del" data-pdel="${esc(r.id)}">${POPI.del}<span>Delete reference</span></button></div>` : ''}
+    ${owner || r.mine ? `<div class="p-foot"><button class="p-del" data-pdel="${esc(r.id)}">${POPI.del}<span>Delete reference</span></button></div>` : ''}
     ${similar.length ? `<div class="p-sec"><p>Similar</p><div class="p-sim">${similar.map(x => { const xh = host(x.url); return `<a href="?r=${esc(x.id)}" data-open="${esc(x.id)}"><img src="${esc(fav(xh))}" alt=""><span>${esc(x.title || xh)}</span><i>${esc(xh)}</i></a>`; }).join('')}</div></div>` : ''}`;
   $('#panel').setAttribute('aria-label', t + ' details');
   const p = $('#panel');
@@ -288,7 +308,7 @@ function closePanel() {
   setTimeout(() => { if (!openId) p.hidden = true; }, 260);
 }
 function stepPanel(dir) {
-  const v = visible(), i = v.findIndex(x => x.id === openId);
+  const v = shown(), i = v.findIndex(x => x.id === openId);
   const n = v[i + dir]; if (!n) return;
   openPanel(n.id);
   const c = document.querySelector(`.card[data-id="${CSS.escape(n.id)}"]`); if (c) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -298,14 +318,14 @@ $('#pClose').addEventListener('click', closePanel);
 document.addEventListener('click', e => {
   if ($('#panel').hidden || e.button !== 0) return;
   if (!e.target.isConnected || e.composedPath().some(n => n.id === 'panel')) return;   // panel content was re-rendered by this click
-  if (e.target.closest('#panel, .card, #pop, .ov, #ovConfirm, #toast, #monthSel, #menuBtn, .hdr')) return;
+  if (e.target.closest('#panel, .card, #pop, .ov, #ovConfirm, #toast, #monthSel, #menuBtn, .hdr, .gate, [data-me]')) return;
   closePanel();
 });
 $('#panel').addEventListener('click', async e => {
   const o = e.target.closest('[data-open]'), ed = e.target.closest('[data-edit]'), cp = e.target.closest('[data-pcopy]'), tg = e.target.closest('[data-tag]');
   if (o && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(o.dataset.open); }
-  if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
-  if (cp) { const r = refs.find(x => x.id === openId); copyLink(r.url, cp); }
+  if (ed) { const r = byId(ed.dataset.edit); if (r) openModal(r); }
+  if (cp) { const r = byId(openId); copyLink(r.url, cp); }
   const pd = e.target.closest('[data-pdel]'); if (pd) confirmDelete(pd.dataset.pdel);
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); }
 });
@@ -323,6 +343,8 @@ const POPI = {
   edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',
   del: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
   img: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+  heart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>',
+  mine: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.5L6 20V4Z"/></svg>',
   out: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>'
 };
 let popItems = [];
@@ -356,7 +378,7 @@ function closePop() { const p = $('#pop'); if (!p.hidden) { p.hidden = true; p.c
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length]; n.focus(); }
     if (e.key === 'Escape') { e.stopPropagation(); closePop(); }
   });
-  document.addEventListener('pointerdown', e => { if (!e.target.closest('#pop') && !e.target.closest('#menuBtn')) closePop(); });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#pop') && !e.target.closest('#menuBtn, #accBtn')) closePop(); });
   window.addEventListener('scroll', closePop, { passive: true });
   window.addEventListener('resize', closePop);
 }
@@ -366,7 +388,7 @@ function cardMenu(r, x, y) {
     { icon: 'ext', label: 'Open site', hint: host(r.url), fn: () => window.open(r.url, '_blank', 'noopener') },
     { icon: 'copy', label: 'Copy link', fn: () => copyLink(r.url) }
   ];
-  if (owner) items.push('-', { icon: 'edit', label: 'Edit', fn: () => openModal(r) }, { icon: 'del', label: 'Delete', danger: true, fn: () => confirmDelete(r.id) });
+  if (owner || r.mine) items.push('-', { icon: 'edit', label: 'Edit', fn: () => openModal(r) }, { icon: 'del', label: 'Delete', danger: true, fn: () => confirmDelete(r.id) });
   openPop(x, y, items);
 }
 
@@ -378,13 +400,13 @@ async function load() {
     else { const r = await fetch('refs.json?v=' + Date.now(), { cache: 'no-store' }); refs = r.ok ? (await r.json()).map(clean).filter(r => r.url) : []; }
   } catch (e) { toast('Couldn’t load references'); refs = []; }
   loaded = true; render();
-  const rp = new URL(location.href).searchParams.get('r'); if (rp && refs.some(x => x.id === rp)) openPanel(rp);
+  const rp = new URL(location.href).searchParams.get('r'); if (rp && byId(rp)) openPanel(rp);
 }
 async function checkOwner() {
   if (!token) return false;
   try { const j = await gh(''); return !!(j.permissions && j.permissions.push); } catch (e) { return false; }
 }
-function applyOwnerUI() { $('#addBtn').hidden = !owner; $('#menuBtn').hidden = !owner; $('#signin').hidden = owner; }
+function applyOwnerUI() { $('#menuBtn').hidden = !owner; $('#signin').hidden = owner; }
 
 /* ---------- add / edit modal ---------- */
 let draft = null, lastUnfurled = '', typeTouched = false, titleTouched = false, tagsTouched = false, ut = 0, unfurlSeq = 0;
@@ -412,11 +434,13 @@ function showPreview() {
   $('#save').disabled = false;
 }
 function openModal(r, presetUrl) {
-  if (!owner) return;
+  const own = r ? !!r.mine : view === 'mine';
+  if (own ? !Account.user : !owner) return;
   const edit = !!r;
   draft = edit ? { ...r, tags: [...r.tags], blob: null, imgChanged: false } : { id: uid(), url: '', title: '', description: '', type: 'sites', stack: '', tags: [], note: '', thumb: '', image: '', createdAt: Date.now(), blob: null, imgChanged: false };
+  draft.mine = own; $('#form').classList.toggle('own', own);
   typeTouched = titleTouched = tagsTouched = edit; lastUnfurled = edit ? draft.url : '';
-  $('#mt').textContent = edit ? 'Edit reference' : 'Add reference';
+  $('#mt').textContent = (edit ? 'Edit ' : 'Add ') + (own ? 'my ref' : 'reference');
   $('#fUrl').value = edit ? r.url : (presetUrl || '');
   $('#fStack').value = draft.stack; $('#fNote').value = draft.note; $('#fDate').value = dkey(draft.createdAt);
   $('#err').textContent = ''; $('#del').hidden = !edit; $('#refresh').hidden = !edit;
@@ -463,10 +487,10 @@ $('#tagIn').addEventListener('keydown', e => {
   else if (e.key === 'Enter') e.preventDefault();
   else if (e.key === 'Backspace' && !e.target.value && draft.tags.length) { tagsTouched = true; draft.tags.pop(); renderTags(); }
 });
-async function takeImage(f) { if (!f || !/^image\//.test(f.type) || !draft) return; draft.blob = await shrink(f); draft.imgChanged = true; if ($('#pv').hidden) showPreview(); setPreviewImg(URL.createObjectURL(draft.blob)); }
+async function takeImage(f) { if (!f || !/^image\//.test(f.type) || !draft || draft.mine) return; draft.blob = await shrink(f); draft.imgChanged = true; if ($('#pv').hidden) showPreview(); setPreviewImg(URL.createObjectURL(draft.blob)); }
 const pvImg = $('#pvImg');
-pvImg.addEventListener('click', () => $('#file').click());
-pvImg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
+pvImg.addEventListener('click', () => { if (draft && !draft.mine) $('#file').click(); });
+pvImg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (draft && !draft.mine) $('#file').click(); } });
 pvImg.addEventListener('dragover', e => { e.preventDefault(); pvImg.classList.add('drag'); });
 pvImg.addEventListener('dragleave', () => pvImg.classList.remove('drag'));
 pvImg.addEventListener('drop', e => { e.preventDefault(); pvImg.classList.remove('drag'); takeImage(e.dataTransfer.files[0]); });
@@ -489,6 +513,11 @@ $('#form').addEventListener('submit', async e => {
     const d = draft;
     d.url = url; d.title = $('#fTitle').value.trim() || titleFrom(url, '');
     d.stack = d.type === 'code' ? $('#fStack').value.trim() : ''; d.note = $('#fNote').value.trim();
+    if (d.mine) {                                                   // private ref: only the link and the source's own cover address are kept
+      btn.textContent = 'Saving…';
+      await Account.saveMine(clean(d));
+      closeModal(); render(); if (openId) openPanel(openId); toast('Saved to My refs', { icon: 'ok' }); return;
+    }
     const dv = $('#fDate').value;
     if (dv && dv !== dkey(d.createdAt)) { const [y, m, dd] = dv.split('-').map(Number); d.createdAt = dv === dkey(Date.now()) ? Date.now() : new Date(y, m - 1, dd, 12).getTime(); }
     if (d.imgChanged) {
@@ -504,11 +533,22 @@ $('#form').addEventListener('submit', async e => {
     closeModal(); toast('Saved · live in about a minute', { icon: 'ok', ms: 3200 });
   } catch (err) {
     btn.disabled = false; btn.innerHTML = 'Save <kbd class="k">⌘↵</kbd>';
+    if (draft && draft.mine) { $('#err').textContent = err.code === '23505' ? 'This link is already in My refs.' : /limit_reached/.test(err.message) ? `You can keep up to ${Account.LIMIT} refs for now.` : 'Couldn’t save. Try again.'; return; }
     $('#err').textContent = err.status === 401 || err.status === 403 ? 'Token can’t write to the repository. Sign in again.' : 'Couldn’t save (' + (err.status || err.message) + '). Try again.';
   }
 });
 
+function deleteMine(id) {
+  const idx = Account.mine.findIndex(x => x.id === id); if (idx < 0) return;
+  const r = Account.mine[idx], back = () => { if (Account.user && !Account.mine.includes(r)) Account.mine.splice(idx, 0, r); render(); };
+  Account.mine.splice(idx, 1); if (openId === id) closePanel(); render();
+  toast('Deleted ' + (r.title || host(r.url)).slice(0, 26), { ms: 5000, action: {
+    label: 'Undo', fn: () => { back(); toast('Restored', { icon: 'ok' }); },
+    done: () => Account.removeMine(id).catch(() => { back(); toast('Couldn’t delete — restored'); })
+  } });
+}
 function deleteRef(id) {
+  if (Account.mine.some(x => x.id === id)) { deleteMine(id); return; }
   const idx = refs.findIndex(x => x.id === id); if (idx < 0) return;
   const r = refs[idx];
   refs.splice(idx, 1); if (openId === id) closePanel(); render();
@@ -521,7 +561,8 @@ function deleteRef(id) {
 }
 
 function confirmDelete(id) {
-  const r = refs.find(x => x.id === id); if (!r) return;
+  const r = byId(id); if (!r) return;
+  $('#cfWhere').textContent = r.mine ? 'My refs' : 'the library';
   $('#cfName').textContent = r.title || host(r.url);
   $('#ovConfirm').hidden = false;
   setTimeout(() => $('#cfCancel').focus(), 20);
@@ -566,7 +607,7 @@ $('#authForm').addEventListener('submit', async e => {
 /* ---------- interactions ---------- */
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { closeModal(); $('#ovAuth').hidden = true; }));
 ['ov', 'ovAuth'].forEach(id => $('#' + id).addEventListener('mousedown', e => { if (e.target.id === id) { if (id === 'ov') closeModal(); else e.target.hidden = true; } }));
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { location.hash = b.dataset.tab; b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { location.hash = (view ? view + '/' : '') + b.dataset.tab; b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } });
 $('#stacks').addEventListener('click', e => { const b = e.target.closest('[data-stack]'); if (b) { stack = b.dataset.stack; render(); } });
 let monthOpts = [['', 'All time']];
 {
@@ -616,26 +657,74 @@ $('#feed').addEventListener('click', async e => {
   if (op && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPanel(op.dataset.open); return; }
   const cardEl = e.target.closest('.card');
   if (cardEl && !e.target.closest('.acts, .go, [data-tag], [data-edit], [data-copy], a[target]')) { openPanel(cardEl.dataset.id); return; }
-  if (ed) { const r = refs.find(x => x.id === ed.dataset.edit); if (r) openModal(r); }
+  if (ed) { const r = byId(ed.dataset.edit); if (r) openModal(r); }
   if (cp) { const r = refs.find(x => x.id === cp.dataset.copy); try { await navigator.clipboard.writeText(r.url); toast('Link copied'); } catch (err) { toast(r.url, 4000); } }
   if (tg) { $('#q').value = tg.dataset.tag; q = tg.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
-function toggleFav(id) {
-  const on = !favs.has(id); on ? favs.add(id) : favs.delete(id);
+function paintFav(id, on, pop) {
   document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => {
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     b.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); b.title = b.getAttribute('aria-label');
     b.parentElement.classList.toggle('has-fav', on);
-    b.classList.remove('lk-pop', 'lk-unpop'); void b.offsetWidth; b.classList.add(on ? 'lk-pop' : 'lk-unpop');
+    b.classList.remove('lk-pop', 'lk-unpop'); if (pop) { void b.offsetWidth; b.classList.add(on ? 'lk-pop' : 'lk-unpop'); }
   });
-  if (on && !favHinted) { favHinted = true; setTimeout(() => toast('Personal favorites arrive with accounts — soon'), 450); }
 }
+const favBusy = new Set();
+function toggleFav(id) {
+  if (Account.configured && !Account.user) { toast('Log in to keep favorites', { ms: 5000, action: { label: 'Log in', fn: signIn } }); return; }
+  const on = !isFav(id);
+  if (!Account.user) {
+    on ? visitFavs.add(id) : visitFavs.delete(id); paintFav(id, on, true);
+    if (on && !favHinted) { favHinted = true; setTimeout(() => toast('Personal favorites arrive with accounts — soon'), 450); }
+    return;
+  }
+  if (favBusy.has(id)) return;
+  favBusy.add(id);
+  const saved = Account.setFav(id, on); paintFav(id, on, true); renderAccount();
+  if (!on && view === 'favorites') setTimeout(render, 380);
+  saved.catch(() => { if (view === 'favorites') render(); else paintFav(id, isFav(id), false); renderAccount(); toast('Couldn’t save favorites. Try again'); }).finally(() => favBusy.delete(id));
+}
+
+/* ---------- personal account ---------- */
+async function signIn() {
+  if (!Account.configured || Account.failed) { toast(Account.failed ? 'Couldn’t reach sign-in. Reload the page' : 'Sign-in is coming soon'); return; }
+  try { await Account.signIn(); } catch (e) { toast('Couldn’t open Google sign-in. Try again'); }
+}
+const face = u => u.avatar ? `<img src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<b>${esc((u.name || '?').slice(0, 1).toUpperCase())}</b>`;
+function renderAccount() {
+  const u = Account.user, btn = $('#accBtn');
+  btn.hidden = !Account.configured || !loaded; btn.classList.toggle('in', !!u);
+  btn.setAttribute('aria-label', u ? 'Account' : 'Log in'); btn.innerHTML = u ? face(u) : 'Log in';
+  $('#hero').hidden = !!view; $('#me').hidden = !view;
+  $('#addBtn').hidden = !(owner || view === 'mine');
+  if (!view || !u) return;
+  $('#meFace').innerHTML = face(u); $('#meName').textContent = u.name; $('#meMail').textContent = u.email;
+  const nf = refs.filter(r => isFav(r.id)).length;
+  $('#meSeg').innerHTML = [['favorites', 'Favorites', nf], ['mine', 'My refs', Account.mine.length]].map(([k, l, n]) => `<a href="#${k}" class="sc" ${k === view ? 'aria-current="page"' : ''}>${l}<sup>${n}</sup></a>`).join('');
+}
+$('#accBtn').addEventListener('click', e => {
+  if (!Account.user) { signIn(); return; }
+  if (!$('#pop').hidden) { closePop(); return; }
+  const b = e.currentTarget.getBoundingClientRect();
+  openPop(b.right - 240, b.bottom + 8, [
+    { icon: 'heart', label: 'Favorites', fn: () => { location.hash = 'favorites'; } },
+    { icon: 'mine', label: 'My refs', fn: () => { location.hash = 'mine'; } }, '-',
+    { icon: 'out', label: 'Log out', fn: () => Account.signOut().catch(() => toast('Couldn’t log out. Try again')) }
+  ], Account.user.email);
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-me=add]')) openModal(); });
+Account.onChange(err => { closePop(); closeModal(); if (err) toast('Couldn’t load your account. Reload the page'); fromHash(); });
 $('#feed').addEventListener('contextmenu', e => {
   const c = e.target.closest('.card'); if (!c) return;
-  const r = refs.find(x => x.id === c.dataset.id); if (!r) return;
+  const r = byId(c.dataset.id); if (!r) return;
   e.preventDefault(); cardMenu(r, e.clientX, e.clientY);
 });
-const fromHash = () => { const h = location.hash.slice(1); tab = TL[h] ? h : 'all'; stack = ''; render(); };
+const fromHash = () => {
+  const [a, b] = location.hash.slice(1).split('/'), me = a === 'favorites' || a === 'mine', was = view;
+  view = me && Account.user ? a : ''; const t = me ? b : a; tab = TL[t] ? t : 'all'; stack = '';
+  if (view !== was) { month = ''; q = $('#q').value = ''; closePanel(); window.scrollTo(0, 0); }
+  render();
+};
 window.addEventListener('hashchange', fromHash);
 window.addEventListener('resize', () => placeInd(false));
 { const setH = () => { const a = $('#hdr').offsetHeight, b = $('#hdr2').offsetHeight; document.documentElement.style.setProperty('--th', a + 'px'); document.documentElement.style.setProperty('--hh', a + b + 'px'); };
@@ -652,12 +741,12 @@ document.addEventListener('keydown', e => {
   if (openId && (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'j')) { e.preventDefault(); stepPanel(1); return; }
   if (openId && (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'k')) { e.preventDefault(); stepPanel(-1); return; }
   if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
-  else if ((e.key === 'n' || e.key === 'N') && owner) { e.preventDefault(); openModal(); }
+  else if ((e.key === 'n' || e.key === 'N') && (owner || view === 'mine')) { e.preventDefault(); openModal(); }
 });
 document.addEventListener('paste', e => {
   const dt = e.clipboardData; if (!dt) return;
   if (!$('#ov').hidden) { const img = [...dt.files].find(f => /^image\//.test(f.type)); if (img) { e.preventDefault(); takeImage(img); } return; }
-  if (typing() || !owner) return;
+  if (typing() || !(owner || view === 'mine')) return;
   const t = (dt.getData('text') || '').trim();
   if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t)) { e.preventDefault(); openModal(null, t); }
 });
@@ -703,7 +792,7 @@ $('#themeBtn').addEventListener('click', () => setTheme(document.documentElement
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!LS.get('refs.theme')) setTheme(e.matches ? 'dark' : 'light'); });
 
 /* ---------- hero ---------- */
-window.RefsAPI = { get refs() { return refs; }, fav, fav2, host, toast };
+window.RefsAPI = { get refs() { return refs; }, signIn, fav, fav2, host, toast };
 const HERO_AVA = ['godly.design', 'refero.design', 'lucide.dev'];
 $('#heroAva').innerHTML = HERO_AVA.map(h => `<img src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="">`).join('');
 function renderHero(c) {
@@ -767,5 +856,5 @@ $('#browse').addEventListener('click', () => {
 
 /* ---------- start ---------- */
 fromHash();
-(async () => { owner = await checkOwner(); if (token && !owner) LS.set('refs.token', null); applyOwnerUI(); load(); })();
+(async () => { [owner] = await Promise.all([checkOwner(), Account.ready]); if (token && !owner) LS.set('refs.token', null); applyOwnerUI(); fromHash(); load(); })();
 }

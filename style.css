@@ -646,3 +646,28 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 .card{animation:rise .8s ease both;animation-delay:calc(var(--i,0) * 40ms)}
 .intro .card{animation-delay:calc(.65s + var(--i,0) * 60ms)}
 .intro .day{animation:blurIn .5s ease both .6s}
+
+/* ---------- personal account ---------- */
+.hero[hidden],.me[hidden]{display:none}
+.flat .grid{margin-top:28px}
+.btn.acc.in{width:44px;padding:0;justify-content:center;overflow:hidden}
+.btn.acc img,.me-face img{width:100%;height:100%;object-fit:cover;display:block}
+.me{border-top:1px solid var(--line)}
+.me-in{display:flex;align-items:center;gap:18px;padding-block:44px 36px}
+.me-face{width:72px;height:72px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--fill);font-size:28px}
+.me-who{flex:1;min-width:0}
+.me-who h1{margin:0;font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-who p{margin:2px 0 0;font-size:15px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis}
+.me-seg{display:flex;gap:4px}
+.me-seg a{height:44px;padding:0 18px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--ink2);background:none;box-shadow:none}
+.me-seg a:hover{background:var(--fill);color:var(--ink)}
+.me-seg a[aria-current]{background:var(--fill2);color:var(--ink)}
+.me-seg sup{font-size:13px;font-weight:400;color:var(--ink3);vertical-align:0;line-height:1}
+.empty .btn{margin-top:20px}
+.modal.own .swap,.modal.own details .fl:last-child{display:none}
+.modal.own .pv-img{cursor:default}
+@media(max-width:700px){
+  .me-in{flex-wrap:wrap;gap:14px;padding-block:28px 24px}.me-face{width:56px;height:56px;font-size:22px}.me-who h1{font-size:24px;line-height:30px}
+  .me-seg{width:100%}.me-seg a{flex:1;justify-content:center}
+  .empty .btn.primary{width:auto;padding:0 18px}
+}

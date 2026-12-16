@@ -1,6 +1,5 @@
-/* refs. — test page only: sign-up gate after the second row, with drifting, draggable service icons behind it */
+/* refs. — sign-up gate after the guest cards, with drifting, draggable service icons behind it */
 (() => {
-  const ROWS = 2;
   const HOSTS = ['godly.design', 'refero.design', 'mobbin.com', 'lucide.dev', 'dribbble.com', 'behance.net', 'figma.com', 'framer.com',
     'webflow.com', 'awwwards.com', 'land-book.com', 'lapa.ninja', 'httpster.net', 'siteinspire.com', 'cosmos.so', 'are.na',
     'pinterest.com', 'savee.it', 'pentagram.com', 'cuberto.com', 'unsplash.com', 'fonts.google.com', 'spline.design', 'rive.app'];
@@ -15,22 +14,17 @@
       <button class="gate-btn" type="button" data-gate="other">See other options</button>
       <p class="gate-legal">By continuing, you agree to refs.’s <a href="#" data-gate="terms">Terms of Service</a> and <a href="#" data-gate="privacy">Privacy Policy</a>.</p>
     </div>`;
-  gate.addEventListener('click', e => { if (e.target.closest('[data-gate]')) e.preventDefault(); });   // CTAs are inert for now
+  if (window.Account.configured) gate.querySelector('[data-gate=other]').remove();   // Google is the only way in for now
+  gate.addEventListener('click', e => {
+    const b = e.target.closest('[data-gate]'); if (!b) return;
+    e.preventDefault(); if (b.dataset.gate === 'google') window.RefsAPI.signIn();
+  });
 
-  /* ---------- cut the feed after N rows and put the gate there ---------- */
-  function apply() {
-    const feed = document.getElementById('feed'), cards = [...feed.querySelectorAll('.card')];
-    if (!cards.length) { gate.remove(); return; }
-    const grid = feed.querySelector('.grid'), cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-    const keep = cols * ROWS;
-    cards.forEach((c, i) => { c.hidden = i >= keep; });
-    feed.querySelectorAll('section').forEach(s => { s.hidden = !s.querySelector('.card:not([hidden])'); });
-    if (cards.length <= keep) { gate.remove(); return; }
-    feed.appendChild(gate);
-    field.start();
-  }
-  document.addEventListener('feedrender', apply);
-  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(apply, 120); });
+  // app.js cuts the feed for guests and says whether anything is left behind the gate
+  document.addEventListener('feedrender', e => {
+    if (!e.detail.more) { gate.remove(); return; }
+    document.getElementById('feed').appendChild(gate); field.start();
+  });
 
   /* ---------- one canvas of icons: drifts as a whole, hover lifts an icon, grab anywhere pans everything ---------- */
   const field = (() => {

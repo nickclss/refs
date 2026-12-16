@@ -1,5 +1,4 @@
-/* test page: sign-up gate */
-.card[hidden],#feed section[hidden]{display:none}
+/* sign-up gate */
 .gate{position:relative;margin:8px calc(50% - 50vw) 0;width:100vw;height:min(640px,78vh);min-height:480px;overflow:hidden;display:grid;place-items:center;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 80px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 80px,#000 calc(100% - 60px),transparent)}
 .gate::before{content:"";position:absolute;left:0;right:0;top:-1px;height:120px;background:linear-gradient(var(--bg),transparent);z-index:2;pointer-events:none}
