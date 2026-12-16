@@ -1330,18 +1330,6 @@
   "createdAt": 1728642999000
  },
  {
-  "id": "tg103",
-  "url": "https://scrnshts.club/",
-  "title": "Scrnshts",
-  "description": "App Store screenshots from top iOS apps, now part of ScreensDesign.",
-  "type": "galleries",
-  "tags": [
-   "mobile"
-  ],
-  "image": "https://screensdesign.com/img/sd_preview_v2.jpg?v=2",
-  "createdAt": 1728642999000
- },
- {
   "id": "tg104",
   "url": "https://uisources.com/",
   "title": "ScreensDesign",
@@ -1387,18 +1375,6 @@
    "mobile"
   ],
   "image": "https://laudableapps.com/images/og.jpg",
-  "createdAt": 1728642999000
- },
- {
-  "id": "tg109",
-  "url": "https://designvault.io/",
-  "title": "Design Vault",
-  "description": "Real iOS screens, onboarding flows and paywalls, now part of ScreensDesign.",
-  "type": "galleries",
-  "tags": [
-   "mobile"
-  ],
-  "image": "https://screensdesign.com/img/sd_preview_v3.jpg?v=3",
   "createdAt": 1728642999000
  },
  {
@@ -1571,18 +1547,6 @@
    "misc"
   ],
   "image": "https://scrapp.me/assets/promo/images/laptop-social.jpg",
-  "createdAt": 1728642999000
- },
- {
-  "id": "tg138",
-  "url": "https://savee.it/",
-  "title": "Savee",
-  "description": "Visual inspiration chosen by designers, saved into your own boards.",
-  "type": "galleries",
-  "tags": [
-   "misc"
-  ],
-  "image": "https://m.savee-cdn.com/img/new-home/og-image.jpg",
   "createdAt": 1728642999000
  },
  {
@@ -2102,15 +2066,6 @@
   "type": "agencies",
   "image": "https://img.artlebedev.ru/svalka/als-og-2018.png",
   "createdAt": 1758716956000
- },
- {
-  "id": "tg221",
-  "url": "https://artlebedev.ru/",
-  "title": "Art. Lebedev Studio (RU)",
-  "description": "Russia's best-known design studio, founded in 1995.",
-  "type": "agencies",
-  "image": "https://img.artlebedev.ru/svalka/als-og-2018.png",
-  "createdAt": 1760037063000
  },
  {
   "id": "tg327",
@@ -3380,15 +3335,6 @@
   "image": "https://www.runeicons.com/og-image.png",
   "createdAt": 1795948831000,
   "rank": 5
- },
- {
-  "id": "tg347",
-  "url": "https://github.com/Runeicons/runeicons",
-  "title": "Rune Icons on GitHub",
-  "description": "Source and npm packages for Rune Icons: 900+ icons in five styles and 1,100+ brand logos.",
-  "type": "icons",
-  "image": "https://image.thum.io/get/width/1440/crop/756/noanimate/https://github.com/Runeicons/runeicons",
-  "createdAt": 1795948831000
  },
  {
   "id": "tg349",
