@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111'/%3E%3Ccircle cx='22' cy='22' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("refs.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro")},2600)</script>
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <link rel="stylesheet" href="gate.css?v=6">
 </head>
 <body>
@@ -25,9 +25,13 @@
       <kbd>/</kbd>
     </label>
     <div class="right">
+      <a class="nav-a" href="#pricing" id="navPricing">Pricing</a>
       <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
       <button class="btn primary" id="addBtn" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add</span><kbd class="k">N</kbd></button>
       <button class="icon-btn" id="menuBtn" hidden aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+      <button class="nav-a" id="loginBtn" type="button" data-auth="login">Log in</button>
+      <button class="btn primary txt" id="signupBtn" type="button" data-auth="signup">Sign up</button>
+      <a class="btn primary txt" id="proBtn" href="#pricing" hidden>Get Pro</a>
       <button class="btn acc" id="accBtn" type="button" hidden></button>
       <div class="menu" id="menu" hidden>
         <button data-act="fill">Fetch missing previews <span id="missN"></span></button>
@@ -44,7 +48,7 @@
     <h1 class="h-title"><span class="w" style="--i:0">Design</span> <span class="w" style="--i:1">references</span> <span class="h-ava" id="heroAva" aria-hidden="true"></span> <span class="w" style="--i:2">worth</span> <span class="w" style="--i:3">coming</span> <span class="w" style="--i:4">back&nbsp;to.</span></h1>
     <p class="h-stats" id="heroStats">&nbsp;</p>
     <div class="h-cta">
-      <button class="btn primary lg" id="getPro" type="button">Get Pro</button>
+      <a class="btn primary lg" id="getPro" href="#pricing">Get Pro</a>
       <button class="btn lg" id="browse" type="button">Browse refs</button>
     </div>
   </div>
@@ -55,6 +59,36 @@
     <span class="me-face" id="meFace"></span>
     <div class="me-who"><h1 id="meName"></h1><p id="meMail"></p></div>
     <nav class="me-seg" id="meSeg" aria-label="Account"></nav>
+  </div>
+</section>
+
+<section class="pr" id="pricing" hidden>
+  <div class="wrap pr-in">
+    <header class="pr-head">
+      <h1>The rare finds.<br>All of them.</h1>
+      <p><b data-count>300</b> hand-picked references, and more every month. Subscribe, or pay once and keep it.</p>
+    </header>
+    <div class="pr-grid">
+      <article class="plan" aria-labelledby="pPro">
+        <div class="plan-top"><h2 id="pPro">Pro</h2>
+          <div class="bill" role="radiogroup" aria-label="Billing"><button type="button" role="radio" data-bill="month" aria-checked="false">Monthly</button><button type="button" role="radio" data-bill="year" aria-checked="true">Yearly</button></div></div>
+        <p class="plan-for">For the project you’re on right now.</p>
+        <p class="price" aria-live="polite"><b id="proPrice">$4</b><span>per month<br><i id="proNote">$48 billed yearly, save 33%</i></span></p>
+        <button class="btn lg plan-cta" type="button" data-plan="pro">Get Pro</button>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>All <span data-count>300</span> references, no limit</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every new find we add</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Unlimited refs of your own</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Cancel any time</span></li></ul>
+      </article>
+      <article class="plan life" aria-labelledby="pLife">
+        <canvas id="lifeFx" aria-hidden="true"></canvas>
+        <div class="plan-top"><h2 id="pLife">Lifetime</h2><span class="best">Best value</span></div>
+        <p class="plan-for">For every project after that.</p>
+        <p class="price"><b>$99</b><span>one payment<br><i>First 100 members, then $149</i></span></p>
+        <button class="btn lg plan-cta" type="button" data-plan="lifetime">Get Lifetime</button>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Everything in Pro</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every future reference included</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>No renewals, ever</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Costs about two years of Pro</span></li></ul>
+        <div class="life-ic" id="lifeIc" aria-hidden="true"></div>
+      </article>
+    </div>
+    <div class="pr-free"><p><b>Free</b> 60 references and your own favorites, no card needed.</p><button class="btn" type="button" data-auth="signup" id="freeBtn">Create account</button></div>
+    <div class="faq"><h2>Questions</h2><div><details><summary>What do I get for free?</summary><p>30 references without an account and 60 with one, plus your own favorites. No card needed.</p></details><details><summary>What does Lifetime mean?</summary><p>You pay once and keep full access for as long as refs. is running, including everything added later. No renewals.</p></details><details><summary>Can I cancel Pro?</summary><p>Yes, at any time. Your access stays until the end of the period you paid for.</p></details><details><summary>When can I pay?</summary><p>Payments open soon. Join the waitlist and we’ll hold today’s price for you.</p></details></div></div>
   </div>
 </section>
 
@@ -77,7 +111,7 @@
 
 <footer class="wrap foot">
   <span>refs. — collected by Nikita Yukhnovich</span>
-  <button class="link" id="signin">Owner sign in</button>
+  <span class="foot-r"><a class="link" href="#pricing">Pricing</a><button class="link" id="signin">Owner sign in</button></span>
 </footer>
 
 <aside class="panel" id="panel" role="dialog" aria-label="Details" hidden>
@@ -159,6 +193,19 @@
   </div>
 </div>
 
+<!-- waitlist -->
+<div class="ov" id="ovWait" hidden>
+  <div class="modal sm lg-box" role="dialog" aria-modal="true" aria-labelledby="wtTitle">
+    <div class="mh"><h2 id="wtTitle"></h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <form id="wtForm" novalidate>
+      <p class="hint" id="wtText"></p>
+      <input class="lg-in" id="wtMail" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com" aria-label="Email" aria-describedby="wtErr">
+      <p class="err" id="wtErr" role="alert"></p>
+      <button class="btn primary lg" id="wtSend" type="submit">Join the waitlist</button>
+    </form>
+  </div>
+</div>
+
 <div class="pop" id="pop" role="menu" hidden></div>
 <div class="ov" id="ovConfirm" hidden>
   <div class="modal sm cf" role="alertdialog" aria-labelledby="cfTitle" aria-describedby="cfText">
@@ -173,8 +220,9 @@
 <script src="classify.js?v=27"></script>
 <script src="config.js?v=2"></script>
 <script src="icons/index.js?v=1"></script>
-<script src="account.js?v=2"></script>
-<script src="app.js?v=33"></script>
-<script src="gate.js?v=8"></script>
+<script src="account.js?v=3"></script>
+<script src="app.js?v=34"></script>
+<script src="gate.js?v=9"></script>
+<script src="pricing.js?v=1"></script>
 </body>
 </html>

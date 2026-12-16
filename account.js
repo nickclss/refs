@@ -2,7 +2,7 @@
 (() => {
   const C = window.REFS_CONFIG || {}, configured = !!(C.supabaseUrl && C.supabaseKey);
   let sb = null, wired = () => {};
-  const A = { configured, apple: !configured || !!C.apple, user: null, favs: new Map(), mine: [], LIMIT: 50, onChange(f) { wired = f; } };
+  const A = { configured, apple: !configured || !!C.apple, pro: false, user: null, favs: new Map(), mine: [], LIMIT: 50, onChange(f) { wired = f; } };
   const ok = ({ data, error }) => { if (error) throw error; return data; };
   const row = r => ({ id: r.id, url: r.url, title: r.title, description: r.description, type: r.type, stack: r.stack, tags: r.tags, note: r.note, image: r.image });
 
@@ -36,6 +36,7 @@
   // passwordless email: the letter carries a link and a code, either one signs the person in
   A.sendCode = async email => { ok(await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } })); };
   A.verifyCode = async (email, token) => { ok(await sb.auth.verifyOtp({ email, token, type: 'email' })); };
+  A.joinWaitlist = async (email, plan) => { const { error } = await sb.from('waitlist').insert({ email: email.toLowerCase(), plan }); if (error && error.code !== '23505') throw error; };
   A.signOut = async () => { ok(await sb.auth.signOut({ scope: 'local' })); };
   A.setFav = async (id, on) => {
     const had = A.favs.get(id); on ? A.favs.set(id, Date.now()) : A.favs.delete(id);

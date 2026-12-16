@@ -18,8 +18,8 @@ let token = LS.get('refs.token') || '';
 let refs = [], fileSha = null, loaded = false, owner = false;
 let tab = 'all', stack = '', q = '', sort = 'desc', month = '';
 const localThumbs = new Map();
-// guests see about GUEST_LIMIT cards (rounded up to a full row), then the sign-up gate. Signed-in visitors see everything until Pro exists.
-const GUEST_LIMIT = 30, Account = window.Account;
+// guests see about GUEST_LIMIT cards (rounded up to a full row), then the sign-up gate. A free account sees FREE_LIMIT, then a link to the plans. Pro and the owner see everything.
+const GUEST_LIMIT = 30, FREE_LIMIT = 60, Account = window.Account;
 let view = '';                                                     // '' library, 'favorites' or 'mine' (the personal account)
 // Library order: links added after the curation date (newest first), hand-picked niche finds (refs.json "rank"), the rest by date, household names last
 const FRESH_SINCE = Date.UTC(2026, 11, 15);
@@ -29,7 +29,8 @@ const KNOWN = ['behance.net', 'dribbble.com', 'awwwards.com', 'land-book.com', '
   'recraft.ai', 'ideogram.ai', 'pentagram.com', 'artlebedev.ru', 'artlebedev.com', 'yandex.ru', 'base.org', 'youtube.com', 'youtu.be', 'drive.google.com'];
 const known = u => { const h = host(u); return KNOWN.some(d => h === d || h.endsWith('.' + d)); };
 const place = r => known(r.url) ? 1e6 : r.rank || (r.createdAt >= FRESH_SINCE ? 0 : 1e5);
-const gated = () => !owner && !Account.user;
+let pricing = false;                                                // the #pricing page is open
+const gated = () => !owner && !Account.pro && !view;
 const isFav = id => Account.user ? Account.favs.has(id) : visitFavs.has(id);
 const visitFavs = new Set(); let favHinted = false;                // until accounts are switched on, hearts live for this visit only
 const mine = () => Account.mine.map(r => Object.assign(clean(r), { mine: true }));
@@ -158,7 +159,7 @@ function visible() {
 }
 const shown = () => { const v = visible(); return gated() ? v.slice(0, guestCount()) : v; };
 const gridCols = () => innerWidth <= 700 ? 1 : Math.max(1, Math.floor(($('#feed').clientWidth + 24) / 364));   // mirrors .grid in style.css
-const guestCount = () => Math.ceil(GUEST_LIMIT / gridCols()) * gridCols();
+const guestCount = () => Math.ceil((Account.user ? FREE_LIMIT : GUEST_LIMIT) / gridCols()) * gridCols();
 const prox = (u, w = 800) => 'https://images.weserv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&h=' + Math.round(w * .525) + '&fit=cover&a=top&output=webp&q=82';
 const ytId = u => { const m = String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ''; };
 function thumbSrc(r) {
@@ -287,7 +288,7 @@ function openPanel(id) {
   const r = byId(id); if (!r) return;
   openId = id; setRefParam(id);
   const h = host(r.url), t = r.title || h, src = thumbSrc(r);
-  const similar = (gated() ? shown() : refs).filter(x => x.id !== r.id && (x.type === r.type || x.tags.some(g => r.tags.includes(g))))
+  const similar = (owner || Account.pro ? refs : shown()).filter(x => x.id !== r.id && (x.type === r.type || x.tags.some(g => r.tags.includes(g))))
     .sort((a, b) => (b.type === r.type) - (a.type === r.type) || b.createdAt - a.createdAt).slice(0, 6);
   const d = new Date(r.createdAt);
   const rows = [['Type', TL[r.type]], r.stack && ['Stack', r.stack], ['Source', h], ['Added', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + timeLabel(r.createdAt)]].filter(Boolean);
@@ -645,7 +646,7 @@ let monthOpts = [['', 'All time']];
   });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('#monthSel')) close(); });
 }
-let qt = 0; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value; render(); }, 120); });
+let qt = 0; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value; if (pricing && q) location.hash = 'all'; else render(); }, 120); });
 $('#addBtn').addEventListener('click', () => openModal());
 $('#menuBtn').addEventListener('click', e => {
   e.stopPropagation();
@@ -683,7 +684,7 @@ function paintFav(id, on, pop) {
 }
 const favBusy = new Set();
 function toggleFav(id) {
-  if (Account.configured && !Account.user) { toast('Log in to keep favorites', { ms: 5000, action: { label: 'Log in', fn: openLogin } }); return; }
+  if (Account.configured && !Account.user) { toast('Log in to keep favorites', { ms: 5000, action: { label: 'Log in', fn: () => openLogin() } }); return; }
   const on = !isFav(id);
   if (!Account.user) {
     on ? visitFavs.add(id) : visitFavs.delete(id); paintFav(id, on, true);
@@ -704,12 +705,14 @@ async function signIn(provider) {
   try { await Account.signIn(provider); } catch (e) { toast('Couldn’t open sign-in. Try again'); }
 }
 let loginMail = '', loginBack = null;
+let loginTitle = '';
 function loginStep(sent) {
   $('#lgStart').hidden = sent; $('#lgSent').hidden = !sent; $('#lgErr').textContent = $('#lgErr2').textContent = '';
-  $('#lgTitle').textContent = sent ? 'Check your email' : 'Log in or sign up';
+  $('#lgTitle').textContent = sent ? 'Check your email' : loginTitle;
   $(sent ? '#lgCode' : '#lgMail').focus({ preventScroll: true });
 }
-function openLogin() {
+function openLogin(mode) {
+  loginTitle = mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create your account' : 'Log in or sign up';
   loginBack = document.activeElement; closePop(); $('#lgApple').hidden = !Account.apple; $('#lgCode').value = '';
   $('#ovLogin').hidden = false; loginStep(false);
 }
@@ -741,9 +744,8 @@ $('#lgSent').addEventListener('submit', async e => {
 const face = u => u.avatar ? `<img src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<b>${esc((u.name || '?').slice(0, 1).toUpperCase())}</b>`;
 function renderAccount() {
   const u = Account.user, btn = $('#accBtn');
-  btn.hidden = !Account.configured || !loaded; btn.classList.toggle('in', !!u);
-  btn.setAttribute('aria-label', u ? 'Account' : 'Log in'); btn.innerHTML = u ? face(u) : 'Log in';
-  $('#hero').hidden = !!view; $('#me').hidden = !view;
+  btn.hidden = !u; btn.classList.toggle('in', !!u); btn.setAttribute('aria-label', 'Account'); btn.innerHTML = u ? face(u) : '';
+  $('#loginBtn').hidden = $('#signupBtn').hidden = !!u || owner; $('#proBtn').hidden = !u || Account.pro || owner; $('#freeBtn').hidden = !!u;
   $('#addBtn').hidden = !(owner || view === 'mine');
   if (!view || !u) return;
   $('#meFace').innerHTML = face(u); $('#meName').textContent = u.name; $('#meMail').textContent = u.email;
@@ -751,8 +753,7 @@ function renderAccount() {
   $('#meSeg').innerHTML = [['favorites', 'Favorites', nf], ['mine', 'My refs', Account.mine.length]].map(([k, l, n]) => `<a href="#${k}" class="sc" ${k === view ? 'aria-current="page"' : ''}>${l}<sup>${n}</sup></a>`).join('');
 }
 $('#accBtn').addEventListener('click', e => {
-  if (!Account.user) { openLogin(); return; }
-  if (!$('#pop').hidden) { closePop(); return; }
+    if (!$('#pop').hidden) { closePop(); return; }
   const b = e.currentTarget.getBoundingClientRect();
   openPop(b.right - 240, b.bottom + 8, [
     { icon: 'heart', label: 'Favorites', fn: () => { location.hash = 'favorites'; } },
@@ -760,7 +761,7 @@ $('#accBtn').addEventListener('click', e => {
     { icon: 'out', label: 'Log out', fn: () => Account.signOut().catch(() => toast('Couldn’t log out. Try again')) }
   ], Account.user.email);
 });
-document.addEventListener('click', e => { if (e.target.closest('[data-me=add]')) openModal(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-me=add]')) openModal(); const a = e.target.closest('[data-auth]'); if (a) openLogin(a.dataset.auth); });
 Account.onChange(err => { closePop(); closeModal(); closeLogin(); if (err) toast('Couldn’t load your account. Reload the page'); fromHash(); });
 $('#feed').addEventListener('contextmenu', e => {
   const c = e.target.closest('.card'); if (!c) return;
@@ -771,6 +772,10 @@ const fromHash = () => {
   const [a, b] = location.hash.slice(1).split('/'), me = a === 'favorites' || a === 'mine', was = view;
   view = me && Account.user ? a : ''; const t = me ? b : a; tab = TL[t] ? t : 'all'; stack = '';
   if (view !== was) { month = ''; q = $('#q').value = ''; closePanel(); window.scrollTo(0, 0); }
+  const wasP = pricing; pricing = a === 'pricing';
+  if (pricing !== wasP) { closePanel(); window.scrollTo(0, 0); }
+  $('#pricing').hidden = !pricing; $('#hero').hidden = pricing || !!view; $('#me').hidden = pricing || !view; $('#hdr2').hidden = $('#main').hidden = pricing;
+  $('#navPricing').toggleAttribute('aria-current', pricing); document.title = pricing ? 'Pricing — refs.' : 'refs. — design references';
   render();
 };
 window.addEventListener('hashchange', fromHash);
@@ -781,6 +786,7 @@ window.addEventListener('resize', () => { placeInd(false); const c = gridCols();
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
 document.addEventListener('keydown', e => {
   const open = !$('#ov').hidden;
+  if (!$('#ovWait').hidden) return;                              // pricing.js handles its own keys
   if (!$('#ovLogin').hidden) { if (e.key === 'Escape') closeLogin(); return; }
   if (e.key === 'Escape' && !open && $('#ovAuth').hidden && !$('#panel').hidden && document.activeElement !== $('#q')) { closePanel(); return; }
   if (e.key === 'Escape' && !$('#ovConfirm').hidden) { $('#ovConfirm').hidden = true; return; }
@@ -796,7 +802,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('paste', e => {
   const dt = e.clipboardData; if (!dt) return;
   if (!$('#ov').hidden) { const img = [...dt.files].find(f => /^image\//.test(f.type)); if (img) { e.preventDefault(); takeImage(img); } return; }
-  if (typing() || !$('#ovLogin').hidden || !(owner || view === 'mine')) return;
+  if (typing() || pricing || !$('#ovLogin').hidden || !(owner || view === 'mine')) return;
   const t = (dt.getData('text') || '').trim();
   if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t)) { e.preventDefault(); openModal(null, t); }
 });
@@ -842,7 +848,7 @@ $('#themeBtn').addEventListener('click', () => setTheme(document.documentElement
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!LS.get('refs.theme')) setTheme(e.matches ? 'dark' : 'light'); });
 
 /* ---------- hero ---------- */
-window.RefsAPI = { get refs() { return refs; }, signIn, openLogin, fav, fav2, host, toast };
+window.RefsAPI = { get refs() { return refs; }, canSignIn, signIn, openLogin, fav, fav2, host, toast };
 const HERO_AVA = ['twomuch.studio', 'hera.video', 'motionsites.ai'];
 $('#heroAva').innerHTML = HERO_AVA.map(h => `<img src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="">`).join('');
 function renderHero(c) {
@@ -850,7 +856,6 @@ function renderHero(c) {
   const cats = TYPES.filter(([k]) => c[k]).length, mk = mkey(Date.now()), fresh = refs.filter(r => mkey(r.createdAt) === mk).length;
   $('#heroStats').innerHTML = `<b>${refs.length}</b> hand-picked references across <b>${cats}</b> categories, <b>${fresh}</b> added this month.`;
 }
-$('#getPro').addEventListener('click', () => toast('Pro is coming soon'));
 $('#browse').addEventListener('click', () => {
   const to = $('#hdr2').getBoundingClientRect().top + scrollY - $('#hdr').offsetHeight, from = scrollY, d = to - from;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(d) < 2) { window.scrollTo(0, to); return; }

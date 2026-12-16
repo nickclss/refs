@@ -44,3 +44,15 @@ begin
 end $$;
 create trigger user_refs_limit before insert on public.user_refs for each row execute function public.enforce_row_limit('50');
 create trigger favorites_limit before insert on public.favorites for each row execute function public.enforce_row_limit('1000');
+
+-- waitlist for paid plans: anyone can add an email, nobody can read the list through the site
+create table public.waitlist (
+  email text not null check (email ~ '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$' and char_length(email) <= 254 and email = lower(email)),
+  plan text not null check (plan in ('pro_month', 'pro_year', 'lifetime')),
+  created_at timestamptz not null default now(),
+  primary key (email, plan)
+);
+alter table public.waitlist enable row level security;
+create policy "join the waitlist" on public.waitlist for insert to anon, authenticated with check (true);
+revoke all on public.waitlist from anon, authenticated;
+grant insert (email, plan) on public.waitlist to anon, authenticated;

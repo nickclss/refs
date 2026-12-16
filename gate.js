@@ -8,10 +8,12 @@
   gate.innerHTML = `
     <div class="gate-field" aria-hidden="true"></div>
     <div class="gate-card">
-      <h2>Log in or join for free<br>to continue browsing</h2>
-      <button class="gate-btn" type="button" data-gate="google"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-      <button class="gate-btn" type="button" data-gate="other">See other options</button>
-      <p class="gate-legal">By continuing, you agree to refs.’s <a href="#" data-gate="terms">Terms of Service</a> and <a href="#" data-gate="privacy">Privacy Policy</a>.</p>
+      <h2 data-free hidden>That’s the free part.<br>The rest is in Pro</h2>
+      <a class="gate-btn" href="#pricing" data-free hidden>See plans</a>
+      <h2 data-guest>Log in or join for free<br>to continue browsing</h2>
+      <button class="gate-btn" type="button" data-guest data-gate="google"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+      <button class="gate-btn" type="button" data-guest data-gate="other">See other options</button>
+      <p class="gate-legal" data-guest>By continuing, you agree to refs.’s <a href="#" data-gate="terms">Terms of Service</a> and <a href="#" data-gate="privacy">Privacy Policy</a>.</p>
     </div>`;
   gate.addEventListener('click', e => {
     const b = e.target.closest('[data-gate]'); if (!b) return;
@@ -22,6 +24,8 @@
   // app.js cuts the feed for guests and says whether anything is left behind the gate
   document.addEventListener('feedrender', e => {
     if (!e.detail.more) { gate.remove(); return; }
+    const free = !!window.Account.user;
+    gate.querySelectorAll('[data-guest]').forEach(x => { x.hidden = free; }); gate.querySelectorAll('[data-free]').forEach(x => { x.hidden = !free; });
     document.getElementById('feed').appendChild(gate); field.start();
   });
 
