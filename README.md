@@ -9,5 +9,5 @@ Live: https://nickclss.github.io/refs/
 - Owner signs in on the site with a fine-grained GitHub token (Contents: read & write on this repo only).
 - Guests see about 50 cards (full rows), then the sign-up gate (`gate.js`).
 - Order: newly added first, then hand-picked niche finds (`rank` in `refs.json`, 1 = top), then the rest by date; household names (`KNOWN` in `app.js`) go last.
-- Personal accounts (Google sign-in, favorites, private refs) run on Supabase: run `supabase/schema.sql` there, turn on the Google provider, then fill in `config.js`. Until then sign-in is off.
+- Personal accounts (Google sign-in, favorites, private refs) run on Supabase: run `supabase/schema.sql` there, turn on the Google provider (and Apple, if used), add `{{ .Token }}` to the "Magic Link" and "Confirm signup" email templates, then fill in `config.js`. Until then sign-in is off.
 - Site icons are stored in `icons/` (192px). The "Site icons" workflow collects them from each site whenever `refs.json` changes.

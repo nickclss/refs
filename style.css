@@ -671,3 +671,19 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
   .me-seg{width:100%}.me-seg a{flex:1;justify-content:center}
   .empty .btn.primary{width:auto;padding:0 18px}
 }
+
+/* ---------- visitor log in ---------- */
+.lg-box form{display:grid;gap:10px}
+.lg-box form[hidden],.lg-box [hidden]{display:none}
+.lg-box .btn.lg{width:100%;justify-content:center;height:48px;font-size:16px}
+.lg-box .gate-legal{max-width:none;text-align:center;margin-top:6px}
+.lg-or{display:flex;align-items:center;gap:12px;margin:6px 0;font-size:13px;color:var(--ink3)}
+.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--line2)}
+.lg-in{width:100%;height:48px;border:0;border-radius:99px;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);background:var(--fill);outline:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
+.lg-in:focus{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lg-in::placeholder{color:var(--ink3)}
+.lg-code{text-align:center;font-size:22px;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+.lg-box .err:empty{display:none}
+.lg-box .err{margin:0;text-align:center}
+.lg-box .hint b{color:var(--ink);font-weight:500}
+#lgOther{justify-self:center;margin-top:4px}

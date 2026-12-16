@@ -13,10 +13,10 @@
       <button class="gate-btn" type="button" data-gate="other">See other options</button>
       <p class="gate-legal">By continuing, you agree to refs.’s <a href="#" data-gate="terms">Terms of Service</a> and <a href="#" data-gate="privacy">Privacy Policy</a>.</p>
     </div>`;
-  if (window.Account.configured) gate.querySelector('[data-gate=other]').remove();   // Google is the only way in for now
   gate.addEventListener('click', e => {
     const b = e.target.closest('[data-gate]'); if (!b) return;
-    e.preventDefault(); if (b.dataset.gate === 'google') window.RefsAPI.signIn();
+    e.preventDefault(); if (b.dataset.gate === 'google') window.RefsAPI.signIn('google');
+    if (b.dataset.gate === 'other') window.RefsAPI.openLogin();
   });
 
   // app.js cuts the feed for guests and says whether anything is left behind the gate

@@ -683,7 +683,7 @@ function paintFav(id, on, pop) {
 }
 const favBusy = new Set();
 function toggleFav(id) {
-  if (Account.configured && !Account.user) { toast('Log in to keep favorites', { ms: 5000, action: { label: 'Log in', fn: signIn } }); return; }
+  if (Account.configured && !Account.user) { toast('Log in to keep favorites', { ms: 5000, action: { label: 'Log in', fn: openLogin } }); return; }
   const on = !isFav(id);
   if (!Account.user) {
     on ? visitFavs.add(id) : visitFavs.delete(id); paintFav(id, on, true);
@@ -698,10 +698,46 @@ function toggleFav(id) {
 }
 
 /* ---------- personal account ---------- */
-async function signIn() {
-  if (!Account.configured || Account.failed) { toast(Account.failed ? 'Couldn’t reach sign-in. Reload the page' : 'Sign-in is coming soon'); return; }
-  try { await Account.signIn(); } catch (e) { toast('Couldn’t open Google sign-in. Try again'); }
+const canSignIn = () => { if (Account.configured && !Account.failed) return true; toast(Account.failed ? 'Couldn’t reach sign-in. Reload the page' : 'Sign-in is coming soon'); return false; };
+async function signIn(provider) {
+  if (!canSignIn()) return;
+  try { await Account.signIn(provider); } catch (e) { toast('Couldn’t open sign-in. Try again'); }
 }
+let loginMail = '', loginBack = null;
+function loginStep(sent) {
+  $('#lgStart').hidden = sent; $('#lgSent').hidden = !sent; $('#lgErr').textContent = $('#lgErr2').textContent = '';
+  $('#lgTitle').textContent = sent ? 'Check your email' : 'Log in or sign up';
+  $(sent ? '#lgCode' : '#lgMail').focus({ preventScroll: true });
+}
+function openLogin() {
+  loginBack = document.activeElement; closePop(); $('#lgApple').hidden = !Account.apple; $('#lgCode').value = '';
+  $('#ovLogin').hidden = false; loginStep(false);
+}
+function closeLogin() { if ($('#ovLogin').hidden) return; $('#ovLogin').hidden = true; if (loginBack && loginBack.isConnected) loginBack.focus({ preventScroll: true }); }
+const mailErr = e => e.status === 429 || /rate limit/i.test(e.message) ? 'Too many tries. Wait a minute and try again.' : 'Couldn’t send the email. Try again.';
+$('#ovLogin').addEventListener('mousedown', e => { if (e.target.id === 'ovLogin') closeLogin(); });
+$('#ovLogin').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) closeLogin();
+  const p = e.target.closest('[data-provider]'); if (p) signIn(p.dataset.provider);
+  if (e.target.closest('#lgOther')) loginStep(false);
+});
+$('#lgStart').addEventListener('submit', async e => {
+  e.preventDefault();
+  const mail = $('#lgMail').value.trim(), b = $('#lgSend');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { $('#lgErr').textContent = 'Enter a valid email address.'; $('#lgMail').focus(); return; }
+  $('#lgErr').textContent = ''; if (!canSignIn()) return;
+  b.disabled = true;
+  try { await Account.sendCode(mail); loginMail = mail; $('#lgTo').textContent = mail; loginStep(true); } catch (err) { $('#lgErr').textContent = mailErr(err); }
+  b.disabled = false;
+});
+$('#lgSent').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('#lgCode').value.replace(/\D/g, ''), b = $('#lgCheck');
+  if (code.length < 6) { $('#lgErr2').textContent = 'Enter the code from the email.'; return; }
+  b.disabled = true; $('#lgErr2').textContent = '';
+  try { await Account.verifyCode(loginMail, code); closeLogin(); } catch (err) { $('#lgErr2').textContent = 'This code didn’t work. Check it or request a new one.'; }
+  b.disabled = false;
+});
 const face = u => u.avatar ? `<img src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer">` : `<b>${esc((u.name || '?').slice(0, 1).toUpperCase())}</b>`;
 function renderAccount() {
   const u = Account.user, btn = $('#accBtn');
@@ -715,7 +751,7 @@ function renderAccount() {
   $('#meSeg').innerHTML = [['favorites', 'Favorites', nf], ['mine', 'My refs', Account.mine.length]].map(([k, l, n]) => `<a href="#${k}" class="sc" ${k === view ? 'aria-current="page"' : ''}>${l}<sup>${n}</sup></a>`).join('');
 }
 $('#accBtn').addEventListener('click', e => {
-  if (!Account.user) { signIn(); return; }
+  if (!Account.user) { openLogin(); return; }
   if (!$('#pop').hidden) { closePop(); return; }
   const b = e.currentTarget.getBoundingClientRect();
   openPop(b.right - 240, b.bottom + 8, [
@@ -725,7 +761,7 @@ $('#accBtn').addEventListener('click', e => {
   ], Account.user.email);
 });
 document.addEventListener('click', e => { if (e.target.closest('[data-me=add]')) openModal(); });
-Account.onChange(err => { closePop(); closeModal(); if (err) toast('Couldn’t load your account. Reload the page'); fromHash(); });
+Account.onChange(err => { closePop(); closeModal(); closeLogin(); if (err) toast('Couldn’t load your account. Reload the page'); fromHash(); });
 $('#feed').addEventListener('contextmenu', e => {
   const c = e.target.closest('.card'); if (!c) return;
   const r = byId(c.dataset.id); if (!r) return;
@@ -745,6 +781,7 @@ window.addEventListener('resize', () => { placeInd(false); const c = gridCols();
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
 document.addEventListener('keydown', e => {
   const open = !$('#ov').hidden;
+  if (!$('#ovLogin').hidden) { if (e.key === 'Escape') closeLogin(); return; }
   if (e.key === 'Escape' && !open && $('#ovAuth').hidden && !$('#panel').hidden && document.activeElement !== $('#q')) { closePanel(); return; }
   if (e.key === 'Escape' && !$('#ovConfirm').hidden) { $('#ovConfirm').hidden = true; return; }
   if (e.key === 'Escape' && !$('#pop').hidden) { closePop(); return; }
@@ -759,7 +796,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('paste', e => {
   const dt = e.clipboardData; if (!dt) return;
   if (!$('#ov').hidden) { const img = [...dt.files].find(f => /^image\//.test(f.type)); if (img) { e.preventDefault(); takeImage(img); } return; }
-  if (typing() || !(owner || view === 'mine')) return;
+  if (typing() || !$('#ovLogin').hidden || !(owner || view === 'mine')) return;
   const t = (dt.getData('text') || '').trim();
   if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t)) { e.preventDefault(); openModal(null, t); }
 });
@@ -805,7 +842,7 @@ $('#themeBtn').addEventListener('click', () => setTheme(document.documentElement
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!LS.get('refs.theme')) setTheme(e.matches ? 'dark' : 'light'); });
 
 /* ---------- hero ---------- */
-window.RefsAPI = { get refs() { return refs; }, signIn, fav, fav2, host, toast };
+window.RefsAPI = { get refs() { return refs; }, signIn, openLogin, fav, fav2, host, toast };
 const HERO_AVA = ['twomuch.studio', 'hera.video', 'motionsites.ai'];
 $('#heroAva').innerHTML = HERO_AVA.map(h => `<img src="${esc(fav(h))}" data-fb="${esc(fav2(h))}" alt="">`).join('');
 function renderHero(c) {
